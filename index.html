@@ -22797,6 +22797,30 @@ html:not(.zau-gate-on) body:not(.zx-wall-dl):not(.zx-wall-oj) #zsWallFx{backgrou
 .kzs-st.kzs-freeze b{color:#9bd4ff}
 .kzs-sheet .kzs-prog{margin-top:16px}
 .kzs-sheet .kzs-card{margin-top:12px}
+/* podium top 3 */
+.kzs-pod{display:grid;grid-template-columns:1fr 1.14fr 1fr;align-items:end;gap:8px;margin:4px 0 18px;padding:22px 2px 0}
+.kzs-pc{--m:#cfd6e0;--mg:rgba(207,214,224,.32);--mf:rgba(207,214,224,.34);--mb:rgba(207,214,224,.5);--mh:104px;display:flex;flex-direction:column;align-items:center;min-width:0}
+.kzs-pc[data-r="1"]{--m:#ffc93c;--mg:rgba(255,201,60,.5);--mf:rgba(255,201,60,.4);--mb:rgba(255,201,60,.65);--mh:132px}
+.kzs-pc[data-r="3"]{--m:#d98a4e;--mg:rgba(217,138,78,.4);--mf:rgba(217,138,78,.34);--mb:rgba(217,138,78,.55);--mh:84px}
+.kzs-pw{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;margin-bottom:10px;animation:kzsPodUp .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0ms) + 240ms)}
+.kzs-pa{position:relative;margin-bottom:6px}
+.kzs-pav{width:58px;height:58px;font-size:21px;box-shadow:0 0 0 3px var(--m),0 0 20px var(--mg)}
+.kzs-pc[data-r="1"] .kzs-pav{width:72px;height:72px;font-size:26px}
+.kzs-crown{position:absolute;top:-19px;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:20px;color:#ffc93c;filter:drop-shadow(0 0 8px rgba(255,201,60,.85));z-index:2}
+.kzs-pk{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:var(--m);color:#1a1103;font-family:"Orbitron",sans-serif;font-size:11px;font-weight:900;line-height:21px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.kzs-pn{max-width:100%;padding:0 2px;font-size:13px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kzs-pme{padding:1px 8px;border-radius:999px;background:var(--m);color:#1a1103;font-size:9.5px;font-weight:800;letter-spacing:.8px}
+.kzs-ps{display:flex;align-items:center;gap:4px;font-family:"Orbitron",sans-serif;font-size:15px;font-weight:800}
+.kzs-ps .kzs-ico{width:.95em;height:.95em}
+.kzs-pb{position:relative;width:100%;height:var(--mh);border:1px solid var(--mb);border-bottom:0;border-radius:14px 14px 3px 3px;background:linear-gradient(180deg,var(--mf),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.18);overflow:hidden;animation:kzsPodRise .6s cubic-bezier(.2,.9,.25,1) both;animation-delay:var(--d,0ms)}
+.kzs-pb b{position:absolute;top:8px;left:0;right:0;text-align:center;font-family:"Orbitron",sans-serif;font-size:30px;font-weight:900;color:var(--m);opacity:.85}
+.kzs-pc[data-r="1"] .kzs-pb::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:kzsSweep 3.4s ease-in-out 1.2s infinite}
+.kzs-pc.is-me .kzs-pav{box-shadow:0 0 0 3px #fff,0 0 22px var(--mg)}
+.kzs-pc.is-empty .kzs-pw{opacity:.5}
+.kzs-pc.is-empty .kzs-pb{border-style:dashed;background:rgba(255,255,255,.03);box-shadow:none}
+.kzs-pc.is-empty .kzs-pav{box-shadow:0 0 0 2px rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
+@keyframes kzsPodUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes kzsPodRise{from{height:0}}
 </style>
 <script id="kzs-js">
 (function(){
@@ -23035,6 +23059,25 @@ html:not(.zau-gate-on) body:not(.zx-wall-dl):not(.zx-wall-oj) #zsWallFx{backgrou
     return rows.slice(0,20);
   }
   function tierBox(cls,tier){var e=mk('div',cls+' kzs-tier');e.setAttribute('data-tier',String(Math.max(0,Math.min(6,tier))));return e}
+  /* podium top 3: juara 2 - juara 1 - juara 3, tinggi alas mengikuti peringkat, muncul berurutan dari juara 3 */
+  function podium(top,mine){
+    var pd=mk('div','kzs-pod');pd.setAttribute('role','list');pd.setAttribute('aria-label','Tiga besar streak');
+    [1,0,2].forEach(function(k){
+      var r=top[k],col=tierBox('kzs-pc'+(r?'':' is-empty')+(r&&k===mine?' is-me':''),r?r.tier:0);
+      col.setAttribute('data-r',String(k+1));col.setAttribute('role','listitem');col.style.setProperty('--d',(k===2?0:k===1?140:280)+'ms');
+      var w=mk('div','kzs-pw'),pa=mk('div','kzs-pa');
+      if(k===0&&r)pa.appendChild(mk('i','fa-solid fa-crown kzs-crown'));
+      var av=r?avatar(r):mk('span','kzs-av','–');av.classList.add('kzs-pav');pa.appendChild(av);pa.appendChild(mk('b','kzs-pk',String(k+1)));w.appendChild(pa);
+      w.appendChild(mk('div','kzs-pn',r?r.name:'Kosong'));
+      if(r){
+        if(k===mine)w.appendChild(mk('div','kzs-pme','KAMU'));
+        var sc=mk('div','kzs-ps');sc.appendChild(flame());sc.appendChild(mk('span',null,String(r.n)));w.appendChild(sc);
+      }
+      var pb=mk('div','kzs-pb');pb.appendChild(mk('b',null,String(k+1)));
+      col.appendChild(w);col.appendChild(pb);pd.appendChild(col);
+    });
+    return pd;
+  }
   function renderLb(){
     var box=el.lb;box.textContent='';
     if(lb.busy&&!lb.rows){for(var k=0;k<7;k++)box.appendChild(mk('div','kzs-sk'));return;}
@@ -23045,15 +23088,20 @@ html:not(.zau-gate-on) body:not(.zx-wall-dl):not(.zx-wall-oj) #zsWallFx{backgrou
     }
     var rows=lb.rows||[];
     if(!rows.length){var e=mk('div','kzs-lb-msg');e.appendChild(mk('i','fa-solid fa-fire'));e.appendChild(document.createTextNode('Belum ada yang punya streak. Jadilah yang pertama di puncak!'));box.appendChild(e);return;}
-    var list=mk('div','kzs-list'),mine=-1;
+    var mine=-1;
     rows.forEach(function(r,k){if(meId&&r.id===meId)mine=k});
-    rows.forEach(function(r,k){
-      var row=tierBox('kzs-row'+(k===mine?' is-me':''),r.tier);if(k<3)row.setAttribute('data-r',String(k+1));
-      row.appendChild(mk('span','kzs-row-r',String(k+1)));row.appendChild(avatar(r));
-      var mid=mk('div'),nm=mk('div','kzs-row-n',r.name);if(k===mine)nm.appendChild(mk('em',null,'KAMU'));mid.appendChild(nm);if(r.user)mid.appendChild(mk('div','kzs-row-u','@'+r.user));row.appendChild(mid);
-      var sc=mk('div','kzs-row-s');sc.appendChild(flame());sc.appendChild(mk('span',null,String(r.n)));row.appendChild(sc);list.appendChild(row);
-    });
-    box.appendChild(list);
+    box.appendChild(podium(rows.slice(0,3),mine));
+    if(rows.length>3){
+      var list=mk('div','kzs-list');
+      rows.forEach(function(r,k){
+        if(k<3)return;
+        var row=tierBox('kzs-row'+(k===mine?' is-me':''),r.tier);
+        row.appendChild(mk('span','kzs-row-r',String(k+1)));row.appendChild(avatar(r));
+        var mid=mk('div'),nm=mk('div','kzs-row-n',r.name);if(k===mine)nm.appendChild(mk('em',null,'KAMU'));mid.appendChild(nm);if(r.user)mid.appendChild(mk('div','kzs-row-u','@'+r.user));row.appendChild(mid);
+        var sc=mk('div','kzs-row-s');sc.appendChild(flame());sc.appendChild(mk('span',null,String(r.n)));row.appendChild(sc);list.appendChild(row);
+      });
+      box.appendChild(list);
+    }
     var me=mk('div','kzs-lb-me'),mn=data?(+data.current_streak||0):0;
     if(!logged)me.textContent='Masuk untuk melihat posisimu di peringkat.';
     else if(mine>=0)me.textContent='Kamu ada di peringkat #'+(mine+1)+' dengan streak '+rows[mine].n+' hari. Jaga apinya!';
