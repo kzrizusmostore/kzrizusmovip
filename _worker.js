@@ -1,13 +1,16 @@
-// Proxy Info Player Free Fire untuk CLOUDFLARE PAGES (mode _worker.js / "advanced mode").
-// Logika, API siambhau69, dan format respons sama dengan ff.js sebelumnya. Cocok untuk unggah manual (drag & drop) maupun Git.
-// Hasil: { ok, uid, source, profile:{...} } -> dipakai halaman InfoPlayer di /api/ff?id=UID
+// SATU _worker.js UNTUK CLOUDFLARE PAGES (mode "advanced"): menangani SEMUA endpoint /api/* yang dipakai index.html.
+//   /api/ff       Info Player (Wishlist/Info Player/dll)  -> API siambhau69
+//   /api/fakeff   Fake FF HD                              -> apii.nexadev.my.id (balas gambar)
+//   /api/visits   Visit Profile                           -> endpoint utama, lalu cadangan
+//   /api/splash   (opsional) proxy Splash
+// Semua permintaan lain diteruskan ke file statis situs (index.html, gambar, dll).
 //
-// PASANG: simpan file ini dengan nama  _worker.js  di folder yang sama dengan index.html (akar situs), bersama _routes.json, lalu deploy ulang.
+// PASANG: taruh _worker.js dan _routes.json SEJAJAR dengan index.html (akar situs), lalu deploy ulang.
+// PENTING: kalau unggah manual (drag & drop), ketiga file ini harus ikut diunggah bersama (jangan hanya index.html).
 // Tes: buka  https://DOMAINMU/api/ff?id=260190210  -> harus muncul JSON {"ok":true,...}
 //
-// Variabel lingkungan (disarankan, Settings > Variables and Secrets):
-//   FFINFO_KEY  = API key siambhau69 (jadikan Secret)
-//   FFINFO_BASE = alamat API (default: http://siambhau69.eu.cc)
+// Variabel lingkungan (opsional, Settings > Variables and Secrets):
+//   FFINFO_KEY, FFINFO_BASE, FAKEFF_BASE, FAKEFF_APIKEY, VISITS_PRIMARY_BASE, VISITS_FALLBACK_BASE, VISITS_KEY, SPLASH_KEY
 const DEFAULT_BASE = 'http://siambhau69.eu.cc';
 const DEFAULT_KEY = 'kzrizusmo:FFINFO:XDI';   // cadangan; sebaiknya diisi lewat FFINFO_KEY lalu hapus baris ini
 const REGIONS = ['ID', 'SG', 'BD', 'IND', 'TH', 'VN'];
@@ -153,11 +156,85 @@ async function handle(request, env, ctx) {
   return json({ ok: false, error: 'UID Free Fire tidak ditemukan.' }, 404);
 }
 
-// Jalur /api/ff ditangani di sini; semua permintaan lain diteruskan ke file statis situs (index.html, gambar, dll).
+// ---------- Fake FF HD ----------
+async function fakeff(request, env) {
+  try {
+    const BASE = String(env.FAKEFF_BASE || 'https://apii.nexadev.my.id').replace(/\/+$/, '');
+    const APIKEY = env.FAKEFF_APIKEY || 'kzrizusmo';
+    const q = new URL(request.url).searchParams;
+    const mode = String(q.get('mode') || 'solo').toLowerCase();
+    let upstream;
+    if (mode === 'duo') {
+      const n1 = String(q.get('nickname1') || '').trim(), n2 = String(q.get('nickname2') || '').trim();
+      if (!n1 || !n2) return json({ ok: false, error: 'nickname1 dan nickname2 wajib diisi' }, 400);
+      upstream = BASE + '/fakeffduo?' + new URLSearchParams({ nickname1: n1, nickname2: n2, apikey: APIKEY }).toString();
+    } else {
+      const usn = String(q.get('usn') || '').trim();
+      if (!usn) return json({ ok: false, error: 'usn wajib diisi' }, 400);
+      upstream = BASE + '/fakeff?' + new URLSearchParams({ usn, apikey: APIKEY }).toString();
+    }
+    const r = await fetch(upstream);
+    const ct = r.headers.get('content-type') || '';
+    if (!r.ok) return json({ ok: false, error: 'Upstream API gagal (' + r.status + ')' }, r.status >= 400 && r.status < 600 ? r.status : 502);
+    if (ct.indexOf('image/') !== 0) {
+      const text = await r.text();
+      return json({ ok: false, error: 'Upstream tidak mengembalikan gambar', detail: text.slice(0, 300) }, 502);
+    }
+    return new Response(r.body, { status: 200, headers: { 'Content-Type': ct, 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' } });
+  } catch (err) {
+    return json({ ok: false, error: 'Proxy error: ' + (err && err.message ? err.message : 'unknown') }, 500);
+  }
+}
+
+// ---------- Visit Profile ----------
+async function readBody(r) {
+  const isJson = (r.headers.get('content-type') || '').indexOf('application/json') === 0;
+  return { isJson, body: isJson ? await r.json() : await r.text() };
+}
+async function visits(request, env) {
+  const PRIMARY = String(env.VISITS_PRIMARY_BASE || 'https://refresh-jwt-tokens-1.vercel.app/visits').replace(/\/+$/, '');
+  const FALLBACK = String(env.VISITS_FALLBACK_BASE || 'https://ff.ggbluewhale.store/api/visits').replace(/\/+$/, '');
+  const KEY = env.VISITS_KEY || 'kzrizusmo';
+  const q = new URL(request.url).searchParams;
+  const region = String(q.get('region') || '').trim(), uid = String(q.get('uid') || '').trim();
+  if (!region || !/^\d{6,13}$/.test(uid)) return json({ ok: false, error: 'region dan uid (6-13 digit) wajib diisi' }, 400);
+  const pack = (src, isJson, body) => json(isJson && body && typeof body === 'object' ? Object.assign({ ok: true, source: src }, body) : { ok: true, source: src, raw: String(isJson ? JSON.stringify(body) : body).slice(0, 500) }, 200, { 'Cache-Control': 'no-store' });
+  try {
+    const r1 = await fetch(PRIMARY + '/' + encodeURIComponent(region) + '?uid=' + encodeURIComponent(uid));
+    if (r1.ok) { const b = await readBody(r1); return pack('primary', b.isJson, b.body); }
+  } catch (e) { /* lanjut ke cadangan */ }
+  try {
+    const r2 = await fetch(FALLBACK + '?' + new URLSearchParams({ region, uid, key: KEY }).toString());
+    const b = await readBody(r2);
+    if (!r2.ok) return json({ ok: false, error: 'Kedua endpoint gagal (' + r2.status + ')', detail: b.isJson ? b.body : String(b.body).slice(0, 300) }, r2.status);
+    return pack('fallback', b.isJson, b.body);
+  } catch (err) {
+    return json({ ok: false, error: 'Proxy error: ' + (err && err.message ? err.message : 'unknown') }, 500);
+  }
+}
+
+// ---------- Splash (opsional) ----------
+async function splash(request, env) {
+  try {
+    const r = await fetch('https://splash.ff.ggbluewhale.store/api/ind?key=' + encodeURIComponent(env.SPLASH_KEY || 'kzrizusmo'), { headers: { Accept: 'application/json' } });
+    if (!r.ok) return json({ ok: false, error: 'upstream' }, 502);
+    return json(await r.json(), 200, { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' });
+  } catch (e) { return json({ ok: false, error: 'upstream' }, 502); }
+}
+
+// ---------- Router ----------
 export default {
   async fetch(request, env, ctx) {
-    const path = new URL(request.url).pathname;
-    if (path === '/api/ff' || path === '/api/ff/') return handle(request, env, ctx);
+    env = env || {};
+    const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
+    if (path.indexOf('/api/') === 0) {
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+      if (path === '/api/ff') return handle(request, env, ctx);
+      if (path === '/api/fakeff') return fakeff(request, env);
+      if (path === '/api/visits') return visits(request, env);
+      if (path === '/api/splash') return splash(request, env);
+      return json({ ok: false, error: 'Endpoint tidak ditemukan.' }, 404);
+    }
     return env.ASSETS.fetch(request);
   }
 };
