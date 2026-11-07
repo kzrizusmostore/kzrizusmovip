@@ -1298,10 +1298,13 @@ body.kz-subpage::after,body:has(.app-bottombar.hide)::after,body:has(.app-bottom
 .container{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 /* Tombol grup Live Chat berada di depan gradasi hitam bawah (gradasi tetap ada). Halaman yang memuat .zo-fab tidak boleh dianimasikan opacity/transform di tingkat halaman (membuat stacking context yang menaruh tombol di bawah gradasi); fade-nya dipasang pada anak halaman (lihat .page.active:has(>.zo-fab)). */
 .zo-fab{z-index:99995!important}
-/* Tombol grup Zusmo Shadow di halaman Zusmo Shadow (#shadowmenu), di atas navbar bawah */
-.zo-fab.zs-fab{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
-/* Home: kartu emas ZUSMO SHADOW / ZUSMO OLD diberi garis-garis diagonal + aksen strip */
-.hm-spotlight{background:repeating-linear-gradient(125deg,transparent 0 44px,rgba(255,179,71,.09) 44px 46px),linear-gradient(135deg,rgba(42,16,0,.92),rgba(10,10,10,.98));border-left:4px solid #ffb347}
+/* Tombol obrolan dipindah ke <body> oleh script id kz-fab-body (di dalam halaman, tombol terjebak stacking context halaman dan tertutup gradasi hitam z 99990). Tampil hanya saat halamannya aktif. */
+body>.zo-fab{display:none}
+body:has(#shadowmenu.active)>.zo-fab[data-zo-group="shadow"],body:has(#oldDownload2020.active)>.zo-fab[data-zo-group="old2020"],body:has(#oldDownload2022.active)>.zo-fab[data-zo-group="old2022"]{display:flex}
+/* Tombol grup Zusmo Shadow di halaman Zusmo Shadow (#shadowmenu): posisi sama dengan tombol di halaman Zusmo Old (22px dari bawah) */
+.zo-fab.zs-fab{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+/* Home: kartu emas ZUSMO SHADOW / ZUSMO OLD: hanya 2 garis diagonal di sisi kanan + aksen strip */
+.hm-spotlight{background:linear-gradient(125deg,transparent 0 44px,rgba(255,179,71,.09) 44px 46px,transparent 46px 90px,rgba(255,179,71,.09) 90px 92px,transparent 92px) right top/112px 100% no-repeat,linear-gradient(135deg,rgba(42,16,0,.92),rgba(10,10,10,.98));border-left:4px solid #ffb347}
 .hm-spotlight::after{content:"";position:absolute;right:20px;bottom:0;width:23px;height:7px;background:repeating-linear-gradient(110deg,#ffb347 0 8px,transparent 8px 13px);opacity:.85;pointer-events:none}
 </style>
 <style id="zo-vtabs-mini">
@@ -24292,8 +24295,9 @@ window.kgRefOpen=async function(){
     if(back){var b=document.createElement('button');b.type='button';b.textContent=back.label||'Kembali';b.addEventListener('click',back.fn);c.appendChild(b);}
     return c;
   }
-  /* 5 halaman utama (navbar bawah): pop up maintenance tidak ditampilkan di sini */
-  var MAIN=['home','leaderboardTab','progressTab','communityTab','developerTab'];
+  /* 5 halaman utama (navbar bawah) + Zusmo Shadow/Old: pop up maintenance tidak ditampilkan di sini */
+  /* + halaman Zusmo Shadow & Zusmo Old: tidak ada pop up/pita maintenance di sini; baru muncul setelah user menekan tombol obrolan dan masuk ke Live Chat */
+  var MAIN=['home','leaderboardTab','progressTab','communityTab','developerTab','shadowmenu','oldmenu','oldDownload2020','oldDownload2022'];
   function onMain(){return MAIN.some(function(id){var p=document.getElementById(id);return !!p&&p.classList.contains('active');});}
   window.kzSbMaintModal=function(){
     if(onMain()||document.querySelector('.kz-sb-ov'))return;
@@ -24339,5 +24343,9 @@ window.kgRefOpen=async function(){
     sync();
   })();
 })();
+</script>
+<script id="kz-fab-body">
+/* Pindahkan tombol obrolan (.zo-fab) dari dalam halaman ke <body> supaya layernya di atas gradasi hitam bawah. Klik tetap lewat handler data-zo-group (delegasi di document). */
+(function(){var m=function(){document.querySelectorAll('.page .zo-fab,.page>.zo-fab').forEach(function(b){if(b.parentNode!==document.body)document.body.appendChild(b);});};m();document.addEventListener('DOMContentLoaded',m);})();
 </script>
 </body></html>
