@@ -3522,6 +3522,53 @@ function nexaFfNormalize(j){
   if(j.success===!1||j.status===!1||"error"===j.status)return{ok:!1,error:String(j.error||j.message||j.msg||"server data Free Fire mengembalikan error.")};
   return null
 }
+/* ---- Cadangan: kalau /api/ff belum terpasang di server (HTTP 404), ambil data langsung lewat proxy CORS publik.
+   Matikan dengan  window.KZ_FF_DIRECT=false  setelah /api/ff aktif. ---- */
+function nexaFfDNum(v){const n=Number(v);return Number.isFinite(n)?n:void 0}
+function nexaFfDIcon(id){return id?{id:Number(id)}:null}
+function nexaFfDIso(sec){const n=Number(sec);return n>0?new Date(n*1e3).toISOString():void 0}
+function nexaFfDDate(sec,withTime){
+  const n=Number(sec);if(!(n>0))return void 0;const d=new Date(n*1e3);
+  let t=d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Jakarta"});
+  if(withTime)t+=" "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",hour12:!1,timeZone:"Asia/Jakarta"}).replace(":",".")+" WIB";
+  return t
+}
+function nexaFfDAge(sec){const n=Number(sec);if(!(n>0))return{};const days=Math.floor((Date.now()-n*1e3)/864e5),y=Math.floor(days/365),m=Math.floor(days%365/30);return{accountAgeDays:days,accountAgeText:(y?y+" tahun ":"")+m+" bulan"}}
+function nexaFfDProfile(j,uid,region){
+  const b=j.basicInfo||{},pi=j.profileInfo||{},cl=j.clanBasicInfo||{},pt=j.petInfo||{},so=j.socialInfo||{},cs=j.creditScoreInfo||{},dc=j.diamondCostRes||{};
+  const prime=b.primeInfo&&b.primeInfo.primeLevel?Number(b.primeInfo.primeLevel):void 0;
+  const p={
+    uid:String(b.accountId||uid),nickname:b.nickname,level:nexaFfDNum(b.level),exp:nexaFfDNum(b.exp),region:b.region||region,server:b.region||region,
+    releaseVersion:b.releaseVersion,seasonId:nexaFfDNum(b.seasonId),accountType:nexaFfDNum(b.accountType),likes:nexaFfDNum(b.liked),
+    prime:prime?{level:prime}:void 0,
+    ranks:{br:{points:nexaFfDNum(b.rankingPoints),rankId:nexaFfDNum(b.rank),maxRank:nexaFfDNum(b.maxRank)},cs:{points:nexaFfDNum(b.csRankingPoints),rankId:nexaFfDNum(b.csRank),maxRank:nexaFfDNum(b.csMaxRank)}},
+    creditScore:cs.creditScore!=null?{value:nexaFfDNum(cs.creditScore),rewardState:cs.rewardState}:void 0,
+    signature:so.signature||"",
+    clan:cl.clanId?{id:String(cl.clanId),name:cl.clanName,level:nexaFfDNum(cl.clanLevel),captainId:cl.captainId,memberNum:nexaFfDNum(cl.memberNum),capacity:nexaFfDNum(cl.capacity)}:null,
+    pet:pt.id?{id:pt.id,level:nexaFfDNum(pt.level),exp:nexaFfDNum(pt.exp),skinId:pt.skinId}:null,
+    avatar:nexaFfDIcon(pi.avatarId||b.headPic),
+    assets:{avatar:nexaFfDIcon(b.headPic),profileAvatar:nexaFfDIcon(pi.avatarId),title:nexaFfDIcon(b.title),pin:nexaFfDIcon(b.pinId),banner:nexaFfDIcon(b.bannerId),
+      badge:b.badgeId?{id:b.badgeId,count:nexaFfDNum(b.badgeCnt)}:null,pet:nexaFfDIcon(pt.skinId),
+      clothes:(pi.clothes||[]).map(nexaFfDIcon).filter(Boolean),weaponSkins:(b.weaponSkinShows||[]).map(nexaFfDIcon).filter(Boolean)},
+    skills:pi.equipedSkills||[],
+    dates:Object.assign({createdAt:nexaFfDIso(b.createAt),createdAtText:nexaFfDDate(b.createAt,!1),lastLoginAt:nexaFfDIso(b.lastLoginAt),lastLoginAtText:nexaFfDDate(b.lastLoginAt,!0)},nexaFfDAge(b.createAt)),
+    estimate:dc.diamondCost!=null?{diamonds:nexaFfDNum(dc.diamondCost)}:void 0,
+    social:{accountId:so.accountId,language:so.language,gender:so.gender,rankShow:so.rankShow}
+  };
+  if(p.likes!=null)p.likesText=p.likes.toLocaleString("id-ID");
+  return p
+}
+async function nexaFfDirect(uid){
+  if(window.KZ_FF_DIRECT===!1||typeof stkFetchJsonSmart!=="function")return null;
+  const BASE=window.KZ_FFINFO_BASE||"http://siambhau69.eu.cc",KEY=window.KZ_FFINFO_KEY||"kzrizusmo:FFINFO:XDI",regions=["ID","SG","BD","IND","TH","VN"];
+  for(let i=0;i<regions.length;i++){
+    let j;
+    try{j=await stkFetchJsonSmart(BASE+"/freefireinfo/bhau?uid="+encodeURIComponent(uid)+"&region="+regions[i]+"&key="+encodeURIComponent(KEY))}catch(e){return null}
+    if(j&&j.basicInfo&&j.basicInfo.nickname)return{ok:!0,uid:uid,source:"direct",profile:nexaFfDProfile(j,uid,regions[i])};
+    if(j&&/key|quota|kuota|limit|expire|unauthor|forbidden|suspend|inactive/i.test(String(j.error||j.message||"")))return{ok:!1,error:"Layanan data Free Fire sedang tidak tersedia atau kuota harian habis. Coba lagi nanti."}
+  }
+  return{ok:!1,error:"UID Free Fire tidak ditemukan."}
+}
 async function nexaFfFetch(uid,opts){
   opts=opts||{};uid=String(uid==null?"":uid).trim();
   if(!uid)throw nexaFfError("UID wajib diisi.",{code:"EMPTY_UID"});
@@ -3561,7 +3608,7 @@ async function nexaFfFetch(uid,opts){
         }
       }
     }
-    if(!data){if(tried.length)console.warn("[FF-API] semua jalur gagal:",tried);throw lastErr||nexaFfError("Gagal menghubungi server data Free Fire.",{isNetwork:!0,code:"NETWORK"})}
+    if(!data){if(tried.length)console.warn("[FF-API] semua jalur gagal:",tried);const dd=await nexaFfDirect(uid).catch(function(){return null});if(dd){data=dd;res=res||{status:dd.ok?200:404}}else throw lastErr||nexaFfError("Gagal menghubungi server data Free Fire.",{isNetwork:!0,code:"NETWORK"})}
   }finally{clearTimeout(timer);if(onAbort)opts.signal.removeEventListener("abort",onAbort)}
   if(!data||"object"!=typeof data||Array.isArray(data))throw nexaFfError("Respons server data Free Fire tidak dikenali.",{code:"BAD_SHAPE"});
   if(data.ok!==!0){

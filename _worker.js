@@ -7,7 +7,8 @@
 //
 // PASANG: taruh _worker.js dan _routes.json SEJAJAR dengan index.html (akar situs), lalu deploy ulang.
 // PENTING: kalau unggah manual (drag & drop), ketiga file ini harus ikut diunggah bersama (jangan hanya index.html).
-// Tes: buka  https://DOMAINMU/api/ff?id=260190210  -> harus muncul JSON {"ok":true,...}
+// Tes 1: buka  https://DOMAINMU/api/ping  -> harus muncul {"ok":true,"worker":"kz-api"}  (artinya worker terpasang)
+// Tes 2: buka  https://DOMAINMU/api/ff?id=260190210  -> harus muncul JSON {"ok":true,...}
 //
 // Variabel lingkungan (opsional, Settings > Variables and Secrets):
 //   FFINFO_KEY, FFINFO_BASE, FAKEFF_BASE, FAKEFF_APIKEY, VISITS_PRIMARY_BASE, VISITS_FALLBACK_BASE, VISITS_KEY, SPLASH_KEY
@@ -229,6 +230,7 @@ export default {
     const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
     if (path.indexOf('/api/') === 0) {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+      if (path === '/api/ping') return json({ ok: true, worker: 'kz-api', routes: ['ff', 'fakeff', 'visits', 'splash'] });
       if (path === '/api/ff') return handle(request, env, ctx);
       if (path === '/api/fakeff') return fakeff(request, env);
       if (path === '/api/visits') return visits(request, env);
