@@ -3558,14 +3558,37 @@ function nexaFfDProfile(j,uid,region){
   if(p.likes!=null)p.likesText=p.likes.toLocaleString("id-ID");
   return p
 }
+let nexaFfDRoute=-1;
+async function nexaFfDGet(path,log){
+  const HOSTS=[window.KZ_FFINFO_HTTPS||"https://siambhau69.eu.cc",window.KZ_FFINFO_BASE||"http://siambhau69.eu.cc"];
+  const routes=[
+    ["langsung-https",function(u){return/^https:/.test(u)?u:null}],
+    ["allorigins",function(u){return"https://api.allorigins.win/raw?url="+encodeURIComponent(u)}],
+    ["codetabs",function(u){return"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)}],
+    ["corsproxy",function(u){return"https://corsproxy.io/?url="+encodeURIComponent(u)}]
+  ];
+  const order=routes.map(function(_,i){return i});if(nexaFfDRoute>=0){order.splice(order.indexOf(nexaFfDRoute),1);order.unshift(nexaFfDRoute)}
+  for(let k=0;k<order.length;k++){
+    const r=routes[order[k]],host=r[0]==="langsung-https"?HOSTS[0]:HOSTS[1],target=r[1](host+path);
+    if(!target)continue;
+    try{
+      const res=await zsFetchTimeout(target,{headers:{Accept:"application/json"},cache:"no-store"},12e3);
+      const txt=await res.text();let j=null;try{j=JSON.parse(txt)}catch(e){}
+      if(j&&typeof j==="object"){nexaFfDRoute=order[k];return j}
+      log.push(r[0]+": "+(res.ok?"bukan JSON":"HTTP "+res.status))
+    }catch(e){log.push(r[0]+": "+(e&&e.name==="AbortError"?"timeout":"gagal"))}
+  }
+  return null
+}
 async function nexaFfDirect(uid){
-  if(window.KZ_FF_DIRECT===!1||typeof stkFetchJsonSmart!=="function")return null;
-  const BASE=window.KZ_FFINFO_BASE||"http://siambhau69.eu.cc",KEY=window.KZ_FFINFO_KEY||"kzrizusmo:FFINFO:XDI",regions=["ID","SG","BD","IND","TH","VN"];
+  nexaFfDirect.log=[];
+  if(window.KZ_FF_DIRECT===!1||typeof zsFetchTimeout!=="function")return null;
+  const KEY=window.KZ_FFINFO_KEY||"kzrizusmo:FFINFO:XDI",regions=["ID","SG","BD","IND","TH","VN"],log=nexaFfDirect.log;
   for(let i=0;i<regions.length;i++){
-    let j;
-    try{j=await stkFetchJsonSmart(BASE+"/freefireinfo/bhau?uid="+encodeURIComponent(uid)+"&region="+regions[i]+"&key="+encodeURIComponent(KEY))}catch(e){return null}
-    if(j&&j.basicInfo&&j.basicInfo.nickname)return{ok:!0,uid:uid,source:"direct",profile:nexaFfDProfile(j,uid,regions[i])};
-    if(j&&/key|quota|kuota|limit|expire|unauthor|forbidden|suspend|inactive/i.test(String(j.error||j.message||"")))return{ok:!1,error:"Layanan data Free Fire sedang tidak tersedia atau kuota harian habis. Coba lagi nanti."}
+    const j=await nexaFfDGet("/freefireinfo/bhau?uid="+encodeURIComponent(uid)+"&region="+regions[i]+"&key="+encodeURIComponent(KEY),log);
+    if(!j)return null;
+    if(j.basicInfo&&j.basicInfo.nickname)return{ok:!0,uid:uid,source:"direct",profile:nexaFfDProfile(j,uid,regions[i])};
+    if(/key|quota|kuota|limit|expire|unauthor|forbidden|suspend|inactive/i.test(String(j.error||j.message||"")))return{ok:!1,error:"Layanan data Free Fire sedang tidak tersedia atau kuota harian habis. Coba lagi nanti."}
   }
   return{ok:!1,error:"UID Free Fire tidak ditemukan."}
 }
@@ -3608,7 +3631,7 @@ async function nexaFfFetch(uid,opts){
         }
       }
     }
-    if(!data){if(tried.length)console.warn("[FF-API] semua jalur gagal:",tried);const dd=await nexaFfDirect(uid).catch(function(){return null});if(dd){data=dd;res=res||{status:dd.ok?200:404}}else throw lastErr||nexaFfError("Gagal menghubungi server data Free Fire.",{isNetwork:!0,code:"NETWORK"})}
+    if(!data){if(tried.length)console.warn("[FF-API] semua jalur gagal:",tried);const dd=await nexaFfDirect(uid).catch(function(){return null});if(dd){data=dd;res=res||{status:dd.ok?200:404}}else{const lg=(nexaFfDirect.log||[]).slice(0,4).join("; ");throw lg&&lastErr&&lastErr.code==="NO_PROXY"?nexaFfError("Layanan Info Player belum terpasang di server ini (/api/ff HTTP 404) dan jalur cadangan juga gagal ("+lg+"). Hubungi admin.",{code:"NO_PROXY",status:404}):(lastErr||nexaFfError("Gagal menghubungi server data Free Fire.",{isNetwork:!0,code:"NETWORK"}))}}
   }finally{clearTimeout(timer);if(onAbort)opts.signal.removeEventListener("abort",onAbort)}
   if(!data||"object"!=typeof data||Array.isArray(data))throw nexaFfError("Respons server data Free Fire tidak dikenali.",{code:"BAD_SHAPE"});
   if(data.ok!==!0){
