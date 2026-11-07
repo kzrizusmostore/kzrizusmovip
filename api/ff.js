@@ -1,18 +1,29 @@
-// Proxy Info Player Free Fire (Vercel serverless, simpan sebagai api/ff.js).
-// Hanya memakai API siambhau69. API key tetap di server dan tidak ikut ke browser.
-// Mengubah respons API ke format yang dipakai halaman: { ok, uid, profile:{...} }.
+// Proxy Info Player Free Fire untuk CLOUDFLARE (Pages Functions atau Workers).
+// Ini versi Cloudflare dari ff.js Vercel-mu: logika, API siambhau69, dan format respons sama.
+// Hasil: { ok, uid, source, profile:{...} } -> dipakai halaman InfoPlayer di /api/ff?id=UID
 //
-// Environment variable (opsional, disarankan diisi di dashboard Vercel):
-//   FFINFO_KEY  = API key siambhau69
+// PASANG (Cloudflare Pages): simpan sebagai  functions/api/ff.js  di root project (sejajar index.html).
+// PASANG (Cloudflare Workers): pakai file yang sama sebagai kode Worker, lalu pasang route  DOMAIN/api/ff*
+//
+// Variabel lingkungan (disarankan, Settings > Variables and Secrets):
+//   FFINFO_KEY  = API key siambhau69 (jadikan Secret)
 //   FFINFO_BASE = alamat API (default: http://siambhau69.eu.cc)
-const BASE = String(process.env.FFINFO_BASE || 'http://siambhau69.eu.cc').replace(/\/+$/, '');
-const KEY = process.env.FFINFO_KEY || 'kzrizusmo:FFINFO:XDI';
+const DEFAULT_BASE = 'http://siambhau69.eu.cc';
+const DEFAULT_KEY = 'kzrizusmo:FFINFO:XDI';   // cadangan; sebaiknya diisi lewat FFINFO_KEY lalu hapus baris ini
 const REGIONS = ['ID', 'SG', 'BD', 'IND', 'TH', 'VN'];
 
-// Setiap panggilan ke API memakai kuota harian, jadi hasil disimpan sementara.
+// Cache di memori hanya berlaku sementara per server Cloudflare; cache utama memakai Cache API di bawah.
 const regionCache = new Map();   // uid -> region yang berhasil
 const missCache = new Map();     // uid -> waktu terakhir tidak ditemukan
 const MISS_TTL = 10 * 60 * 1000;
+
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  'Access-Control-Allow-Headers': 'Accept, Content-Type',
+  'Content-Type': 'application/json; charset=utf-8'
+};
+const json = (obj, status = 200, extra = {}) => new Response(JSON.stringify(obj), { status, headers: Object.assign({}, CORS, extra) });
 
 function num(v) { const n = Number(v); return Number.isFinite(n) ? n : undefined; }
 function icon(id) { return id ? { id: Number(id) } : null; }
@@ -79,7 +90,9 @@ function toProfile(j, uid, region) {
 // Kesalahan yang menandakan masalah key/kuota (bukan UID salah): jangan lanjut coba region lain.
 const SERVICE_ERR = /key|quota|kuota|limit|expire|unauthor|forbidden|suspend|inactive/i;
 
-async function ask(uid, region) {
+async function ask(env, uid, region) {
+  const BASE = String(env.FFINFO_BASE || DEFAULT_BASE).replace(/\/+$/, '');
+  const KEY = env.FFINFO_KEY || DEFAULT_KEY;
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 12000);
   try {
@@ -98,38 +111,50 @@ async function ask(uid, region) {
   } finally { clearTimeout(timer); }
 }
 
-module.exports = async function (req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS');
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  if (req.method === 'OPTIONS') return res.status(204).end();
-  const q = req.query || {};
-  const uid = String(q.id || q.uid || '').trim();
-  if (!/^\d{5,15}$/.test(uid)) return res.status(400).json({ ok: false, error: 'UID tidak valid' });
+async function handle(request, env, ctx) {
+  env = env || {};
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  if (request.method !== 'GET' && request.method !== 'HEAD') return json({ ok: false, error: 'Metode tidak didukung.' }, 405);
+
+  const q = new URL(request.url).searchParams;
+  const uid = String(q.get('id') || q.get('uid') || '').trim();
+  if (!/^\d{5,15}$/.test(uid)) return json({ ok: false, error: 'UID tidak valid' }, 400);
+
+  const want = String(q.get('region') || '').toUpperCase();
+  const cache = (typeof caches !== 'undefined' && caches.default) ? caches.default : null;
+  const cacheKey = new Request('https://ff-cache.invalid/api/ff?id=' + uid + (want ? '&region=' + want : ''));
+  if (cache) {
+    try { const hit = await cache.match(cacheKey); if (hit) return new Response(hit.body, { status: hit.status, headers: Object.assign({}, CORS, { 'X-Cache': 'HIT' }) }); } catch (e) {}
+  }
 
   const miss = missCache.get(uid);
-  if (miss && Date.now() - miss < MISS_TTL) return res.status(404).json({ ok: false, error: 'UID Free Fire tidak ditemukan.' });
+  if (miss && Date.now() - miss < MISS_TTL) return json({ ok: false, error: 'UID Free Fire tidak ditemukan.' }, 404);
 
-  const want = String(q.region || '').toUpperCase();
   const order = [].concat(want ? [want] : [], regionCache.has(uid) ? [regionCache.get(uid)] : [], REGIONS)
     .filter((r, i, a) => /^[A-Z]{2,4}$/.test(r) && a.indexOf(r) === i);
 
   let last = null;
   for (const region of order) {
-    const r = await ask(uid, region);
+    const r = await ask(env, uid, region);
     if (r.j) {
       regionCache.set(uid, region);
       missCache.delete(uid);
-      res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
-      return res.status(200).json({ ok: true, uid, source: 'siambhau', profile: toProfile(r.j, uid, region) });
+      const resp = json({ ok: true, uid, source: 'siambhau', profile: toProfile(r.j, uid, region) }, 200, { 'Cache-Control': 'public, max-age=60, s-maxage=300' });
+      if (cache) { try { const p = cache.put(cacheKey, resp.clone()); if (ctx && ctx.waitUntil) ctx.waitUntil(p); } catch (e) {} }
+      return resp;
     }
     last = r;
     if (r.net || r.service) break;
   }
   if (last && (last.net || last.service)) {
-    return res.status(last.service ? last.status : 502).json({ ok: false, error: last.err });
+    return json({ ok: false, error: last.err }, last.service ? last.status : 502);
   }
   missCache.set(uid, Date.now());
-  return res.status(404).json({ ok: false, error: 'UID Free Fire tidak ditemukan.' });
-};
-module.exports.toProfile = toProfile;
+  return json({ ok: false, error: 'UID Free Fire tidak ditemukan.' }, 404);
+}
+
+// Cloudflare Pages Functions
+export async function onRequest(context) { return handle(context.request, context.env, context); }
+// Cloudflare Workers
+export default { fetch(request, env, ctx) { return handle(request, env, ctx); } };
+export { toProfile };
