@@ -139,6 +139,8 @@ B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
      closeProgDownloadFailModal, copyProgDownloadLink (tidak ada pemanggil sejak tombol Download Progress dihapus).
    - Nomor build <meta name="kz-build"> dinaikkan ke jastip-v4-20261122-bersih supaya HP yang masih menyimpan versi lama
      (Home dengan kartu Zusmo Shadow/Old, navbar lama) membersihkan cache sekali dan memuat file terbaru. WAJIB dinaikkan lagi tiap rilis.
+ * Admin CS lama yang memakai kzrizusmo_store sebagai tujuan: fungsi zcCsOwner (diganti zcCsPeer + zcCsRole), API window.__zcCs.isOwner (diganti
+   window.__zcCs.role), fungsi csOwnerMode di zcai-js (diganti csInboxMode), dan teks subjudul 'kzrizusmo_store' di tampilan chat Admin CS.
 
 C. PETA SUMBER TUNGGAL (tiap fitur hanya tinggal di sini; ubah di sini)
 
@@ -162,6 +164,11 @@ C. PETA SUMBER TUNGGAL (tiap fitur hanya tinggal di sini; ubah di sini)
    id ff-hub-script, (3) peta navigasi (nav map) di script utama
    (cari jwt:["cekidff", ...]).
  * Live chat: #zcChat dan script id zc-chat-script. Cek admin di server: fungsi zusmo_is_admin (zusmo-is-admin.sql).
+ * Admin CS (tombol headset #zcCsOpen di Live Chat) BERBEDA dari akun kzrizusmo_store. Akun Admin CS = daftar ZC_CS_USERNAMES (biella, nanaa_orikids)
+   di zc-chat-script (zcCsRole, zcCsConv, zcCsPeer, findCsUids). Pengguna biasa: tombol CS = chat dengan akun CS yang ditetapkan tetap dari id
+   pengguna, tidak muncul di daftar chat. Chat ke kzrizusmo_store = DM biasa, muncul di daftar chat (dashboard Live Chat), bukan di Admin CS.
+   Akun CS: percakapan dengan non-staf hanya tampil di inbox tombol Admin CS, tidak di daftar chat. Akun kzrizusmo_store: tombol Admin CS membuka
+   panel pantau hanya-baca berisi chat pengguna ke akun-akun CS (window.__zcCsMon -> openPanel(true) di zc-chat-script).
  * Mode maintenance Supabase (SEMENTARA): window.ZUSMO_SB_PAUSED diatur OTOMATIS oleh cek kesehatan di script id kz-sb-pause (script pertama di <head>; probe /auth/v1/health, status di localStorage kz_sb_health, muat ulang otomatis saat status berubah). Tidak ada flag manual lagi. Blok jaringan di kz-sb-pause, kartu maintenance (satu komponen: logo putih besar, tulisan Maintenance, tombol Kembali) dan pita "Mode tamu" dan pop up kzSbMaintModal (keduanya tidak tampil di 5 halaman utama: #home, #leaderboardTab, #progressTab, #communityTab, #developerTab) di script id kz-sb-maint sebelum </body>, guard kecil di zauShowGate, zauBootstrapWebsiteGate, start(), prmSyncScore, claim(), askCode, apOpenPasswordModal, openRedeemModal, kzRedeemFetch, vip_keys_idx fetch.
  * Back/riwayat: HANYA script id kz-back-router (KzBack.layer/replace/back/idle/dropPages; hook kz:pagebefore dan kz:pageshown).
  * Event Referral Kiosgamer: halaman #kgRefEvent, script id kg-ref-script, tombol hadiah #kgRefTopBtn di top bar
@@ -185,7 +192,7 @@ D. CHECKLIST SEBELUM MENGIRIM HASIL
 ##########################################################################
 -->
 <html lang="id"><head>
-<meta name="kz-build" content="jastip-v4-20261122-cs-inbox3">
+<meta name="kz-build" content="jastip-v4-20261122-cs-split1">
 <script id="kz-sb-pause">
 /* ===== MODE TAMU OTOMATIS SUPABASE (cek kesehatan) =====
    Tidak ada flag manual. Saat Supabase mati / kuota habis (jaringan gagal, HTTP 402 atau 5xx) halaman otomatis
@@ -13942,7 +13949,7 @@ function renderConvs(){
  var box=$('zcConvList');box.textContent='';
  if(S.filter==='group')return;
  var q=(S.usersQ||'').toLowerCase();
- var arr=Object.keys(S.convs).map(function(k){return S.convs[k];}).sort(function(a,b){return Date.parse(b.last_at||0)-Date.parse(a.last_at||0);});
+ var arr=Object.keys(S.convs).filter(function(k){return !zcCsConv(k);}).map(function(k){return S.convs[k];}).sort(function(a,b){return Date.parse(b.last_at||0)-Date.parse(a.last_at||0);});
  if(S.filter==='unread')arr=arr.filter(function(c){return c.unread>0;});
  if(q)arr=arr.filter(function(c){var p=S.profiles[c.peer_id]||{};return String(p.username||'').toLowerCase().indexOf(q)!==-1||String(c.last_content||'').toLowerCase().indexOf(q)!==-1;});
  if(!arr.length){
@@ -14104,7 +14111,7 @@ function refreshTypingUI(){
  if(S.peer){var sub=$('zcPeerSub');if(sub){var t2=typingLabel('private',S.peer);if(t2)sub.textContent=t2;else renderPeerHead();}}
 }
 function receiveTyping(p){var x=p&&p.payload||p;if(!x||!x.user_id||x.user_id===S.me.id)return;
- if(x.scope==='private'&&x.peer_id===S.me.id&&zcCsOwner()&&String(x.user_id)===zcCsOwner()){try{if(window.__zcCsTy)window.__zcCsTy(!!x.typing);}catch(e){}return;}
+ if(x.scope==='private'&&x.peer_id===S.me.id&&zcCsUser()&&isCsUid(String(x.user_id))){try{if(window.__zcCsTy)window.__zcCsTy(!!x.typing);}catch(e){}return;}
  if(x.scope==='private'&&!(x.peer_id===S.me.id&&x.user_id===S.peer))return;
  var k=x.scope==='group'?'g:'+x.user_id:'p:'+x.user_id+':'+(x.peer_id||'');
  if(x.typing){S.typingState[k]={scope:x.scope,grp:x.grp||'community',user_id:x.user_id,peer_id:x.peer_id,username:x.username,until:Date.now()+3500};clearTimeout(S.typingTimers[k]);S.typingTimers[k]=setTimeout(function(){delete S.typingState[k];delete S.typingTimers[k];refreshTypingUI();},3600);}
@@ -14218,7 +14225,7 @@ async function zcwShow(){
 function onGlobalInsert(m){try{zcXpLive(m);}catch(e){}if(!m||!m.id||gList.ids[m.id])return;if((m.grp||'community')!==zcCurGrp())return;if(m.content==null&&m.message!=null)m.content=m.message;try{zcWelcomePush(m);}catch(e){}var done=function(){if(!S.me||gList.ids[m.id])return;fillName(m);var mine=String(m.user_id)===String(S.me.id),wasView=groupViewing(),added=gList.add(m,m.user_id===S.me.id);if(added&&!mine&&!m.deleted_at&&!isPinMarker(m)&&!wasView&&onceFor(S.gCounted,m.id)){if(S.unreadRpc!==false){S.gUnreadN=(S.gUnreadN||0)+1;S.unreadMut++;scheduleUnread(1500);}renderGroupRow();renderBadges();}};ensureProfiles([m.user_id]).then(done,done);}
 function onGlobalUpdate(m){if(!m||!m.id)return;if(m.content==null){if(m.message!=null)m.content=m.message;else delete m.content;}gList.patch(m);if(m.deleted_at)scheduleUnread(600);}
 function onGlobalDelete(m){if(!m||m.id==null)return;gList.remove(m.id);scheduleUnread(600);}
-function onPmInsert(m){if(!m||!m.id||zcBotHidden(m))return;if(zcCsIn(m))return;var mine=m.sender_id===S.me.id,peer=mine?m.receiver_id:m.sender_id;if(!mine)markDelivered(m);if(!mine&&iAmOwner()&&!m.deleted_at&&!zcRxIs(m)&&!isPinMarker(m)){try{if(window.__zcCsNotify)window.__zcCsNotify(m);}catch(e){}}if(S.peer===peer&&pList.ids[m.id])return;var c=S.convs[peer]||(S.convs[peer]={peer_id:peer,unread:0});var _rx=zcRxIs(m);if(!_rx&&(!c.last_at||Date.parse(m.created_at)>=Date.parse(c.last_at))){c.last_content=txtOf(m);c.last_at=m.created_at;c.last_sender=m.sender_id;}if(S.peer===peer)pList.add(m,mine);if(!mine){var viewing=S.peer===peer&&S.tab==='private'&&pageActive()&&!document.hidden;if(viewing)markRead(peer);else if(!_rx&&!m.deleted_at&&onceFor(S.pmCounted,m.id)){c.unread=(c.unread||0)+1;S.unreadMut++;scheduleUnread(1500);}}ensureProfiles([peer]).then(function(){renderConvs();if(S.peer===peer)renderPeerHead();});renderConvs();renderBadges();if(S.peer===peer)setComposerState();}
+function onPmInsert(m){if(!m||!m.id||zcBotHidden(m))return;if(zcCsIn(m))return;var mine=m.sender_id===S.me.id,peer=mine?m.receiver_id:m.sender_id;if(!mine)markDelivered(m);if(!mine&&iAmCs()&&zcCsConv(peer)&&!m.deleted_at&&!zcRxIs(m)&&!isPinMarker(m)){try{if(window.__zcCsNotify)window.__zcCsNotify(m);}catch(e){}}if(S.peer===peer&&pList.ids[m.id])return;var c=S.convs[peer]||(S.convs[peer]={peer_id:peer,unread:0});var _rx=zcRxIs(m);if(!_rx&&(!c.last_at||Date.parse(m.created_at)>=Date.parse(c.last_at))){c.last_content=txtOf(m);c.last_at=m.created_at;c.last_sender=m.sender_id;}if(S.peer===peer)pList.add(m,mine);if(!mine){var viewing=S.peer===peer&&S.tab==='private'&&pageActive()&&!document.hidden;if(viewing)markRead(peer);else if(!_rx&&!m.deleted_at&&onceFor(S.pmCounted,m.id)){c.unread=(c.unread||0)+1;S.unreadMut++;scheduleUnread(1500);}}ensureProfiles([peer]).then(function(){renderConvs();if(S.peer===peer)renderPeerHead();});renderConvs();renderBadges();if(S.peer===peer)setComposerState();}
 function onPmUpdate(m){try{zcCsIn(m,true);}catch(e){}if(m&&S.me&&String(m.receiver_id)===String(S.me.id)&&(m.read_at!=null||m.deleted_at))scheduleUnread(400);if(m&&m.id&&S.peer&&(m.sender_id===S.me.id||m.receiver_id===S.me.id)){if(m.content==null){if(m.message!=null)m.content=m.message;else delete m.content;}pList.patch(m);}}
 function touch(){if(!S.sb||!S.ready)return;try{S.sb.rpc('zc_touch').then(function(){},function(){});}catch(e){}}
 async function markRead(peer){
@@ -15424,9 +15431,13 @@ var ZC_LIKE_WEIGHT=100;
 function likeShown(n){return +n||0;}
 /* Akun admin/developer yang otomatis di-ikuti + di-like oleh semua pengguna live chat */
 var ZC_OWNER_USERNAME='kzrizusmo_store';
+/* Akun Admin CS (BERBEDA dari kzrizusmo_store). Tombol Admin CS di Live Chat memakai akun-akun ini. */
+var ZC_CS_USERNAMES=['biella','nanaa_orikids'];
 /* ===== AKUN DEVELOPER: following dibekukan di 0 (hanya menerima pengikut) ===== */
 function isOwnerName(u){return String(u||'').replace(/^@/,'').trim().toLowerCase()===ZC_OWNER_USERNAME;}
 function iAmOwner(){return !!(S&&S.me&&isOwnerName(S.me.username));}
+function isCsName(u){return ZC_CS_USERNAMES.indexOf(String(u||'').replace(/^@/,'').trim().toLowerCase())!==-1;}
+function iAmCs(){return !!(S&&S.me&&isCsName(S.me.username));}
 function isOwnerUid(uid){
  if(!uid)return false;
  if(S.owner&&S.owner.uid&&String(S.owner.uid)===String(uid))return true;
@@ -15434,6 +15445,54 @@ function isOwnerUid(uid){
  var p=S.profiles&&S.profiles[uid];return !!(p&&isOwnerName(p.username));
 }
 S.owner={uid:null,busy:false,done:false,tryAt:0,tries:0};
+S.cs={uids:{},done:false,busy:null};
+function isCsUid(uid){
+ if(!uid)return false;uid=String(uid);
+ if(S.me&&String(S.me.id)===uid)return iAmCs();
+ var u=S.cs.uids;if(Object.keys(u).some(function(k){return u[k]===uid;}))return true;
+ var p=S.profiles&&S.profiles[uid];return !!(p&&isCsName(p.username));
+}
+function isStaffUid(uid){return isOwnerUid(uid)||isCsUid(uid);}
+/* Peran akun di fitur Admin CS: 'owner' (kzrizusmo_store), 'cs' (akun Admin CS), 'user' (pengguna biasa), '' (belum masuk). */
+function zcCsRole(){return !S||!S.me?'':(iAmOwner()?'owner':(iAmCs()?'cs':'user'));}
+/* Percakapan dengan peer ini adalah chat Admin CS (tampil di tombol Admin CS, bukan di daftar chat)? */
+function zcCsConv(peer){
+ if(!peer||!S.me)return false;
+ var r=zcCsRole();
+ if(r==='user')return isCsUid(peer);
+ if(r==='cs')return !isStaffUid(peer);
+ return false;
+}
+/* Akun CS tujuan chat pengguna biasa: dipilih tetap dari id pengguna (bagi rata ke semua akun CS). */
+function zcCsPeer(){
+ if(zcCsRole()!=='user')return null;
+ var u=S.cs.uids,n=ZC_CS_USERNAMES.length,h=0,id=String(S.me.id||''),i;
+ for(i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))%1000003;
+ var pick=u[ZC_CS_USERNAMES[h%n]];
+ if(pick)return pick;
+ for(i=0;i<n;i++){if(u[ZC_CS_USERNAMES[i]])return u[ZC_CS_USERNAMES[i]];}
+ return null;
+}
+async function findCsUids(){
+ var C=S.cs;
+ if(C.done)return C.uids;
+ if(C.busy)return C.busy;
+ C.busy=(async function(){
+  try{
+   var r=await S.sb.from('chat_profiles').select('user_id,username').in('username',ZC_CS_USERNAMES);
+   if(r.error)console.warn('[zc-chat] cari akun Admin CS:',r.error);
+   (r.data||[]).forEach(function(row){var k=String(row.username||'').toLowerCase();if(isCsName(k)&&UUID_RE.test(String(row.user_id||'')))C.uids[k]=String(row.user_id);});
+   for(var i=0;i<ZC_CS_USERNAMES.length;i++){
+    var nm=ZC_CS_USERNAMES[i];if(C.uids[nm])continue;
+    var q=await S.sb.from('chat_profiles').select('user_id,username').ilike('username',nm.replace(/_/g,'\\_')).limit(1);
+    var row=q.data&&q.data[0];if(row&&UUID_RE.test(String(row.user_id||'')))C.uids[nm]=String(row.user_id);
+   }
+   C.done=ZC_CS_USERNAMES.every(function(k){return !!C.uids[k];});
+  }catch(e){console.warn('[zc-chat] cari akun Admin CS:',e);}
+  C.busy=null;return C.uids;
+ })();
+ return C.busy;
+}
 /* Batas chat ke admin: maks 3 pesan beruntun sebelum admin membalas; setelah admin pernah membalas, maks 5 pesan beruntun. Admin membalas = hitungan reset. */
 var ZC_ADMIN_MAX_FIRST=3,ZC_ADMIN_MAX_AFTER_REPLY=5;
 function adminLimit(){
@@ -15450,6 +15509,7 @@ function adminLimit(){
 function isAdminPeer(uid){
  if(!uid)return false;
  if(S.owner&&S.owner.uid===uid)return true;
+ if(isCsUid(uid))return true;
  var p=S.profiles[uid];
  return !!(p&&(p.is_admin||String(p.username||'').toLowerCase()===ZC_OWNER_USERNAME));
 }
@@ -15503,44 +15563,52 @@ window.__zcFollowList=async function(kind){
    return {rows:ids.map(function(id){var p=S.profiles[id]||{};return {id:id,name:p.display_name||p.username||'Pengguna',color:p.display_name?(p.name_color||''):'',user:p.username||'',src:logoSrcFor(id)||p.avatar_url||''};})};
  }catch(e){console.warn('[zc-chat] follow list:',e);return {err:'net'};}
 };
-/* ===== CS ADMIN: chat ke akun admin (kzrizusmo_store) lewat tombol CS di Live Chat. Memakai pesan privat biasa (admin melihatnya di inbox-nya),
-   tetapi thread ini DISEMBUNYIKAN dari daftar chat, badge Community, dan pencarian pengguna: hanya tampil saat tombol CS dibuka. ===== */
+/* ===== ADMIN CS: tombol headset di Live Chat. Admin CS BERBEDA dari akun kzrizusmo_store.
+   - Pengguna biasa: chat lewat tombol CS = pesan privat ke akun CS yang ditetapkan (zcCsPeer). Thread ini DISEMBUNYIKAN dari daftar chat,
+     badge Community, dan pencarian pengguna: hanya tampil saat tombol CS dibuka. Chat ke kzrizusmo_store tetap DM biasa di daftar chat.
+   - Akun CS (ZC_CS_USERNAMES): percakapan dengan non-staf hanya tampil di inbox tombol Admin CS (zcCsConv), bukan di daftar chat.
+   - Akun kzrizusmo_store: tombol Admin CS membuka panel pantau hanya-baca berisi chat pengguna ke akun-akun CS (window.__zcCsMon). ===== */
 S.csUnread=0;S.csSeen={};
-function zcCsOwner(){return(S.owner&&S.owner.uid&&S.me&&!iAmOwner())?String(S.owner.uid):null;}
+function zcCsUser(){return zcCsRole()==='user';}
 function zcCsBadge(){try{if(window.__zcCsBadge)window.__zcCsBadge(S.csUnread||0);}catch(e){}}
-function zcCsPurge(){var o=zcCsOwner();if(!o)return;var c=S.convs[o];if(c){S.csUnread=c.unread||0;delete S.convs[o];zcCsBadge();}}
+function zcCsPurge(){
+ if(!zcCsUser())return;
+ var u=0,hit=false;
+ Object.keys(S.convs).forEach(function(k){if(!isCsUid(k))return;u+=S.convs[k].unread||0;delete S.convs[k];hit=true;});
+ if(hit){S.csUnread=u;zcCsBadge();}
+}
 function zcCsSync(){zcCsBadge();try{renderBadges();}catch(e){}}
 function zcCsCv(m){return{raw:rawContent(m),id:m.id,mine:String(m.sender_id)===String(S.me.id),t:txtOf(m),at:m.created_at,read:!!m.read_at,del:!!m.deleted_at,rx:!!(zcRxIs(m)||isPinMarker(m))};}
 function zcCsIn(m,upd){
- var o=zcCsOwner();if(!o||!m||!m.sender_id||!m.receiver_id)return false;
+ if(!zcCsUser()||!m||!m.sender_id||!m.receiver_id)return false;
  var mine=String(m.sender_id)===String(S.me.id),peer=mine?String(m.receiver_id):String(m.sender_id);
- if(peer!==o)return false;
+ if(!isCsUid(peer))return false;
  var open=!!(window.__zcCsOpen&&window.__zcCsOpen()),first=!S.csSeen[m.id];
  if(!upd){
   S.csSeen[m.id]=1;
-  if(first&&!mine){markDelivered(m);if(!zcRxIs(m)&&!m.deleted_at){if(open&&!document.hidden)markRead(o);else{S.csUnread=(S.csUnread||0)+1;zcCsSync();}}}
+  if(first&&!mine){markDelivered(m);if(!zcRxIs(m)&&!m.deleted_at){if(open&&!document.hidden)markRead(peer);else{S.csUnread=(S.csUnread||0)+1;zcCsSync();}}}
  }
  try{if(window.__zcCsPush)window.__zcCsPush(m.content==null&&m.message!=null?Object.assign({},m,{content:m.message}):m,!!upd);}catch(e){}
  return true;
 }
 window.__zcCs={
- isOwner:function(){return !!(S.me&&iAmOwner());},
+ role:function(){return zcCsRole();},
  inboxLoad:async function(){
-  if(!S.me||!S.me.id||!iAmOwner())throw new Error('Hanya akun admin.');
-  await loadConvs();return Object.keys(S.convs).length;
+  if(zcCsRole()!=='cs')throw new Error('Hanya akun Admin CS.');
+  await loadConvs();return Object.keys(S.convs).filter(zcCsConv).length;
  },
- inboxUnread:function(){var t=0;Object.keys(S.convs||{}).forEach(function(k){t+=S.convs[k].unread||0;});return t;},
+ inboxUnread:function(){var t=0;Object.keys(S.convs||{}).forEach(function(k){if(zcCsConv(k))t+=S.convs[k].unread||0;});return t;},
  peerInfo:function(m){
   try{var id=String(m.sender_id||''),p=S.profiles[id]||{},t=String(txtOf(m)||'');
    if(t.indexOf('[[ZC_')===0||rawContent(m).indexOf('[[ZC_')===0)t='Mengirim stiker, foto, atau video';
    return{id:id,name:(p.display_name&&String(p.display_name).trim())||p.username||'Pengguna',text:t.slice(0,120)};
   }catch(e){return{id:'',name:'Pengguna',text:''};}
  },
- inboxCounts:function(){var a=0,u=0,r=0;Object.keys(S.convs||{}).forEach(function(k){var c=S.convs[k];a++;if(c.unread)u++;if(c.last_sender&&S.me&&c.last_sender!==S.me.id)r++;});return{all:a,unread:u,unreplied:r};},
+ inboxCounts:function(){var a=0,u=0,r=0;Object.keys(S.convs||{}).forEach(function(k){if(!zcCsConv(k))return;var c=S.convs[k];a++;if(c.unread)u++;if(c.last_sender&&S.me&&c.last_sender!==S.me.id)r++;});return{all:a,unread:u,unreplied:r};},
  inboxPaint:function(box,onPick,q,opt){
   opt=opt||{};var f=opt.filter||'all',notes=opt.notes||{};
   q=String(q||'').trim().toLowerCase();box.textContent='';
-  var arr=Object.keys(S.convs).map(function(k){return S.convs[k];}).sort(function(a,b){return Date.parse(b.last_at||0)-Date.parse(a.last_at||0);});
+  var arr=Object.keys(S.convs).filter(function(k){return zcCsConv(k);}).map(function(k){return S.convs[k];}).sort(function(a,b){return Date.parse(b.last_at||0)-Date.parse(a.last_at||0);});
   if(f==='unread')arr=arr.filter(function(c){return c.unread>0;});
   if(f==='unreplied'){arr=arr.filter(function(c){return c.last_sender&&S.me&&c.last_sender!==S.me.id;}).sort(function(a,b){return Date.parse(a.last_at||0)-Date.parse(b.last_at||0);});}
   if(q)arr=arr.filter(function(c){var p=S.profiles[c.peer_id]||{};return String(p.username||'').toLowerCase().indexOf(q)!==-1||String(p.display_name||'').toLowerCase().indexOf(q)!==-1||String(c.last_content||'').toLowerCase().indexOf(q)!==-1||String(notes[c.peer_id]||'').toLowerCase().indexOf(q)!==-1;});
@@ -15571,8 +15639,8 @@ window.__zcCs={
  openPeer:function(id){return openThread(id);},
  unread:function(){return S.csUnread||0;},
  admin:function(){return !!(S.me&&(iAmOwner()||S.me.is_admin));},
- typing:function(on){var o=zcCsOwner();if(!o||!S.typingChannel||!S.me)return;var now=Date.now();if(on&&now-(S.csTyLast||0)<850)return;S.csTyLast=now;try{S.typingChannel.send({type:'broadcast',event:'typing',payload:{scope:'private',user_id:S.me.id,username:S.me.username||'Pengguna',peer_id:o,grp:zcCurGrp(),typing:!!on}});}catch(e){}},
- online:function(){var o=S.owner&&S.owner.uid;return o?!!(S.online&&S.online[o]):null;},
+ typing:function(on){var o=zcCsPeer();if(!o||!S.typingChannel||!S.me)return;var now=Date.now();if(on&&now-(S.csTyLast||0)<850)return;S.csTyLast=now;try{S.typingChannel.send({type:'broadcast',event:'typing',payload:{scope:'private',user_id:S.me.id,username:S.me.username||'Pengguna',peer_id:o,grp:zcCurGrp(),typing:!!on}});}catch(e){}},
+ online:function(){var o=zcCsPeer();return o?!!(S.online&&S.online[o]):null;},
  cv:function(m){return zcCsCv(m);},
  stk:function(){var a=[];for(var n=1;n<=ZC_STK_N;n++)a.push({n:n,src:zcStkSrc(n)});return a;},
  node:function(t){
@@ -15616,15 +15684,16 @@ window.__zcCs={
  load:async function(){
   await window.__zcCtx();
   if(!S.me||!S.me.id)throw new Error('Masuk dulu untuk chat dengan admin.');
-  if(iAmOwner())throw new Error('Ini akun admin.');
-  var o=await findOwnerUid();if(!o)throw new Error('Akun admin belum ditemukan. Coba lagi sebentar.');
+  if(zcCsRole()!=='user')throw new Error('Ini akun admin.');
+  await findCsUids();
+  var o=zcCsPeer();if(!o)throw new Error('Akun Admin CS belum ditemukan. Coba lagi sebentar.');
   var t=await fetchThread(o,null),rows=t.rows.map(zcCsCv).filter(function(r){return !r.rx;});
   t.rows.forEach(function(m){S.csSeen[m.id]=1;});
-  return{owner:String(o),rows:rows};
+  return{peer:String(o),rows:rows};
  },
- read:function(){var o=zcCsOwner();S.csUnread=0;zcCsSync();if(o)markRead(o);},
+ read:function(){var o=zcCsPeer();S.csUnread=0;zcCsSync();if(o)markRead(o);},
  send:async function(raw,rows,isMarker){
-  var txt=normalizeSend(raw),peer=zcCsOwner();
+  var txt=normalizeSend(raw),peer=zcCsPeer();
   if(!peer||!S.ready||!S.me||!S.me.username)return{err:'Masuk dulu untuk chat dengan admin.'};
   if(S.me.blacklisted)return{err:'Akunmu sedang dibatasi dan tidak bisa mengirim pesan.'};
   if(!txt)return{err:''};
@@ -16889,7 +16958,7 @@ async function start(){
   if(!S.gSeen)markGroupSeen();renderGroupRow();try{zcLoadExtraPreviews(true);}catch(e){}
   try{await loadConvs();}catch(e){console.warn('[zc-chat] load convs',e);}
   subscribeAll();
-  S.ready=true;zauHideGate();zauSetAccountButton(true);if(typeof zcdReport==='function')zcdReport(true,1200);setTimeout(function(){try{zcPubSync();}catch(e){}},1500);setComposerState();renderConn();renderMe();refreshMyMod();refreshMySocial();syncProfileExtras();syncNameColor();syncNote();syncStyle();autoFollowOwner();zcAutoGreetSoon();
+  S.ready=true;zauHideGate();zauSetAccountButton(true);if(typeof zcdReport==='function')zcdReport(true,1200);setTimeout(function(){try{zcPubSync();}catch(e){}},1500);setComposerState();renderConn();renderMe();refreshMyMod();refreshMySocial();syncProfileExtras();syncNameColor();syncNote();syncStyle();autoFollowOwner();findCsUids().then(function(){renderConvs();renderBadges();}).catch(function(){});zcAutoGreetSoon();
   loadPin();loadSlow();
   if(!S.touchTimer)S.touchTimer=setInterval(touch,TOUCH_MS);
   if(!S.pollTimer)S.pollTimer=setInterval(pollTick,15000);
@@ -18453,11 +18522,12 @@ renderConvs();renderBadges();renderConn();onPageToggle();
   if(retry){var rb=el('button','zca-retry','Coba lagi');rb.type='button';rb.addEventListener('click',retry);b.appendChild(rb);}
   P.body.appendChild(b);
  }
- function openPanel(){
-  ensurePanel();P.ov.hidden=false;
+ function openPanel(cs){
+  if(!!cs!==!!P.cs)P.q='';
+  P.cs=!!cs;ensurePanel();P.ov.hidden=false;
   requestAnimationFrame(function(){P.ov.classList.add('on');});
   P.top.textContent='';P.foot.textContent='';P.foot.hidden=true;
-  setHead({title:'Pantau chat pribadi',sub:'Memeriksa akses\u2026'});
+  setHead({title:panelTitle(),sub:'Memeriksa akses\u2026'});
   if(!S.sb||!S.me){stateBox('zca-err','fa-plug-circle-xmark','Chat belum tersambung. Tutup lalu coba lagi.');return;}
   skeleton(5);
   rpc('zc_audit_is_admin').then(function(ok){
@@ -18467,7 +18537,7 @@ renderConvs();renderBadges();renderConn();onPageToggle();
  }
  function showList(){
   P.pair=null;P.foot.textContent='';P.foot.hidden=true;P.top.textContent='';
-  setHead({title:'Pantau chat pribadi',sub:'Memuat\u2026',refresh:true});
+  setHead({title:panelTitle(),sub:'Memuat\u2026',refresh:true});
   var w=el('div','zca-sw');
   var si=ico('fa-magnifying-glass');si.className+=' zca-si';
   var q=el('input','zca-q');q.type='text';q.placeholder='Cari username';q.maxLength=30;q.value=P.q||'';q.autocomplete='off';q.setAttribute('autocapitalize','off');q.setAttribute('spellcheck','false');q.setAttribute('enterkeyhint','search');
@@ -18478,16 +18548,33 @@ renderConvs();renderBadges();renderConn();onPageToggle();
   w.appendChild(si);w.appendChild(q);w.appendChild(qx);P.top.appendChild(w);sync();
   loadConv(P.q);
  }
+ function panelTitle(){return P.cs?'Chat Admin CS':'Pantau chat pribadi';}
+/* Chat pengguna ke semua akun Admin CS (tanpa percakapan sesama staf). Dipakai tombol Admin CS di akun kzrizusmo_store. */
+ function csPairs(query){
+  var q=String(query||'').toLowerCase().replace(/^@/,'');
+  return Promise.all(ZC_CS_USERNAMES.map(function(u){return rpc('zc_admin_dm_conversations',{p_query:u,p_limit:60});})).then(function(all){
+   var seen={},out=[];
+   all.forEach(function(rows){(rows||[]).forEach(function(r){
+    var k=[r.user_a,r.user_b].sort().join('|');if(seen[k])return;seen[k]=1;
+    var ua=String(r.username_a||''),ub=String(r.username_b||''),csA=isCsName(ua),csB=isCsName(ub);
+    if(csA===csB||isOwnerName(csA?ub:ua))return;
+    if(q&&(ua+' '+ub).toLowerCase().indexOf(q)===-1)return;
+    out.push(r);
+   });});
+   return out.sort(function(x,y){return Date.parse(y.last_at||0)-Date.parse(x.last_at||0);});
+  });
+ }
+ window.__zcCsMon=function(){openPanel(true);};
  function loadConv(query){
   query=query||'';
   var my=++P.seq;skeleton(5);
   if(P.sub)P.sub.textContent='Memuat\u2026';
-  rpc('zc_admin_dm_conversations',{p_query:query||null,p_limit:60}).then(function(rows){
+  (P.cs?csPairs(query):rpc('zc_admin_dm_conversations',{p_query:query||null,p_limit:60})).then(function(rows){
    if(my!==P.seq)return;
    P.body.textContent='';
    var n=rows?rows.length:0;
    if(P.sub)P.sub.textContent=!n?'Khusus admin':(n>=60?'60 percakapan terbaru':n+' percakapan');
-   if(!n){stateBox('zca-empty',query?'fa-magnifying-glass':'fa-comments',query?('Tidak ada percakapan untuk "'+query+'".'):'Belum ada percakapan.');return;}
+   if(!n){stateBox('zca-empty',query?'fa-magnifying-glass':'fa-comments',query?('Tidak ada percakapan untuk "'+query+'".'):(P.cs?'Belum ada chat ke Admin CS.':'Belum ada percakapan.'));return;}
    rows.forEach(function(r){
     var a=nm(r.user_a,r.username_a),c=nm(r.user_b,r.username_b);
     var btn=el('button','zca-row');btn.type='button';
@@ -18507,7 +18594,7 @@ renderConvs();renderBadges();renderConn();onPageToggle();
   P.pair=pair;P.top.textContent='';P.foot.textContent='';P.foot.hidden=true;
   setHead({title:pair.na+' \u2194 '+pair.nb,sub:'Membuka\u2026',back:showList});
   var my=++P.seq;skeleton(4);
-  rpc('zc_admin_dm_open',{p_user_a:pair.a,p_user_b:pair.b,p_reason:'Pemantauan admin',p_limit:300}).then(function(rows){
+  rpc('zc_admin_dm_open',{p_user_a:pair.a,p_user_b:pair.b,p_reason:P.cs?'Pantau Admin CS':'Pemantauan admin',p_limit:300}).then(function(rows){
    if(my!==P.seq)return;
    showThread(pair,Array.isArray(rows)?rows:[]);
   }).catch(function(e){if(my!==P.seq)return;if(P.sub)P.sub.textContent='';stateBox('zca-err','fa-triangle-exclamation',errMsg(e),function(){openThread(pair);});});
@@ -19502,7 +19589,7 @@ function zcnPickPaint(){
  p.list.textContent='';
  var me=S.me&&S.me.id;
  var arr=Object.keys(S.convs||{}).map(function(k){return S.convs[k];}).filter(function(c){
-  var id=c&&c.peer_id;if(!id||id===me)return false;
+  var id=c&&c.peer_id;if(!id||id===me||zcCsConv(id))return false;
   if(typeof ZC_BOT_ID!=='undefined'&&id===ZC_BOT_ID)return false;
   var pr=S.profiles[id]||{};if(pr.blacklisted)return false;
   if(q&&String(pr.username||'').toLowerCase().indexOf(q)===-1&&String(pr.display_name||'').toLowerCase().indexOf(q)===-1)return false;
@@ -22873,7 +22960,7 @@ window.__zcCsViewHtml=`<div class="zc-view" id="zcCsView" role="dialog" aria-lab
   <div class="zc-thread-head">
     <button type="button" class="zc-back" id="zcCsBack" aria-label="Kembali ke daftar chat"><i class="fa-solid fa-arrow-left"></i></button>
     <span class="zc-av sm zcai-av zcai-cs-av" aria-hidden="true"><i class="fa-solid fa-headset"></i></span>
-    <div class="zc-thread-title"><b>Admin CS</b><small id="zcCsSub">kzrizusmo_store</small></div>
+    <div class="zc-thread-title"><b>Admin CS</b><small id="zcCsSub">Tim Admin CS</small></div>
   </div>
   <div class="zc-list" id="zcCsList" aria-live="polite"></div>
   <div class="zcai-cs-tpl" id="zcCsTpl" role="group" aria-label="Template pesan"><button type="button" data-t="Halo admin, saya mau tanya soal order. ID/nomor order: ">Tanya order</button><button type="button" data-t="Halo admin, saya ada kendala pembayaran. Metode bayar: , nominal: , masalahnya: ">Kendala pembayaran</button><button type="button" data-t="Halo admin, saya mau lapor bug. Halaman/fitur: , masalahnya: ">Lapor bug</button></div>
@@ -22906,7 +22993,7 @@ var msgs=[],busy=false;
 function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(a))msgs=a.filter(function(m){return m&&(m.r==='u'||m.r==='a')&&typeof m.t==='string'}).slice(-MAX)}catch(e){msgs=[]}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(msgs.slice(-MAX)))}catch(e){}}
 
-/* ---- Admin CS (chat ke kzrizusmo_store; tidak muncul di daftar chat) ---- */
+/* ---- Admin CS (chat ke akun Admin CS, BUKAN kzrizusmo_store; tidak muncul di daftar chat) ---- */
 var csView,csList,csIn,csSendBtn,csSub,csRows=[],csOn=false,csLoaded=false,csBusy=false;
 var csInbox,csInboxList,csInboxQ,csInboxSub,csInboxOn=false,csFrom=false,csInboxTimer=0;
 function csApi(){return window.__zcCs||null}
@@ -22940,18 +23027,18 @@ function csPresence(){
   if(csTy)return;
   var api=csApi(),on=api&&api.online?api.online():null,f=$('zcCsOpen');
   if(f){f.classList.toggle('is-on',on===true);f.title=on?'Admin CS (online)':'Admin CS'}
-  if(csSub&&csLoaded)csSub.textContent=on===true?'Online':(on===false?'Offline \u00b7 dibalas saat online':'kzrizusmo_store');
+  if(csSub&&csLoaded)csSub.textContent=on===true?'Online':(on===false?'Offline \u00b7 dibalas saat online':'Tim Admin CS');
   if(csSub)csSub.classList.toggle('zcai-cs-live',on===true);
 }
-function csBadge(n){var d=$('zcCsDot');if(!d)return;var a0=csApi();if(a0&&a0.isOwner&&a0.isOwner()&&a0.inboxUnread)n=a0.inboxUnread();d.textContent=n>99?'99+':String(n||'');d.hidden=!n}
+function csBadge(n){var d=$('zcCsDot');if(!d)return;var a0=csApi();if(a0&&a0.role&&a0.role()==='cs'&&a0.inboxUnread)n=a0.inboxUnread();d.textContent=n>99?'99+':String(n||'');d.hidden=!n}
 async function csLoad(){
   var api=csApi();if(!api){toast('Chat belum siap. Coba lagi sebentar.');return}
   csSub.textContent='Memuat…';
   try{
-    var r=await api.load();csRows=r.rows;csLoaded=true;csSub.textContent='kzrizusmo_store';csPresence();
+    var r=await api.load();csRows=r.rows;csLoaded=true;csSub.textContent='Tim Admin CS';csPresence();
     csRender();if(csOn)api.read();
   }catch(e){
-    csSub.textContent='kzrizusmo_store';
+    csSub.textContent='Tim Admin CS';
     var m=e&&e.message?String(e.message):'';
     toast(/auth_required/.test(m)?'Masuk akun Live Chat dulu, lalu coba lagi.':(m&&m.length<90?m:'Gagal memuat chat admin. Coba lagi.'));
     if(/Ini akun admin/.test(m))closeCs();
@@ -22988,7 +23075,7 @@ async function csDo(){
   csIn.focus&&csIn.focus();
 }
 var cmpCs;
-function csOwnerMode(){var a=csApi();return !!(a&&a.isOwner&&a.isOwner()&&a.inboxPaint)}
+function csInboxMode(){var a=csApi();return !!(a&&a.role&&a.role()==='cs'&&a.inboxPaint)}
 var NK='zusmoCsNotes',NN='zusmoCsNotif',csF='all',csAc=null,csLastBeep=0;
 function csNotes(){try{var o=JSON.parse(localStorage.getItem(NK)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
 function csNoteEdit(id,name){
@@ -23024,7 +23111,7 @@ function csSysNotify(info){
   }catch(e){}
 }
 window.__zcCsNotify=function(m){
-  if(!csOwnerMode()||!csNotifOn())return;
+  if(!csInboxMode()||!csNotifOn())return;
   var n=Date.now();if(n-csLastBeep<1500)return;csLastBeep=n;
   var a=csApi(),info=(a&&a.peerInfo&&m)?a.peerInfo(m):{id:'',name:'Pengguna',text:''};
   csBeep();try{if(navigator.vibrate)navigator.vibrate([120,60,120])}catch(e){}
@@ -23056,13 +23143,14 @@ function openCsInbox(){
 }
 function closeCsInbox(){csInboxOn=false;clearInterval(csInboxTimer);if(csInbox)csInbox.classList.remove('on')}
 window.__zcCsBack=function(){
-  if(csFrom&&csOwnerMode()&&chat.classList.contains('active')){csFrom=false;openCsInbox()}else csFrom=false;
+  if(csFrom&&csInboxMode()&&chat.classList.contains('active')){csFrom=false;openCsInbox()}else csFrom=false;
 };
 function openCs(){
   hmenu&&(hmenu.hidden=true);
-  if(csOwnerMode()){csAcInit();openCsInbox();return}
+  var api=csApi(),role=api&&api.role?api.role():'user';
+  if(role==='owner'){if(window.__zcCsMon)window.__zcCsMon();else toast('Chat belum siap. Coba lagi sebentar.');return}
+  if(csInboxMode()){csAcInit();openCsInbox();return}
   csOn=true;csView.classList.add('on');
-  var api=csApi();if(api&&api.isOwner&&api.isOwner()){toast('Ini akun admin. Balas chat dari daftar chat.');closeCs();return}
   if(csLoaded)csRender();csLoad();
 }
 function closeCs(){csOn=false;csFrom=false;closeCsInbox();if(csView)csView.classList.remove('on')}
@@ -23249,7 +23337,7 @@ function init(){
   input.addEventListener('input',function(){var h=!!input.value.trim();sendBtn.disabled=!h||busy;cmp.classList.toggle('has-text',h);fit()});
   input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&window.matchMedia&&matchMedia('(pointer:fine)').matches){e.preventDefault();send()}});
   sendBtn.addEventListener('click',send);
-  setInterval(function(){if(chat.classList.contains('active')){csPresence();if(csOwnerMode()){csBadge(0);if(csInboxOn)csInboxPaint()}}},5000);
+  setInterval(function(){if(chat.classList.contains('active')){csPresence();if(csInboxMode()){csBadge(0);if(csInboxOn)csInboxPaint()}}},5000);
   fabsPlace();setTimeout(fabsPlace,700);window.addEventListener('resize',fabsPlace);
   if(window.MutationObserver){
     new MutationObserver(function(){if(!chat.classList.contains('active')){closeAi();closeNc();closeCs();hmenu.hidden=true}else fabsPlace()}).observe(chat,{attributes:true,attributeFilter:['class']});
