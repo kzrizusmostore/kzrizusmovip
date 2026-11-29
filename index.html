@@ -3800,7 +3800,7 @@ async function nexaFfFetch(uid,opts){
         try{
           res=await attempt(cands[i]);
           const txt=await res.text();let j;
-          try{j=JSON.parse(txt)}catch(e){lastErr=res.status===404?nexaFfError("Layanan data Free Fire belum aktif di server ini (HTTP 404). Hubungi admin untuk memasang /api/ff.",{code:"NO_PROXY",status:404}):nexaFfError("Respons server data Free Fire bukan JSON yang valid (HTTP "+res.status+").",{code:"BAD_JSON",status:res.status});if(res.status===404)console.warn("[FF-API] "+cands[i].split("?")[0]+" mengembalikan 404 non-JSON: proxy belum terpasang. Pasang ff.js di functions/api/ff.js (Cloudflare Pages), lalu deploy ulang.");tried.push(cands[i].split("?")[0]+" -> HTTP "+res.status+" bukan JSON");break}
+          try{j=JSON.parse(txt)}catch(e){lastErr=res.status===404?nexaFfError("Layanan data Free Fire belum aktif di server ini (HTTP 404). Hubungi admin untuk memasang /api/ff.",{code:"NO_PROXY",status:404}):nexaFfError("Respons server data Free Fire bukan JSON yang valid (HTTP "+res.status+").",{code:"BAD_JSON",status:res.status});if(res.status===404)console.warn("[FF-API] "+cands[i].split("?")[0]+" mengembalikan 404 non-JSON: proxy belum terpasang. Pasang _worker.js di root project (Cloudflare Pages), isi variabel FFINFO_KEY, lalu deploy ulang.");tried.push(cands[i].split("?")[0]+" -> HTTP "+res.status+" bukan JSON");break}
           const nj=nexaFfNormalize(j);
           if(nj){data=nj;break}
           console.warn("[FF-API] respons tidak dikenali dari",cands[i],"HTTP",res.status,j);
