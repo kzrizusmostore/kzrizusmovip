@@ -1,13 +1,8 @@
-// Proxy Info Player Free Fire untuk CLOUDFLARE (Pages Functions atau Workers).
-// Ini versi Cloudflare dari ff.js Vercel-mu: logika, API siambhau69, dan format respons sama.
-// Hasil: { ok, uid, source, profile:{...} } -> dipakai halaman InfoPlayer di /api/ff?id=UID
-//
-// PASANG (Cloudflare Pages): simpan sebagai  functions/api/ff.js  di root project (sejajar index.html).
-// PASANG (Cloudflare Workers): pakai file yang sama sebagai kode Worker, lalu pasang route  DOMAIN/api/ff*
-//
-// Variabel lingkungan (disarankan, Settings > Variables and Secrets):
-//   FFINFO_KEY  = API key siambhau69 (jadikan Secret)
-//   FFINFO_BASE = alamat API (default: http://siambhau69.eu.cc)
+// Cloudflare Pages Functions: /api/ff  (Info Player -> API siambhau69)
+// Letakkan di  functions/api/ff.js  (folder "functions" sejajar index.html).
+// PENTING: kalau ada _worker.js di akar project, folder "functions" DIABAIKAN. Pakai salah satu.
+// Folder "functions" tidak diproses oleh deploy drag & drop di dashboard; deploy lewat Git atau: npx wrangler pages deploy .
+// Variabel opsional: FFINFO_KEY, FFINFO_BASE
 const DEFAULT_BASE = 'http://siambhau69.eu.cc';
 const DEFAULT_KEY = 'kzrizusmo:FFINFO:XDI';   // cadangan; sebaiknya diisi lewat FFINFO_KEY lalu hapus baris ini
 const REGIONS = ['ID', 'SG', 'BD', 'IND', 'TH', 'VN'];
@@ -153,8 +148,6 @@ async function handle(request, env, ctx) {
   return json({ ok: false, error: 'UID Free Fire tidak ditemukan.' }, 404);
 }
 
-// Cloudflare Pages Functions
-export async function onRequest(context) { return handle(context.request, context.env, context); }
-// Cloudflare Workers
-export default { fetch(request, env, ctx) { return handle(request, env, ctx); } };
-export { toProfile };
+export async function onRequest(context) {
+  return handle(context.request, context.env, context);
+}
