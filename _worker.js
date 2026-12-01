@@ -223,6 +223,33 @@ async function splash(request, env) {
   } catch (e) { return json({ ok: false, error: 'upstream' }, 502); }
 }
 
+// ---------- Anti-cache: halaman lama tidak boleh nyangkut ----------
+// Service worker lama (/sw.js) bisa menyajikan index.html lama dari cache. Di sini sw.js disajikan selalu segar
+// dan ditambah kode kecil: aktif langsung, hapus cache lama, dan halaman (navigate) selalu diambil dari jaringan.
+const SW_PATCH = "/* kz-worker patch */\n" +
+  "self.addEventListener('install',function(){self.skipWaiting();});\n" +
+  "self.addEventListener('activate',function(e){e.waitUntil((async function(){try{var k=await caches.keys();await Promise.all(k.map(function(x){return caches.delete(x);}));}catch(_){}await self.clients.claim();})());});\n" +
+  "self.addEventListener('fetch',function(e){var r=e.request;if(r.method==='GET'&&(r.mode==='navigate'||r.destination==='document')){e.respondWith(fetch(r,{cache:'no-store'}));}});\n";
+async function serviceWorkerFile(request, env) {
+  const res = await env.ASSETS.fetch(request);
+  const ct = res.headers.get('content-type') || '';
+  if (!res.ok || /text\/html/i.test(ct)) return res;           // sw.js tidak ada: biarkan apa adanya
+  const body = SW_PATCH + await res.text();
+  return new Response(body, { status: 200, headers: {
+    'Content-Type': 'application/javascript; charset=utf-8',
+    'Cache-Control': 'no-store, max-age=0',
+    'Service-Worker-Allowed': '/'
+  } });
+}
+async function staticFile(request, env) {
+  const res = await env.ASSETS.fetch(request);
+  const ct = res.headers.get('content-type') || '';
+  if (!/text\/html|manifest\+json|application\/json/i.test(ct)) return res;
+  const h = new Headers(res.headers);
+  h.set('Cache-Control', 'no-cache, must-revalidate');            // selalu cek versi terbaru ke server
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+}
+
 // ---------- Router ----------
 export default {
   async fetch(request, env, ctx) {
@@ -230,13 +257,14 @@ export default {
     const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
     if (path.indexOf('/api/') === 0) {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-      if (path === '/api/ping') return json({ ok: true, worker: 'kz-api', routes: ['ff', 'fakeff', 'visits', 'splash'] });
+      if (path === '/api/ping') return json({ ok: true, worker: 'kz-api', v: 2, routes: ['ff', 'fakeff', 'visits', 'splash'] });
       if (path === '/api/ff') return handle(request, env, ctx);
       if (path === '/api/fakeff') return fakeff(request, env);
       if (path === '/api/visits') return visits(request, env);
       if (path === '/api/splash') return splash(request, env);
       return json({ ok: false, error: 'Endpoint tidak ditemukan.' }, 404);
     }
-    return env.ASSETS.fetch(request);
+    if (path === '/sw.js') return serviceWorkerFile(request, env);
+    return staticFile(request, env);
   }
 };
