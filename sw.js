@@ -1,6 +1,6 @@
-/* ZUSMO service worker (v13): cache aset + halaman offline + push notification.
-   Letakkan di root situs (sejajar index.html). Bagian push dan notificationclick tidak berubah dari v12. */
-const V = 'v13';
+/* ZUSMO service worker (v19): cache aset + halaman offline + push notification.
+   Letakkan di root situs (sejajar index.html). Bagian push dan notificationclick tidak berubah dari v12. v19: halaman selalu diambil no-store; probe update (?kzv=) tidak di-cache. */
+const V = 'v19';
 const CACHE_PAGES = 'zusmo-pages-' + V;
 const CACHE_ASSETS = 'zusmo-assets-' + V;
 const ICON = '/zusmo-asset/icon-192.png';
@@ -32,7 +32,7 @@ async function trim(cache) {
 async function handleNavigation(request) {
   const url = new URL(request.url);
   try {
-    const res = await fetch(request);
+    const res = await fetch(request, { cache: 'no-store' });
     if (res.ok && (res.headers.get('content-type') || '').indexOf('text/html') >= 0) {
       const cache = await caches.open(CACHE_PAGES);
       cache.put(pageKey(url), res.clone());
@@ -61,6 +61,7 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || request.headers.has('range')) return;
   const url = new URL(request.url);
+  if (url.searchParams.has('kzv')) return; // probe cek versi baru: langsung ke jaringan, jangan di-cache
   if (request.mode === 'navigate') {
     if (url.origin === self.location.origin) event.respondWith(handleNavigation(request));
     return;
