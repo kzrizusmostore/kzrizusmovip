@@ -195,6 +195,10 @@ C. PETA SUMBER TUNGGAL (tiap fitur hanya tinggal di sini; ubah di sini)
  * Tombol streak #kzsOpen dan hadiah #kgRefTopBtn di top bar: disembunyikan selama maintenance Supabase lewat satu daftar id
    di script kz-sb-maint (html.kz-sb-paused ...). Tampil lagi otomatis saat cek kesehatan mendapati Supabase pulih.
 
+ * Gaya gelembung 3D tombol musik banner Home dan tombol edit/mata Profil (gradien, kilau ::before, blur, bayangan) serta
+   warna merah .hdp-music saat aktif. Sekarang datar transparan, sama saat nyala maupun mati.
+ * Suara banner Home yang mati permanen saat pindah halaman / tab disembunyikan. Sekarang pilihan user diingat (musicAudible);
+   video banner Home dan Profil disamakan detiknya lewat bnAlign.
  * Layar masuk/daftar saat aplikasi dibuka: script kz-pregate, CSS .kz-pregate, kzPregateOff, ZC_GATE_AT_START, kzGateAtStart,
    script kzGateSetting, apSaveGate, #apGateToggle (panel "Layar Masuk Awal"). Diganti gerbang saat tombol ditekan (zauAskAuth).
  * Pilih foto profil + banner saat daftar: bagian #zauPickWrap di form #zauGate (hanya tampil di mode Daftar), CSS .zau-pk-* di style zauCss,
@@ -1457,9 +1461,8 @@ body #home .hdp .dp-banner::after{background:linear-gradient(to bottom,transpare
 #home .hdp .dp-stat-tap:active{opacity:.6}
 #home .hdp .dp-stats>div{cursor:pointer}
 /* Tombol suara banner Home (pojok kiri atas banner, default mati) */
-#home .hdp .hdp-music{position:absolute;top:28px;left:var(--dp-bleed);z-index:5;display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:linear-gradient(145deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 45%,rgba(255,255,255,.14) 100%);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),0 6px 16px rgba(0,0,0,.45);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,background .15s ease,border-color .15s ease}
-#home .hdp .hdp-music i{font-size:14px;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-#home .hdp .hdp-music[aria-pressed="true"]{background:var(--dp-red);border-color:var(--dp-red);box-shadow:0 0 14px var(--dp-red-glow)}
+#home .hdp .hdp-music{position:absolute;top:12px;left:var(--dp-bleed);z-index:5;display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);box-shadow:none;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+#home .hdp .hdp-music i{font-size:14px;line-height:1;color:#fff}
 #home .hdp .hdp-music:active{transform:scale(.92)}
 </style><style id="kz-home-menu">
 /* Menu Home: satu gaya flat (tanpa 3D, gradasi, glow, bayangan). Dipakai grid utama, grid Lainnya, dan kartu menu. */
@@ -20150,10 +20153,9 @@ body.dev-wallpaper-dark:has(#dpPanelPribadi:not(.dp-off)) .topbar-pro{background
 body.dev-wallpaper-dark:has(#dpPanelPribadi:not(.dp-off)) #developerTab{position:relative;z-index:0}
 
 /* Tombol pensil: liquid glass + turun sedikit */
-body #developerTab #dpPanelPribadi .dp-banner-edit{top:28px;width:34px;height:34px;background:linear-gradient(145deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 45%,rgba(255,255,255,.14) 100%);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -2px 4px rgba(255,255,255,.08),inset 0 0 10px rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.35);overflow:hidden}
-body #developerTab #dpPanelPribadi .dp-banner-edit::before{content:"";position:absolute;left:12%;right:12%;top:5%;height:42%;border-radius:50%;background:linear-gradient(to bottom,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
-body #developerTab #dpPanelPribadi .dp-banner-edit i{position:relative;font-size:13px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-body #developerTab #dpPanelPribadi .dp-banner-edit:active{transform:scale(.92);background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.14))}
+body #developerTab #dpPanelPribadi .dp-banner-edit{top:28px;width:34px;height:34px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);box-shadow:none}
+body #developerTab #dpPanelPribadi .dp-banner-edit i{font-size:13px;color:#fff}
+body #developerTab #dpPanelPribadi .dp-banner-edit:active{transform:scale(.92)}
 
 /* Pemilih logo koleksi dari Edit profil: tampil di atas sheet edit */
 body.dp-logo-picking #logoDetailOverlay{z-index:1000300}
@@ -23968,9 +23970,20 @@ body:has(.zc-sv,#zcStMenu,.zc-stc) :is(.topbar-pro,.app-bottombar){display:none!
 var host=document.getElementById('hdpInner');if(!host)return;
 var last='',t=0,T0=Date.now(),musicOn=false;
 function q(r,s){return r.querySelector(s);}
+/* musicOn = pilihan user; suara hanya terdengar selama Home terlihat */
+function musicAudible(){var h=document.getElementById('home');return musicOn&&!document.hidden&&!!h&&h.classList.contains('active');}
+/* Banner Home dan Profil mengikuti satu jam yang sama (dihitung dari T0), jadi detiknya selalu bareng */
+function bnAlign(v){
+ var d=v.duration;if(!d||!isFinite(d))return;
+ var want=((Date.now()-T0)/1000)%d,off=Math.abs(v.currentTime-want);
+ if(Math.min(off,d-off)>.3)v.currentTime=want;
+}
+function bnIs(v){return v&&v.tagName==='VIDEO'&&!!v.closest('#hdpInner,#dpPanelPribadi .dp-hero');}
+function bnAlignAll(){document.querySelectorAll('#hdpInner video,#dpPanelPribadi .dp-hero video').forEach(bnAlign);}
+['loadedmetadata','play'].forEach(function(n){document.addEventListener(n,function(e){if(bnIs(e.target))bnAlign(e.target);},true);});
 function musicSync(){
  var b=q(host,'.hdp-music');
- host.querySelectorAll('video').forEach(function(v){v.muted=!musicOn;});
+ host.querySelectorAll('video').forEach(function(v){v.muted=!musicAudible();});
  if(b){b.setAttribute('aria-pressed',musicOn?'true':'false');b.setAttribute('aria-label',musicOn?'Matikan suara banner':'Nyalakan suara banner');var ic=q(b,'i');if(ic)ic.className='fa-solid '+(musicOn?'fa-volume-high':'fa-volume-xmark');}
 }
 function musicPlay(){
@@ -24005,8 +24018,10 @@ function start(){
  [q(document,'#dpPanelPribadi .dp-hero'),q(document,'#dpStats')].forEach(function(src){
   if(src){try{new MutationObserver(later).observe(src,{subtree:true,childList:true,attributes:true,characterData:true});}catch(e){}}});
  var hm=document.getElementById('home');
- if(hm){try{new MutationObserver(function(){if(musicOn&&!hm.classList.contains('active'))musicSet(false);}).observe(hm,{attributes:true,attributeFilter:['class']});}catch(e){}}
- document.addEventListener('visibilitychange',function(){if(musicOn&&document.hidden)musicSet(false);});
+ function resume(){musicSync();if(!document.hidden){if(hm&&hm.classList.contains('active'))musicPlay();setTimeout(bnAlignAll,80);}}
+ [hm,document.getElementById('developerTab'),document.getElementById('dpPanelPribadi')].forEach(function(x){
+  if(x){try{new MutationObserver(resume).observe(x,{attributes:true,attributeFilter:['class','hidden','style']});}catch(e){}}});
+ document.addEventListener('visibilitychange',resume);
  try{if(window.__dpRefreshProfile)window.__dpRefreshProfile();}catch(e){}
  sync();[400,1200,3000].forEach(function(ms){setTimeout(sync,ms);});
 }
