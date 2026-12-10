@@ -52,6 +52,8 @@ B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
     (diganti galeri perangkat .fd-gal dengan layar izin .fd-gate; .fd-strip kini strip horizontal di langkah Edit), dan label "n/n" tunggal di .fd-gh
     (kini judul "Terbaru" + chip "Pilih beberapa").
 
+ * Pangkas foto profil dan banner (10 Des 2026): elemen <img id="dpcImg"> dan proses toBlob JPEG 0,92 + daftar URL sementara (extra) saat Putar/Cermin diganti kanvas pratinjau (#dpcImg kini <canvas>) supaya Filter dan Edit tampil langsung. Jangan dibuat ulang.
+
  * Home (permintaan pemilik, 9 Des 2026): CSS Home yang tadinya bertumpuk di style kz-home-menu, hm-quick-lyn, hm-spot-v4, hm-home-v3, hm-home-v4, hm-home-v5, hm-home-v7 dan script hm-home-v5-js + hmSpotLoop digabung jadi SATU style id="hm-home" dan SATU script id="hm-home-js" (tiap selector sekali, tampilan sama persis). Nama v3/v4/v5/v7 sudah tidak ada, jangan dibuat ulang. Ikut dibuang: aturan mati yang selalu kalah, aturan focus-visible Home (sudah ditangani aturan global :focus-visible), variabel --h5-*, keyframes h5Settle (diganti hmSettle), tambalan display:none pada .hm-section-lbl::after dan .hm-social::before (aturan dasarnya di CSS lama ikut dihapus). Kelas hm-spot-logos-shadow / hm-spot-logos-old hanya penanda markup. Kelas hmg-help* DIPERTAHANKAN karena dipakai markup #layananMenu dan #moreMenu.
  * Sidebar (#sideDrawer): item menu "Beranda" (sdGo('home')) dibuang karena sudah ada tombol HOME di navbar bawah.
 
@@ -176,6 +178,8 @@ C. PETA SUMBER TUNGGAL (tiap fitur hanya tinggal di sini; ubah di sini)
    Galeri perangkat: browser tidak bisa membaca seluruh galeri tanpa izin; tombol Izinkan akses memakai showDirectoryPicker (Chrome/Edge, folder disimpan di IndexedDB zusmoGalleryDB), browser lain memakai pemilih file sistem.
    Tombol Posting di Fyp (#zfNew) memanggil ZusmoFeed.create(callback), bukan membuka profil. Teks alternatif media ikut tersinkron lewat items[].a di pubSyncPosts dan dibaca Fyp sebagai alt gambar (lokasi hanya lokal). Draf caption: localStorage zf_draft_caption_v1.
 
+ * Pangkas foto profil dan banner (Edit profil): SATU sumber buildCrop di script dev-profile-script, tiga tab sama seperti Edit foto postingan: Pangkas (geser, cubit/slider zoom, Putar, Cermin, Reset, garis bantu 3x3), Filter (thumbnail + Intensitas), Edit (Kecerahan, Kontras, Saturasi, Setel ulang).
+   Daftar filter dan rumus pikselnya TIDAK ditulis ulang: dibaca dari window.zsPhotoFx (diisi script zusmo-feed dari FLT + fltPx milik Edit foto postingan). Ubah filter di sana, crop profil ikut.
  * Versi dan update: nomor build HANYA di <meta name="kz-build"> (ubah tiap rilis). Pengguna lama: script pembersih cache di <head> (kz_build, hapus SW+cache lalu muat ulang bersih); pengguna yang sedang membuka aplikasi: banner #kzUpdateBar dari style kz-update-css + script kz-update-js (cek tiap 10 menit dan saat tab kembali terlihat).
  * Navbar bawah (.app-bottombar): gaya di style kz-nav-v4-canonical, perilaku di script kz-nav-js. Video banner Koleksi 2 dan 7: script kz-banner-rotate.
  * Home: #home, kartu Shadow/Old di #hmSpotlightCarousel, tile menu berkelompok di #hmMainGroups; CSS Home HANYA di style id hm-home, script Home HANYA di script id hm-home-js; Menu Lainnya di #moreMenu (grup #hmMoreGroups, memakai gaya .hmg/.hmg-h/.hmg-grid yang sama dengan Home; selektornya :is(#home,#moreMenu,#layananMenu) .hmg).
@@ -239,7 +243,7 @@ D. CHECKLIST SEBELUM MENGIRIM HASIL
 ##########################################################################
 -->
 <html lang="id"><head>
-<meta name="kz-build" content="jastip-v4-20261210-upload12">
+<meta name="kz-build" content="jastip-v4-20261210-upload14">
 <style id="kz-enter-css">#zauGate.zau-leaving{opacity:0!important;transform:scale(1.03);pointer-events:none;transition:opacity .32s ease,transform .32s ease}@keyframes kzEnterRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}html.kz-enter #home>.hdp,html.kz-enter #home>.hm-section-lbl,html.kz-enter #home>.hm-spot,html.kz-enter #home>.hmg,html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu,html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation:kzEnterRise .46s var(--ease-out) both}html.kz-enter #home>.hm-section-lbl{animation-delay:.06s}html.kz-enter #home>.hm-spot{animation-delay:.1s}html.kz-enter #home>.hmg{animation-delay:.16s}html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu{animation-delay:.22s}html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation-delay:.28s}@media (prefers-reduced-motion:reduce){.page.active,.page.active:has(>.zo-fab)>*:not(.zo-fab){animation:none!important}#zauGate.zau-leaving{transition:none}html.kz-enter #home>*{animation:none!important}}</style>
 <script id="kz-sb-pause">
 /* ===== MODE TAMU OTOMATIS SUPABASE (cek kesehatan) =====
@@ -7822,7 +7826,31 @@ body #developerTab .dp-card:has(.dp-bio:not(.is-empty)),body #developerTab .dp-c
     +".dpc-stage:active{cursor:grabbing}"
     +".dpc-img{position:absolute;left:0;top:0;max-width:none;max-height:none;pointer-events:none;-webkit-user-drag:none;will-change:transform}"
     +".dpc-frame{position:absolute;box-sizing:border-box;border:1.5px solid rgba(255,255,255,.6);box-shadow:0 0 0 100vmax rgba(0,0,0,.7);pointer-events:none}"
+    +".dpc-frame:before{content:'';position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;opacity:0;transition:opacity .15s;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) 33.33% 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) 66.66% 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) 0 33.33%/100% 1px no-repeat,linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) 0 66.66%/100% 1px no-repeat}"
+    +".dpc-stage.dpc-on .dpc-frame:before{opacity:1}"
+    +".dpc-tools{display:flex;justify-content:center;gap:10px;padding:8px 20px 0}"
+    +".dpc-tool{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:68px;padding:9px 10px;border:0;border-radius:14px;background:#161616;color:#e8e8e8;font:700 12px/1 'Outfit',system-ui,sans-serif;cursor:pointer}"
+    +".dpc-tool i{font-size:18px}"
+    +".dpc-tool:active{background:#262626}"
     +".dpc-hint{text-align:center;font-size:12px;color:rgba(255,255,255,.6);padding:10px 16px 2px}"
+    +".dpc-panels{flex:none;height:152px}"
+    +".dpc-panel{height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}"
+    +".dpc-panel[hidden],.dpc-sl[hidden]{display:none}"
+    +".dpc-flts{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;scrollbar-width:none}"
+    +".dpc-flts::-webkit-scrollbar{display:none}"
+    +".dpc-fti{flex:none;width:72px;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 12px/1 'Outfit',system-ui,sans-serif;color:rgba(255,255,255,.62);cursor:pointer}"
+    +".dpc-fti canvas{display:block;box-sizing:border-box;width:72px;height:72px;border-radius:6px;border:2px solid transparent}"
+    +".dpc-fti[aria-pressed=true]{color:#fff}"
+    +".dpc-fti[aria-pressed=true] canvas{border-color:#ff2b2b}"
+    +".dpc-sl{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 20px;font-size:14px;color:#e8e8e8}"
+    +".dpc-sl>span{flex:none;width:78px}"
+    +".dpc-sl input{flex:1;min-width:0;height:32px;accent-color:#ff2b2b}"
+    +".dpc-erow{display:flex;justify-content:flex-end;padding:0 20px}"
+    +".dpc-link{border:0;background:none;color:rgba(255,255,255,.62);font:700 13px/1 'Outfit',system-ui,sans-serif;padding:8px 0 8px 12px;cursor:pointer}"
+    +".dpc-link:active{color:#fff}"
+    +".dpc-tabs{display:flex;flex:none;border-top:1px solid rgba(255,255,255,.13)}"
+    +".dpc-tabs button{flex:1;min-height:46px;border:0;border-top:2px solid transparent;margin-top:-1px;background:none;color:rgba(255,255,255,.62);font:700 15px/1 'Outfit',system-ui,sans-serif;cursor:pointer}"
+    +".dpc-tabs button[aria-pressed=true]{color:#fff;border-top-color:#fff}"
     +".dpc-zoom{display:flex;align-items:center;gap:12px;padding:10px 28px 6px;color:rgba(255,255,255,.65);font-size:14px}"
     +".dpc-zoom input{flex:1;accent-color:#ff2b2b}"
     +".dpc-actions{display:flex;gap:12px;padding:12px 20px 18px}"
@@ -7841,18 +7869,48 @@ body #developerTab .dp-card:has(.dp-bio:not(.is-empty)),body #developerTab .dp-c
   }
   function buildCrop(im,url,done,cfg){
     cfg=cfg||{ratio:BN_RATIO,w:BN_W,h:BN_H,round:false,label:'Pangkas banner',hint:'Geser dan cubit untuk mengatur banner &middot; rasio lebar 8:3'};
-    var iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
+    var iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,src=im;
     if(!iw||!ih){URL.revokeObjectURL(url);setErr('Gambar tidak valid.');return;}
+    /* Filter dan Edit memakai daftar filter + rumus piksel yang sama dengan Edit foto postingan (window.zsPhotoFx, sumber di script zusmo-feed). */
+    var fx=window.zsPhotoFx,E={f:'none',fi:100,br:0,ct:0,sa:0};
     var ov=document.createElement('div');ov.id='dpCropOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',cfg.label);
-    ov.innerHTML='<div class="dpc-title">Pangkas</div>'
-      +'<div class="dpc-stage" id="dpcStage"><img class="dpc-img" id="dpcImg" alt="" draggable="false"><div class="dpc-frame" id="dpcFrame"></div></div>'
-      +'<div class="dpc-hint">'+cfg.hint+'</div>'
-      +'<div class="dpc-zoom"><i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i><input type="range" id="dpcZoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom banner"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>'
+    ov.innerHTML='<div class="dpc-title">'+cfg.label+'</div>'
+      +'<div class="dpc-stage" id="dpcStage"><canvas class="dpc-img" id="dpcImg"></canvas><div class="dpc-frame" id="dpcFrame"></div></div>'
+      +'<div class="dpc-panels">'
+        +'<div class="dpc-panel" data-p="c"><div class="dpc-hint">'+cfg.hint+'</div>'
+          +'<div class="dpc-tools"><button type="button" class="dpc-tool" id="dpcRot"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i>Putar</button><button type="button" class="dpc-tool" id="dpcFlip"><i class="fa-solid fa-left-right" aria-hidden="true"></i>Cermin</button><button type="button" class="dpc-tool" id="dpcRst"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i>Reset</button></div>'
+          +'<div class="dpc-zoom"><i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i><input type="range" id="dpcZoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div></div>'
+        +(fx?'<div class="dpc-panel" data-p="f" hidden><div class="dpc-flts" id="dpcFlts"></div><label class="dpc-sl" id="dpcFiRow" hidden><span>Intensitas</span><input type="range" id="dpcFi" min="0" max="100" step="1" value="100" aria-label="Intensitas filter"></label></div>'
+          +'<div class="dpc-panel" data-p="e" hidden>'
+            +'<label class="dpc-sl"><span>Kecerahan</span><input type="range" id="dpcBri" min="-40" max="40" step="1" value="0" aria-label="Kecerahan"></label>'
+            +'<label class="dpc-sl"><span>Kontras</span><input type="range" id="dpcCon" min="-40" max="40" step="1" value="0" aria-label="Kontras"></label>'
+            +'<label class="dpc-sl"><span>Saturasi</span><input type="range" id="dpcSat" min="-50" max="50" step="1" value="0" aria-label="Saturasi"></label>'
+            +'<div class="dpc-erow"><button type="button" class="dpc-link" id="dpcFxRst">Setel ulang</button></div></div>':'')
+      +'</div>'
+      +(fx?'<div class="dpc-tabs"><button type="button" data-t="c" aria-pressed="true">Pangkas</button><button type="button" data-t="f" aria-pressed="false">Filter</button><button type="button" data-t="e" aria-pressed="false">Edit</button></div>':'')
       +'<div class="dpc-actions"><button type="button" class="dpc-btn dpc-cancel" id="dpcCancel">Batal</button><button type="button" class="dpc-btn dpc-save" id="dpcSave">Simpan</button></div>';
-    document.body.appendChild(ov);
+    document.body.appendChild(ov);barHide();
     var stage=ov.querySelector('#dpcStage'),img=ov.querySelector('#dpcImg'),frame=ov.querySelector('#dpcFrame'),zoom=ov.querySelector('#dpcZoom');
-    img.src=url;if(cfg.round) frame.style.borderRadius='50%';
+    if(cfg.round) frame.style.borderRadius='50%';
     var S={fx:0,fy:0,fw:0,fh:0,smin:1,z:1,ox:0,oy:0,ready:false};
+    /* pratinjau: kanvas hasil perkecil (maks 960 px) + filter/edit; hasil akhir diproses ulang dari gambar asli saat Simpan */
+    var base=null,bw=0,bh=0,raf=0;
+    function mkBase(){
+      var k=Math.min(1,960/Math.max(iw,ih));bw=Math.max(1,Math.round(iw*k));bh=Math.max(1,Math.round(ih*k));
+      base=document.createElement('canvas');base.width=bw;base.height=bh;
+      base.getContext('2d').drawImage(src,0,0,bw,bh);
+    }
+    function fxOn(){return !!fx&&(E.f!=='none'||E.br!==0||E.ct!==0||E.sa!==0);}
+    function fxApply(x,w,h){
+      var id=x.getImageData(0,0,w,h);fx.px(id.data,E.f,E.br,E.ct,E.sa,E.fi);x.putImageData(id,0,0);
+    }
+    function paint(){
+      raf=0;
+      if(img.width!==bw||img.height!==bh){img.width=bw;img.height=bh;}
+      var x=img.getContext('2d');x.drawImage(base,0,0);
+      if(fxOn()){try{fxApply(x,bw,bh);}catch(_){}}
+    }
+    function paintSoon(){if(!raf) raf=requestAnimationFrame(paint);}
     function limit(){var s=S.smin*S.z;S.ox=clamp(S.ox,S.fx+S.fw-iw*s,S.fx);S.oy=clamp(S.oy,S.fy+S.fh-ih*s,S.fy);}
     function apply(){
       limit();var s=S.smin*S.z;
@@ -7884,7 +7942,7 @@ body #developerTab .dp-card:has(.dp-bio:not(.is-empty)),body #developerTab .dp-c
     var P={},pin=null;
     function pd(){var k=Object.keys(P),a=P[k[0]],b=P[k[1]];return Math.hypot(a.x-b.x,a.y-b.y)||1;}
     stage.addEventListener('pointerdown',function(e){
-      P[e.pointerId]={x:e.clientX,y:e.clientY};
+      P[e.pointerId]={x:e.clientX,y:e.clientY};stage.classList.add('dpc-on');
       try{stage.setPointerCapture(e.pointerId);}catch(_){}
       if(Object.keys(P).length===2) pin={d:pd(),z:S.z};
       e.preventDefault();
@@ -7895,35 +7953,96 @@ body #developerTab .dp-card:has(.dp-bio:not(.is-empty)),body #developerTab .dp-c
       if(n===1){S.ox+=e.clientX-p.x;S.oy+=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;apply();}
       else{p.x=e.clientX;p.y=e.clientY;if(n===2&&pin) setZoom(pin.z*pd()/pin.d);}
     });
-    function up(e){delete P[e.pointerId];if(Object.keys(P).length<2) pin=null;}
+    function up(e){delete P[e.pointerId];if(Object.keys(P).length<2) pin=null;if(!Object.keys(P).length) stage.classList.remove('dpc-on');}
     stage.addEventListener('pointerup',up);
     stage.addEventListener('pointercancel',up);
     stage.addEventListener('wheel',function(e){e.preventDefault();setZoom(S.z*(e.deltaY<0?1.08:.92));},{passive:false});
     zoom.addEventListener('input',function(){setZoom(parseFloat(zoom.value)||1);});
+    function swap(c){
+      src=c;iw=c.naturalWidth||c.width;ih=c.naturalHeight||c.height;S.z=1;S.ready=false;zoom.value='1';
+      mkBase();paint();layout();requestAnimationFrame(layout);
+    }
+    function xform(rot){
+      var k=Math.min(1,2400/Math.max(iw,ih)),w=Math.max(1,Math.round(iw*k)),hh=Math.max(1,Math.round(ih*k));
+      var c=document.createElement('canvas');c.width=rot?hh:w;c.height=rot?w:hh;
+      var x=c.getContext('2d');x.translate(c.width,0);
+      if(rot)x.rotate(Math.PI/2);else x.scale(-1,1);
+      x.drawImage(src,0,0,w,hh);
+      swap(c);
+    }
+    ov.querySelector('#dpcRot').addEventListener('click',function(){xform(true);});
+    ov.querySelector('#dpcFlip').addEventListener('click',function(){xform(false);});
+    ov.querySelector('#dpcRst').addEventListener('click',function(){swap(im);});
+    /* area yang tampil di bingkai, dalam piksel gambar sumber */
+    function rect(){
+      var s=S.smin*S.z,sw=Math.min(iw,S.fw/s),sh=Math.min(ih,S.fh/s);
+      return {sx:clamp((S.fx-S.ox)/s,0,Math.max(0,iw-sw)),sy:clamp((S.fy-S.oy)/s,0,Math.max(0,ih-sh)),sw:sw,sh:sh};
+    }
+    if(fx){
+      var flts=ov.querySelector('#dpcFlts'),fiRow=ov.querySelector('#dpcFiRow'),sliders=[['dpcFi','fi'],['dpcBri','br'],['dpcCon','ct'],['dpcSat','sa']];
+      function syncFlt(){
+        [].forEach.call(flts.children,function(b,i){b.setAttribute('aria-pressed',String(fx.filters[i][0]===E.f));});
+        fiRow.hidden=E.f==='none';
+      }
+      /* thumbnail filter diambil dari bagian foto yang sedang ada di bingkai */
+      function thumbs(){
+        var r=rect(),k=bw/iw,side=Math.max(1,Math.min(r.sw,r.sh)*k),tx=(r.sx+r.sw/2)*k-side/2,ty=(r.sy+r.sh/2)*k-side/2;
+        flts.innerHTML='';
+        fx.filters.forEach(function(o){
+          var b=document.createElement('button'),c=document.createElement('canvas'),sp=document.createElement('span');
+          b.type='button';b.className='dpc-fti';c.width=c.height=96;
+          var x=c.getContext('2d');x.drawImage(base,tx,ty,side,side,0,0,96,96);
+          if(o[0]!=='none'){try{var id=x.getImageData(0,0,96,96);fx.px(id.data,o[0],0,0,0,100);x.putImageData(id,0,0);}catch(_){}}
+          sp.textContent=o[1];b.appendChild(c);b.appendChild(sp);
+          b.addEventListener('click',function(){E.f=o[0];syncFlt();paintSoon();});
+          flts.appendChild(b);
+        });
+        syncFlt();
+      }
+      sliders.forEach(function(p){
+        var n=ov.querySelector('#'+p[0]);
+        n.addEventListener('input',function(){E[p[1]]=+n.value;paintSoon();});
+      });
+      ov.querySelector('#dpcFxRst').addEventListener('click',function(){
+        E.br=E.ct=E.sa=0;
+        sliders.forEach(function(p){if(p[1]!=='fi') ov.querySelector('#'+p[0]).value='0';});
+        paintSoon();
+      });
+      [].forEach.call(ov.querySelectorAll('.dpc-tabs [data-t]'),function(tb){
+        tb.addEventListener('click',function(){
+          var t=tb.getAttribute('data-t');
+          [].forEach.call(ov.querySelectorAll('.dpc-tabs [data-t]'),function(x){x.setAttribute('aria-pressed',String(x===tb));});
+          [].forEach.call(ov.querySelectorAll('.dpc-panel'),function(pn){pn.hidden=pn.getAttribute('data-p')!==t;});
+          if(t==='f') thumbs();
+        });
+      });
+    }
     function onResize(){layout();}
     function onKey(e){if(e.key==='Escape'){e.stopPropagation();close();}}
     function close(){
+      cancelAnimationFrame(raf);raf=0;
       window.removeEventListener('resize',onResize);
       document.removeEventListener('keydown',onKey,true);
       try{URL.revokeObjectURL(url);}catch(_){}
       if(ov.parentNode) ov.parentNode.removeChild(ov);
+      if(!(ed&&ed.classList.contains('show'))) barShow();
     }
     window.addEventListener('resize',onResize);
     document.addEventListener('keydown',onKey,true);
     ov.querySelector('#dpcCancel').addEventListener('click',close);
     ov.querySelector('#dpcSave').addEventListener('click',function(){
       try{
-        var s=S.smin*S.z;
-        var sw=Math.min(iw,S.fw/s),sh=Math.min(ih,S.fh/s);
-        var sx=clamp((S.fx-S.ox)/s,0,Math.max(0,iw-sw)),sy=clamp((S.fy-S.oy)/s,0,Math.max(0,ih-sh));
+        var r=rect();
         var c=document.createElement('canvas');c.width=cfg.w;c.height=cfg.h;
         var x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,cfg.w,cfg.h);
         x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality='high';}catch(_){}
-        x.drawImage(im,sx,sy,sw,sh,0,0,cfg.w,cfg.h);
+        x.drawImage(src,r.sx,r.sy,r.sw,r.sh,0,0,cfg.w,cfg.h);
+        if(fxOn()) fxApply(x,cfg.w,cfg.h);
         var out=c.toDataURL('image/jpeg',0.8);
         close();setErr('');done(out);
       }catch(err){setErr('Gagal memproses gambar.');close();}
     });
+    mkBase();paint();
     layout();
     requestAnimationFrame(layout);
   }
@@ -10014,10 +10133,10 @@ function openCreate(onDone){
     '<button type="button" class="fd-chip" data-a="multi" aria-pressed="false">Pilih beberapa</button>'+
     '<button type="button" class="fd-ib" data-a="cam" aria-label="Kamera">'+ic('camera',22)+'</button></div>'+
     '<div data-r="gal"></div></div>'+
-    '<div data-r="pg2" hidden><div class="fd-hint" data-r="edhint">Ketuk media untuk memilih, tekan lama lalu seret untuk mengubah urutan.</div>'+
+    '<div data-r="pg2" hidden>'+
     '<div class="fd-strip" data-r="strip"></div>'+
     '<div class="fd-erow" data-r="edact"></div>'+
-    '<div class="fd-hint">Edit dulu kalau perlu, atau langsung ketuk Berikutnya untuk menulis keterangan.</div></div></div>';
+    '</div></div>';
   var R={};each(root.querySelectorAll('[data-r]'),function(n){R[n.getAttribute('data-r')]=n;});
   var btnPost=root.querySelector('[data-a=post]'),btnX=root.querySelector('[data-a=x]');
   var fin=document.createElement('input');fin.type='file';fin.multiple=true;fin.accept='image/*,video/*';fin.style.display='none';
@@ -10175,7 +10294,6 @@ function openCreate(onDone){
   function renderEdAct(){
     R.edact.innerHTML='';
     var it=S.items[S.sel];
-    R.edhint.hidden=S.items.length<2;
     if(!it)return;
     function chip(label,fn,icn){
       var b=h('button','fd-chip',ic(icn,16)+esc(label));b.type='button';b.disabled=S.busy;
@@ -10247,7 +10365,6 @@ function openCreate(onDone){
   function gStart(d){
     var tok=++G.tok,out=[];
     G.dir=d;G.st='scan';G.list=[];renderGal();
-    function note(){var el=R.gal.querySelector('[data-g=scn]');if(el)el.textContent=out.length+' file ditemukan';}
     function walk(dd,depth){
       var it=dd.values();
       function step(){
@@ -10264,7 +10381,6 @@ function openCreate(onDone){
           return e.getFile().then(function(f){
             gseq++;f.__gk='g'+gseq;
             out.push({key:f.__gk,file:f,type:k,t:f.lastModified||0,name:f.name});
-            if(out.length%40===0)note();
             return step();
           },function(){return step();});
         });
@@ -10294,22 +10410,15 @@ function openCreate(onDone){
     gCleanup();
     var box=R.gal;box.innerHTML='';
     if(G.st==='scan'){
-      box.innerHTML='<div class="fd-gate"><div class="fd-pbar fd-ind" style="width:100%;max-width:260px"><i></i></div><p>Memindai galeri\u2026</p><p data-g="scn"></p></div>';
+      box.innerHTML='<div class="fd-gate"><div class="fd-pbar fd-ind" style="width:100%;max-width:260px"><i></i></div><p>Memindai\u2026</p></div>';
       return;
     }
     if(G.st==='ready'){gGrid();return;}
-    var ttl='Izinkan akses ke foto dan video',txt,btn='Izinkan akses',sv=G.saved;
-    if(G.st==='empty'){ttl='Tidak ada foto atau video';txt='Folder yang dipilih tidak berisi foto atau video. Pilih folder lain, misalnya DCIM atau Pictures.';btn='Pilih folder lain';}
-    else if(G.st==='err'){ttl='Galeri tidak bisa dibaca';txt='Izin akses terputus atau folder tidak bisa dibuka. Coba izinkan lagi.';}
-    else if(!canDir)txt='Browser ini tidak mengizinkan membaca seluruh galeri sekaligus. Ketuk tombol di bawah, lalu pilih foto dan video lewat galeri perangkat. Hasil pilihanmu tampil di sini.';
-    else if(sv){ttl='Izinkan akses lagi';txt='Akses ke folder "'+esc(sv.name||'galeri')+'" perlu diizinkan ulang agar semua foto dan video tampil di sini.';}
-    else txt='Ketuk tombol di bawah lalu pilih folder galeri (misalnya DCIM atau Pictures). Semua foto dan video di folder itu tampil di sini. Aplikasi hanya membaca; tidak ada yang diunggah sebelum kamu membagikan.';
-    var g=h('div','fd-gate','<div class="fd-eic">'+ic('image',30)+'</div><h3>'+ttl+'</h3><p>'+txt+'</p>');
+    var ttl='Izinkan akses ke foto dan video',btn='Izinkan akses';
+    if(G.st==='empty'){ttl='Tidak ada foto atau video';btn='Pilih folder lain';}
+    else if(G.st==='err')ttl='Galeri tidak bisa dibaca';
+    var g=h('div','fd-gate','<div class="fd-eic">'+ic('image',30)+'</div><h3>'+ttl+'</h3>');
     var b=h('button','fd-pick',esc(btn));b.type='button';b.addEventListener('click',gMain);g.appendChild(b);
-    if(canDir&&sv&&G.st!=='empty'){
-      var o=h('button','fd-glink','Pilih folder lain');o.type='button';
-      o.addEventListener('click',function(){if(!S.busy)gPickDir();});g.appendChild(o);
-    }
     box.appendChild(g);
   }
   function gGrid(){
@@ -10596,6 +10705,7 @@ function openCreate(onDone){
       d[i]=r+br;d[i+1]=g+br;d[i+2]=b+br;
     }
   }
+  window.zsPhotoFx={filters:FLT,px:fltPx};
   function edCanvas(d,E,max){
     var q=E.rot%2===1,rw=q?d.h:d.w,rh=q?d.w:d.h,cw=rw,ch=rh;
     if(E.ratio){if(rw/rh>E.ratio)cw=Math.round(rh*E.ratio);else ch=Math.round(rw/E.ratio);}
