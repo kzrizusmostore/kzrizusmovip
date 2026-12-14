@@ -40,6 +40,10 @@ A. ATURAN WAJIB (MANDATORY RULES)
 B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
    kecuali pemilik meminta secara eksplisit)
 
+ * Harga x4 + aturan gratis (15 Des 2026, permintaan pemilik). DIUBAH: PLANS di kz-look-js: banner 200/400/1.200/3.600, bingkai 320/600/1.800/5.200,
+   bingkai spesial (Phoenix, Pegasus, Naga, Angin Zamrud) 480/1.000/3.000/8.800; sewa habis -> banner kembali ke Koleksi 23 tepat waktu (pewaktu arm);
+   Logo Prime 8 ikut terbuka untuk pemilik bingkai Kristal Biru (ZUSMO_PRIME8_OPEN). DIHAPUS: bingkai Kristal Biru gratis untuk role MAX (isMax di kz-look-js,
+   bawaan 'max' tanpa beli di ZUSMO_FRAME avatar dan Tampilan; pratinjau tier Max di dialog beli VIP tetap). kz-build: jastip-v4-20261215-shop-harga4x.
  * Harga banner, bingkai, gaya nama (15 Des 2026, permintaan pemilik). DITAMBAH: kz-look-js (window.kzLook, zusmo_look_v1), kz-look-css, tab Shop "Nama",
    sewa 3/7/30 hari/permanen, banner gratis hanya Koleksi 22 dan 23, banner/bingkai yang sedang dipakai saat update jadi permanen. DIHAPUS:
    PRICE.banner, PRICE.frame, zusmo_owned_banners, zusmo_owned_frames, fungsi own/lsList/Re, migrasi dpLookUser, aturan "username selalu putih",
@@ -479,7 +483,7 @@ D. CHECKLIST SEBELUM MENGIRIM HASIL
 ##########################################################################
 -->
 <html lang="id"><head>
-<meta name="kz-build" content="jastip-v4-20261215-shop-harga">
+<meta name="kz-build" content="jastip-v4-20261215-shop-harga4x">
 <style id="kz-enter-css">#zauGate.zau-leaving{opacity:0!important;transform:scale(1.03);pointer-events:none;transition:opacity .32s ease,transform .32s ease}@keyframes kzEnterRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}html.kz-enter #home>.hdp,html.kz-enter #home>.hm-section-lbl,html.kz-enter #home>.hm-spot,html.kz-enter #home>.hmg,html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu,html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation:kzEnterRise .46s var(--ease-out) both}html.kz-enter #home>.hm-section-lbl{animation-delay:.06s}html.kz-enter #home>.hm-spot{animation-delay:.1s}html.kz-enter #home>.hmg{animation-delay:.16s}html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu{animation-delay:.22s}html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation-delay:.28s}@media (prefers-reduced-motion:reduce){.page.active,.page.active:has(>.zo-fab)>*:not(.zo-fab){animation:none!important}#zauGate.zau-leaving{transition:none}html.kz-enter #home>*{animation:none!important}}</style>
 <script id="kz-sb-pause">
 /* ===== MODE TAMU OTOMATIS SUPABASE (cek kesehatan) =====
@@ -867,8 +871,8 @@ html.kz-lowfx .zx-nl-flow,html.kz-lowfx .zx-nl-rise,html.kz-lowfx .zx-nl-neon,ht
   var KEY='zusmo_look_v1';
   var FREE={banner:['zdefault','zkdef'],frame:['none'],text:['normal']};
   /* [jumlah hari, harga Diamond]; 0 hari = permanen */
-  var PLANS={banner:[[3,50],[7,100],[30,300],[0,900]],frame:[[3,80],[7,150],[30,450],[0,1300]],premium:[[3,120],[7,250],[30,750],[0,2200]]};
-  var PREMIUM=['phoenix','pegasus','naga'];
+  var PLANS={banner:[[3,200],[7,400],[30,1200],[0,3600]],frame:[[3,320],[7,600],[30,1800],[0,5200]],premium:[[3,480],[7,1000],[30,3000],[0,8800]]};
+  var PREMIUM=['phoenix','pegasus','naga','angin'];
   /* gaya nama: [id, nama, kelas harga, harga (permanen), warna atau gradasi, animasi] */
   var TEXT=[
     ['t_red','Merah','Biasa',150,'#f87171'],
@@ -888,8 +892,7 @@ html.kz-lowfx .zx-nl-flow,html.kz-lowfx .zx-nl-rise,html.kz-lowfx .zx-nl-neon,ht
   function read(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.banner)return d}catch(e){}return null}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
   function data(){return read()||{banner:{},frame:{},text:{}}}
-  function isMax(){var a=document.getElementById('dpAvatar');return ls('dpRoleUnlocked')==='MAX'||!!(a&&a.getAttribute('data-ring')==='MAX')}
-  function free(kind,id){return FREE[kind].indexOf(id)>=0||(kind==='frame'&&id==='max'&&isMax())}
+  function free(kind,id){return FREE[kind].indexOf(id)>=0}
   function until(kind,id){var v=data()[kind][id];return v===0?0:v>Date.now()?v:null}
   function has(kind,id){return free(kind,id)||until(kind,id)!==null}
   function plans(kind,id){return PLANS[kind==='frame'&&PREMIUM.indexOf(id)>=0?'premium':kind]}
@@ -899,18 +902,30 @@ html.kz-lowfx .zx-nl-flow,html.kz-lowfx .zx-nl-rise,html.kz-lowfx .zx-nl-neon,ht
     d[kind][id]=days?Math.max(Date.now(),v||0)+days*864e5:0;
     save(d);
   }
-  /* sewa habis atau akses dicabut: banner kembali ke default, bingkai dilepas */
+  /* sewa habis atau akses dicabut: banner kembali ke Koleksi 23 (default), bingkai dilepas */
+  var tm=0;
   function expire(){
     var b=ls('zusmo_settings_banner'),f=ls('dpAvatarFrame');
     if(b&&!has('banner',b)){
-      try{localStorage.setItem('zusmo_settings_banner',window.__zusmoDefIds.banner)}catch(e){}
+      var D=(window.__zusmoDefIds&&window.__zusmoDefIds.banner)||FREE.banner[1];
+      try{localStorage.setItem('zusmo_settings_banner',D)}catch(e){}
       window.dispatchEvent(new CustomEvent('zusmo:profile-saved'));
     }
     if(f&&!has('frame',f)){
       try{localStorage.removeItem('dpAvatarFrame')}catch(e){}
       window.dispatchEvent(new Event('zusmo:avatar-frame'));
     }
+    arm();
   }
+  /* pewaktu tepat di detik sewa banner/bingkai yang sedang dipakai habis (selain cek tiap 60 detik) */
+  function arm(){
+    clearTimeout(tm);
+    var d=data(),t=0,sel={banner:ls('zusmo_settings_banner'),frame:ls('dpAvatarFrame')};
+    ['banner','frame'].forEach(function(k){var v=sel[k]&&d[k][sel[k]];if(v>Date.now()&&(!t||v<t))t=v});
+    if(t)tm=setTimeout(expire,Math.min(t-Date.now()+500,2147483647));
+  }
+  window.addEventListener('zusmo:profile-saved',arm);
+  window.addEventListener('zusmo:avatar-frame',arm);
   /* sekali per akun saat update: banner dan bingkai yang SEDANG dipakai jadi milik permanen */
   if(!read()){
     var d=data(),b=ls('zusmo_settings_banner'),f=ls('dpAvatarFrame');
@@ -6950,11 +6965,12 @@ window.__kzDpMediaDB=window.__kzDpMediaDB||(function(){
   window.ZUSMO_FRAMES=FRAMES;
   window.ZUSMO_PRIME8_OPEN=function(role){var av=document.getElementById('dpAvatar');
     if(role==='MAX'||(av&&av.getAttribute('data-ring')==='MAX'))return true;
+    if(window.kzLook&&window.kzLook.has('frame','max'))return true;
     try{var n=parseInt(localStorage.getItem('zusmo_diamond_balance'),10);return prmCalcLevel(isNaN(n)?9999:n)>=8;}catch(e){return false;}};
   window.ZUSMO_FRAME=function(el,role){
     var off=false;try{off=localStorage.getItem('dpPrime8')==='0';}catch(e){}
     if(!off&&window.ZUSMO_PRIME8_OPEN(role))el.setAttribute('data-prime8','on');else el.removeAttribute('data-prime8');var k='';try{k=localStorage.getItem('dpAvatarFrame')||'';}catch(e){}
-    if(!k&&role==='MAX')k='max';
+    if(!k&&role==='MAX'&&(el.id!=='dpAvatar'||(window.kzLook&&window.kzLook.has('frame','max'))))k='max';
     var f=FRAMES.filter(function(x){return x[0]===k;})[0];
     var host=el.querySelector('.zp-sh-hero .zp-logo')||el,x=host.querySelector('.kz-fx');
     if(f){if(!x){x=document.createElement('span');x.className='kz-fx';x.setAttribute('aria-hidden','true');host.appendChild(x);}if(x.getAttribute('data-fx')!==f[0])x.setAttribute('data-fx',f[0]);}else if(x)x.remove();
@@ -10379,7 +10395,7 @@ body #developerTab .dp-card:has(.dp-bio:not(.is-empty)),body #developerTab .dp-c
     var h=document.createElement('div');h.className='lk-sec';h.textContent='Bingkai avatar';
     var sub=document.createElement('div');sub.className='lk-sub';sub.textContent='Tampil di Home, Profil, dan dialog beli VIP. Tersimpan di perangkat ini.';
     var g=document.createElement('div');g.className='lk-grid';g.style.gridTemplateColumns='repeat(3,1fr)';
-    var av=$('dpAvatar'),cur=lsGet('dpAvatarFrame','')||(av&&av.getAttribute('data-ring')==='MAX'?'max':'');
+    var av=$('dpAvatar'),cur=lsGet('dpAvatarFrame','')||(av&&av.getAttribute('data-ring')==='MAX'&&window.kzLook.has('frame','max')?'max':'');
     [['none','Tanpa bingkai']].concat(window.ZUSMO_FRAMES||[]).forEach(function(F){
       var c=document.createElement('button');c.type='button';c.className='lk-c'+(F[0]===cur?' on':'');c.setAttribute('aria-pressed',F[0]===cur?'true':'false');
       var s=document.createElement('span');s.className='lk-fr';
@@ -10399,7 +10415,7 @@ body #developerTab .dp-card:has(.dp-bio:not(.is-empty)),body #developerTab .dp-c
   }
   function prime8Render(b){
     var h=document.createElement('div');h.className='lk-sec';h.textContent='Logo Prime 8';
-    var sub=document.createElement('div');sub.className='lk-sub';sub.textContent='Terbuka khusus role MAX atau sudah mencapai Prime 8.';
+    var sub=document.createElement('div');sub.className='lk-sub';sub.textContent='Terbuka untuk role MAX, Prime 8, atau pemilik bingkai Kristal Biru.';
     var g=document.createElement('div');g.className='lk-grid';g.style.gridTemplateColumns='repeat(2,1fr)';
     var open=window.ZUSMO_PRIME8_OPEN(),off=lsGet('dpPrime8','')==='0';
     [['1','Tampilkan'],['0','Sembunyikan']].forEach(function(P){
@@ -10411,7 +10427,7 @@ body #developerTab .dp-card:has(.dp-bio:not(.is-empty)),body #developerTab .dp-c
       var t=document.createElement('em');t.textContent=P[1];c.appendChild(s);c.appendChild(t);
       if(!open){var l=document.createElement('i');l.className='fa-solid fa-lock lk-l';c.appendChild(l);}
       c.addEventListener('click',function(){
-        if(!open){noteToast('Khusus role MAX atau Prime 8',lkEd);return;}
+        if(!open){noteToast('Khusus role MAX, Prime 8, atau bingkai Kristal Biru',lkEd);return;}
         lsSet('dpPrime8',P[0]);window.dispatchEvent(new Event('zusmo:avatar-frame'));
         [].forEach.call(g.children,function(x){var y=x===c;x.classList.toggle('on',y);x.setAttribute('aria-pressed',y?'true':'false');});
       });
