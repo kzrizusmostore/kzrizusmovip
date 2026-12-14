@@ -40,6 +40,21 @@ A. ATURAN WAJIB (MANDATORY RULES)
 B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
    kecuali pemilik meminta secara eksplisit)
 
+ * Tombol suara + pensil banner Home tersembunyi sampai disentuh, teks sheet Foto profil dibuang (14 Des 2026, permintaan
+   pemilik): muncul hanya saat pengguna menyentuh/menggeser/mengklik di Home, hilang lagi setelah 2 dtk. kz-build: jastip-v4-20261214-tombol-banner.
+   DIHAPUS: tampil otomatis saat Home dibuka; pemicu event scroll; teks "Pilih satu foto yang tampil di Live Chat." dan
+   "Pilihanmu tampil di profil dan Live Chat." (p.ps-sub di sheet Foto profil, p.ps-hint, aturan .dpe-src .ps-hint).
+
+ * Foto profil: pilihan langsung berlaku (14 Des 2026, permintaan pemilik): foto Galeri / logo Koleksi yang dikonfirmasi lewat
+   tombol Ganti otomatis jadi yang aktif (D.pub di pickAv dan pickCollection); mengetuk Koleksi / Galeri di sheet Foto profil
+   langsung menyimpan dan menutup sheet, seperti Banner profil. Banner dialog beli VIP membaca #dpBanner. kz-build: jastip-v4-20261214-foto-langsung.
+   DIHAPUS: tombol "Selesai" (button.ps-done data-s="x") di sheet Foto profil; pembacaan .hm-video-wrap di banner() zs-page-js.
+
+ * Tampilan mentah saat baru masuk (14 Des 2026, permintaan pemilik: teks/tombol polos dan logo raksasa muncul): html.kz-boot
+   (style kz-splash-css, dipasang dan dilepas script #kzSplash) menahan isi halaman sampai DOMContentLoaded; intro tidak hilang
+   sebelum itu. Nomor build kz-build dinaikkan ke jastip-v4-20261214-anti-kode-muncul.
+   DIHAPUS: tidak ada.
+
  * Efek gerak per bingkai avatar (14 Des 2026, permintaan pemilik: simple, beda model dan warna): .kz-fx[data-fx] di kz-role-ring; mati di html.kz-lowfx dan reduced motion.
    DIHAPUS: tidak ada.
 
@@ -83,7 +98,7 @@ B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
 
  * Dialog beli VIP: banner asli + tanpa keyboard otomatis + promo ramping + cincin loading (14 Des 2026, permintaan pemilik: promo "berakhir dalam" dibuat lebih kecil dan lonjong lagi, jangan mepet bawah; Buy VIP tidak boleh membuka keyboard otomatis; banner dialog harus bergambar sama dengan Home/Profil; logo kanan dialog harus ada animasi loading). Build jastip-v4-20261214-shadow-sheet2.
    DIHAPUS: fokus otomatis ke #zpVcIn (blur lalu focus + setTimeout 120ms) di handler klik #zpBuy; ubin ikon bolt 34px dan pil timer 94px berbingkai di .zp-promo; garis progres bawah .zp-promo::after (diganti aturan margin #shadowmenu .zp-plans.open .zp-promo); min-height 50px promo. Jangan dibuat ulang.
-   DIUBAH: .zp-promo = kapsul 30px (bolt kecil tanpa kotak, teks, waktu dalam pil kecil), margin 2px 12px 10px (terbuka: margin bawah 0 karena sudah ada jarak 10px dari ::before .zp-body); dialog #zpSheet bertabindex=-1 + autofocus jadi fokus awal jatuh ke dialog, bukan kolom voucher. Banner dialog (.zp-sh-ban) diisi fungsi banner() di zs-page-js: menyalin media dari .hm-video-wrap (Home) atau memakai window.__zusmoBannerPick (sumber tunggal), video bisu berulang (.zp-sh-media), dijeda saat dialog tertutup. (Cincin loading logo dialog kemudian dihapus lagi; lihat entri sheet3.)
+   DIUBAH: .zp-promo = kapsul 30px (bolt kecil tanpa kotak, teks, waktu dalam pil kecil), margin 2px 12px 10px (terbuka: margin bawah 0 karena sudah ada jarak 10px dari ::before .zp-body); dialog #zpSheet bertabindex=-1 + autofocus jadi fokus awal jatuh ke dialog, bukan kolom voucher. Banner dialog (.zp-sh-ban) diisi fungsi banner() di zs-page-js: menyalin media dari #dpBanner (Profil) atau memakai window.__zusmoBannerPick (sumber tunggal), video bisu berulang (.zp-sh-media), dijeda saat dialog tertutup. (Cincin loading logo dialog kemudian dihapus lagi; lihat entri sheet3.)
 
  * Dialog beli VIP: banner + keyboard voucher (14 Des 2026, permintaan pemilik: keyboard kolom Kode voucher terbuka otomatis saat Buy VIP ditekan; di atas dialog ada banner gradasi seperti profil, memakai logo Zusmo Shadow VIP, bukan avatar). Banner = .zp-sh-hero > .zp-sh-ban (gradasi warna role --c memudar ke bawah) + .zp-logo (potongan edczch.png yang sama dengan kepala panel, berukuran 72px, di kanan menimpa tepi bawah banner). Fokus voucher dipasang ulang (blur lalu focus) di handler klik #zpBuy setelah showModal; dialog naik di atas keyboard lewat visualViewport (fungsi angkat). Padding atas .zp-sh-in 22px -> 12px karena banner. Jangan dibuat ulang gaya lama tanpa banner.
 
@@ -425,7 +440,7 @@ D. CHECKLIST SEBELUM MENGIRIM HASIL
 ##########################################################################
 -->
 <html lang="id"><head>
-<meta name="kz-build" content="jastip-v4-20261214-efek-bingkai">
+<meta name="kz-build" content="jastip-v4-20261214-tombol-banner">
 <style id="kz-enter-css">#zauGate.zau-leaving{opacity:0!important;transform:scale(1.03);pointer-events:none;transition:opacity .32s ease,transform .32s ease}@keyframes kzEnterRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}html.kz-enter #home>.hdp,html.kz-enter #home>.hm-section-lbl,html.kz-enter #home>.hm-spot,html.kz-enter #home>.hmg,html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu,html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation:kzEnterRise .46s var(--ease-out) both}html.kz-enter #home>.hm-section-lbl{animation-delay:.06s}html.kz-enter #home>.hm-spot{animation-delay:.1s}html.kz-enter #home>.hmg{animation-delay:.16s}html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu{animation-delay:.22s}html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation-delay:.28s}@media (prefers-reduced-motion:reduce){.page.active,.page.active:has(>.zo-fab)>*:not(.zo-fab){animation:none!important}#zauGate.zau-leaving{transition:none}html.kz-enter #home>*{animation:none!important}}</style>
 <script id="kz-sb-pause">
 /* ===== MODE TAMU OTOMATIS SUPABASE (cek kesehatan) =====
@@ -669,6 +684,10 @@ window.ZUSMO_SB_MSG = 'Maintenance';
 
 @property --kzr{syntax:'<percentage>';inherits:false;initial-value:0%}
 html.kzs-lock,html.kzs-lock body{overflow:hidden!important;overscroll-behavior:none}
+/* Selama file masih dibaca (kz-boot), isi halaman belum diperlihatkan: CSS banyak halaman ada jauh di bawah markup-nya. */
+html.kz-boot{background:#000}
+html.kz-boot body>:not(#kzSplash){opacity:0;pointer-events:none}
+html.kz-boot::after{content:"";position:fixed;z-index:2147483646;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;box-sizing:border-box;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:#ff2b2b;animation:kzsSpin .8s linear infinite}
 .kzs{--s:clamp(170px,54vw,250px);--red:#ff2b2b;position:fixed;inset:0;z-index:2147483647;background:#000;display:grid;place-items:center;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;animation:kzsFail 0s linear 7s forwards}
 @keyframes kzsFail{to{opacity:0;visibility:hidden;pointer-events:none}}
 .kzs-fade{opacity:0;transition:opacity .55s ease}
@@ -1686,7 +1705,7 @@ body #home .hdp .dp-banner::after{background:linear-gradient(to bottom,transpare
 #home .hdp .hdp-edit{position:absolute;top:12px;right:var(--dp-bleed);z-index:5;display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);box-shadow:none;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,opacity .9s ease}
 #home .hdp .hdp-edit i{font-size:14px;line-height:1;color:#fff}
 #home .hdp .hdp-edit:active{transform:scale(.92)}
-/* Home didiamkan: tombol suara + pensil memudar; disentuh/diklik/digulir: muncul lagi (kelas hdp-idle dipasang script hero Home) */
+/* Tombol suara + pensil tersembunyi; muncul hanya saat layar Home disentuh/digeser/diklik, lalu memudar lagi (kelas hdp-idle, diatur script hero Home) */
 #home .hdp.hdp-idle .hdp-music,#home .hdp.hdp-idle .hdp-edit{opacity:0;pointer-events:none}
 #home .hdp .dp-avatar{cursor:pointer;pointer-events:auto}
 </style><style id="kz-navbar-mask">
@@ -1850,6 +1869,9 @@ html.kz-lowfx .kz-fx::before,html.kz-lowfx .kz-fx::after{animation:none}
 <script>
 (function(){
   var el=document.getElementById('kzSplash'),h=document.documentElement,done=0,started=0;
+  /* Berlaku di setiap muat, juga saat intro dilewati. Dilepas setelah seluruh HTML dan CSS selesai dibaca. */
+  h.classList.add('kz-boot');
+  document.addEventListener('DOMContentLoaded',function(){h.classList.remove('kz-boot')},{once:true});
   if(!el)return;
   /* Intro hanya 1x per hari (waktu lokal, reset 00.00). */
   try{
@@ -1871,7 +1893,9 @@ html.kz-lowfx .kz-fx::before,html.kz-lowfx .kz-fx::after{animation:none}
     var r=el.querySelector('.kzs-orb').getBoundingClientRect();
     el.style.setProperty('--cy',Math.round(r.top+r.height/2)+'px');
     el.classList.add(still?'kzs-static':'kzs-go');
-    setTimeout(fin,still?1100:2150);
+    setTimeout(function(){
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fin,{once:true});else fin();
+    },still?1100:2150);
   }
   var im=el.querySelector('img');
   (im&&im.decode?im.decode():Promise.resolve()).then(go,go);
@@ -1890,7 +1914,7 @@ html.kz-lowfx .kz-fx::before,html.kz-lowfx .kz-fx::after{animation:none}
     COMMUNITY
   </div><div class="tab" id="kzNavProfileTab" onclick="showPage('developerTab')"><span class="tab-icon-wrap"><i class="fa-solid fa-user"></i><img class="kz-nav-av" id="kzNavAv" alt="" draggable="false"></span>
     PROFILE
-  </div></div><div class="transition" id="tr"></div><div class="container"><div class="page active" id="home"><div class="hdp" id="hdpHero"><img class="hm-avatar" src="zusmo-asset/677288085_miwamikadono.jpg" alt="" style="display:none"><div id="hdpInner"><div class="hdp-sk" aria-hidden="true"><div class="hdp-sk-hero"><div class="hdp-sk-banner"></div><div class="hdp-sk-av"></div><div class="hdp-sk-id"><i class="hdp-sk-line hdp-sk-name"></i><i class="hdp-sk-line hdp-sk-handle"></i></div></div><div class="hdp-sk-stats"><i class="hdp-sk-stat"></i><i class="hdp-sk-stat"></i><i class="hdp-sk-stat"></i></div></div></div><script id="kz-hero-cache">
+  </div></div><div class="transition" id="tr"></div><div class="container"><div class="page active" id="home"><div class="hdp hdp-idle" id="hdpHero"><img class="hm-avatar" src="zusmo-asset/677288085_miwamikadono.jpg" alt="" style="display:none"><div id="hdpInner"><div class="hdp-sk" aria-hidden="true"><div class="hdp-sk-hero"><div class="hdp-sk-banner"></div><div class="hdp-sk-av"></div><div class="hdp-sk-id"><i class="hdp-sk-line hdp-sk-name"></i><i class="hdp-sk-line hdp-sk-handle"></i></div></div><div class="hdp-sk-stats"><i class="hdp-sk-stat"></i><i class="hdp-sk-stat"></i><i class="hdp-sk-stat"></i></div></div></div><script id="kz-hero-cache">
 /* Hero Home langsung tampil dari data terakhir di HP (banner, avatar, nama, statistik), tanpa menunggu Supabase. */
 (function(){
  var DEF='zusmo-asset/defaultprofile.jpg';
@@ -8766,7 +8790,7 @@ body #developerTab .dp-card:has(.dp-bio:not(.is-empty)),body #developerTab .dp-c
       var nt=$('kzLcNote');if(nt)nt.innerHTML='<i class="fa-solid fa-circle-info" aria-hidden="true"></i> '+(D.pub==='photo'&&D.av?'Profil & Live Chat menampilkan foto Galeri kamu.':'Profil & Live Chat menampilkan logo Koleksi kamu.');
     }
     window.__dpPaintAv=paintAv;
-    function pickAv(){pickAvatar(function(u){D.av=u;paintAv();setErr('');homeCommit();});}
+    function pickAv(){pickAvatar(function(u){D.av=u;D.pub='photo';paintAv();setErr('');homeCommit();});}
     function pickCollection(){
       if(typeof window.openLogoDetail!=='function'){setErr('Koleksi logo belum siap, coba lagi.');return;}
       if(!window.__dpLogoHook){
@@ -8802,7 +8826,7 @@ body #developerTab .dp-card:has(.dp-bio:not(.is-empty)),body #developerTab .dp-c
         var c=window.zsCollLogo;
         if(!c||!c.valid(id)) id=c?c.idOfSrc(src):'';
         if(!id){setErr('Logo tidak dikenali. Coba logo lain.');return;}
-        D.coll=id;paintAv();setErr('');homeCommit();
+        D.coll=id;D.pub='logo';paintAv();setErr('');homeCommit();
       };
       document.body.classList.add('dp-logo-picking');
       window.openLogoDetail();
@@ -8814,14 +8838,12 @@ body #developerTab .dp-card:has(.dp-bio:not(.is-empty)),body #developerTab .dp-c
       var o=document.createElement('div');o.className='dpe-src';o.id='dpeSrc';
       o.innerHTML='<div class="ps-card" role="dialog" aria-modal="true" aria-label="Foto profil"><span class="ps-grab" aria-hidden="true"></span>'
         +'<div class="ps-title">Foto profil</div>'
-        +'<p class="ps-sub">Pilih satu foto yang tampil di Live Chat.</p>'
         +'<div class="ps-prev" aria-label="Pratinjau">'
         +'<div class="ps-pv"><div class="ps-pvl">Di profil</div><div class="ps-pvbox ps-pvprof"><span class="ps-pva" id="psPvA1"></span><b id="psPvN1"></b></div></div>'
         +'<div class="ps-pv"><div class="ps-pvl">Di Live Chat</div><div class="ps-pvbox ps-pvchat"><span class="ps-pva sm" id="psPvA2"></span><span class="ps-bub"><b id="psPvN2"></b><span>Halo semua!</span></span></div></div>'
         +'</div>'
         +'<div class="ps-list" id="psList" role="radiogroup" aria-label="Foto untuk Live Chat"></div>'
-        +'<p class="ps-hint">Pilihanmu tampil di profil dan Live Chat.</p>'
-        +'<button type="button" class="ps-done" data-s="x">Selesai</button></div>';
+        +'</div>';
       function thumb(id,src){var h=o.querySelector('#'+id);if(!h||!src) return;var im=document.createElement('img');im.alt='';im.src=src;h.innerHTML='';h.appendChild(im);}
       function paint(){
         var has=!!D.coll,hasAv=!!D.av,onPhoto=(D.pub==='photo'&&hasAv),onLogo=has&&!onPhoto;
@@ -8849,19 +8871,19 @@ body #developerTab .dp-card:has(.dp-bio:not(.is-empty)),body #developerTab .dp-c
         var b=e.target.closest?e.target.closest('button'):null,sv=b?b.getAttribute('data-s'):'';
         if(sv==='pub-logo'){
           if(!D.coll){srcGone(o);pickCollection();return;}
-          D.pub='logo';paintAv();paint();return;
+          D.pub='logo';close();return;
         }
         if(sv==='pub-photo'){
           if(!D.coll){nudge();return;}
-          if(!D.av){srcGone(o);pickAvatar(function(u){D.av=u;D.pub='photo';paintAv();setErr('');homeCommit();});return;}
-          D.pub='photo';paintAv();paint();return;
+          if(!D.av){srcGone(o);pickAv();return;}
+          D.pub='photo';close();return;
         }
         if(sv==='kol'){srcGone(o);pickCollection();return;}
         if(sv==='gal'){
           if(!D.coll){nudge();return;}
           srcGone(o);pickAv();return;
         }
-        if(sv==='x'||e.target===o) close();
+        if(e.target===o) close();
       });
       srcMount(o);
     }
@@ -22163,12 +22185,11 @@ new MutationObserver(function(){document.body.classList.toggle('fyp-solid',P.cla
 .dpe-src .ps-edit:active{background:rgba(255,255,255,.1)}
 .dpe-src .ps-lockic{flex:none;width:36px;display:grid;place-items:center;color:#ffb454;font-size:15px}
 
-.dpe-src .ps-hint{margin:12px 2px 16px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.5)}
 .dpe-src .ps-list+.ps-done{margin-top:16px}
 .dpe-src .ps-done{display:block;width:100%;height:52px;border:0;border-radius:999px;background:var(--r);color:#fff;font:800 16px/1 'Outfit',system-ui,sans-serif;cursor:pointer}
 .dpe-src .ps-done:active{transform:scale(.98)}
 
-.dpe-src .ps-prev{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin:0 0 16px}
+.dpe-src .ps-prev{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin:14px 0 16px}
 .dpe-src .ps-pv{min-width:0}
 .dpe-src .ps-pvl{margin:0 0 6px 2px;font-size:12px;font-weight:700;color:rgba(255,255,255,.5)}
 .dpe-src .ps-pvbox{height:92px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:#0f0f12;display:flex;align-items:center;gap:10px;padding:10px;overflow:hidden}
@@ -25476,10 +25497,11 @@ function musicPlay(){
  host.querySelectorAll('video').forEach(function(v){var p=v.play();if(p&&p.catch)p.catch(function(){if(musicOn){musicOn=false;musicSync();v.play().catch(function(){});}});});
 }
 function musicSet(on){musicOn=!!on;musicSync();musicPlay();}
-/* Home didiamkan IDLE_MS: tombol suara + pensil memudar. Sentuh/klik/gulir: muncul lagi. Ketukan yang membangunkan tidak ikut menekan tombol yang masih samar. */
-function idleSleep(){var h=document.getElementById('home');if(hero&&h&&h.classList.contains('active'))hero.classList.add('hdp-idle');}
+/* Tombol suara + pensil tersembunyi. Hanya sentuhan pengguna di Home yang memunculkannya (event scroll tidak dipakai: kartu Home bergeser sendiri); hilang lagi setelah IDLE_MS. Ketukan yang membangunkan tidak ikut menekan tombol. */
+function idleSleep(){clearTimeout(idleT);if(hero)hero.classList.add('hdp-idle');}
 function idleWake(){
- if(!hero)return;
+ var h=document.getElementById('home');
+ if(!hero||!h||!h.classList.contains('active'))return;
  if(hero.classList.contains('hdp-idle')){wakeTap=true;setTimeout(function(){wakeTap=false;},450);hero.classList.remove('hdp-idle');}
  clearTimeout(idleT);idleT=setTimeout(idleSleep,IDLE_MS);
 }
@@ -25531,12 +25553,11 @@ function start(){
  [q(document,'#dpPanelPribadi .dp-hero'),q(document,'#dpStats')].forEach(function(src){
   if(src){try{new MutationObserver(later).observe(src,{subtree:true,childList:true,attributes:true,characterData:true});}catch(e){}}});
  var hm=document.getElementById('home'),hmAct=false;
- function resume(){musicSync();var act=!!hm&&hm.classList.contains('active');if(act&&!hmAct)idleWake();hmAct=act;if(!document.hidden){if(hm&&hm.classList.contains('active'))musicPlay();setTimeout(bnAlignAll,80);}}
+ function resume(){musicSync();var act=!!hm&&hm.classList.contains('active');if(act&&!hmAct)idleSleep();hmAct=act;if(!document.hidden){if(hm&&hm.classList.contains('active'))musicPlay();setTimeout(bnAlignAll,80);}}
  [hm,document.getElementById('developerTab'),document.getElementById('dpPanelPribadi')].forEach(function(x){
   if(x){try{new MutationObserver(resume).observe(x,{attributes:true,attributeFilter:['class','hidden','style']});}catch(e){}}});
  document.addEventListener('visibilitychange',resume);
- ['pointerdown','touchstart','wheel','keydown','scroll'].forEach(function(n){document.addEventListener(n,idleWake,{passive:true,capture:true});});
- idleWake();
+ ['pointerdown','touchstart','touchmove','touchend','wheel','keydown'].forEach(function(n){document.addEventListener(n,idleWake,{passive:true,capture:true});});
  try{if(window.__dpRefreshProfile)window.__dpRefreshProfile();}catch(e){}
  sync();[400,1200,3000].forEach(function(ms){setTimeout(sync,ms);});
 }
@@ -27139,10 +27160,12 @@ body:has(.fd-layer)::after,body.kz-fp-open::after{opacity:0!important;transform:
   if(gulir&&h>0&&d.activeElement===vcIn)vcIn.scrollIntoView({block:'center'})}
  if(window.visualViewport){visualViewport.addEventListener('resize',function(){angkat(true)});visualViewport.addEventListener('scroll',function(){angkat(false)})}
  sheet.addEventListener('close',function(){angkat(false);var v=sheet.querySelector('.zp-sh-media');if(v&&v.pause)v.pause()});
- /* banner dialog = banner yang sama dengan Home/Profil: salin media dari .hm-video-wrap bila sudah tergambar, kalau belum ambil dari __zusmoBannerPick (sumber tunggal); video bisu berulang, dijeda saat dialog tertutup */
+ /* banner dialog = banner yang sama dengan Home/Profil: salin media dari #dpBanner bila sudah tergambar, kalau belum ambil dari __zusmoBannerPick (sumber tunggal); video bisu berulang, dijeda saat dialog tertutup */
  function banner(){var ban=sheet.querySelector('.zp-sh-ban');if(!ban)return;
-  var src=null,w=d.querySelector('.hm-video-wrap'),m=w&&w.querySelector('video, img.hm-banner-img');
-  if(m){src=m.tagName==='VIDEO'?{video:m.currentSrc||m.dataset.src||m.src,img:m.poster}:{img:m.currentSrc||m.src}}
+  var src=null,v=d.getElementById('dpBannerVid'),im=d.getElementById('dpBannerImg'),cbn='';
+  try{cbn=localStorage.getItem('dpCustomBanner')||''}catch(e){}
+  if(v&&v.getAttribute('src'))src={video:v.getAttribute('src'),img:cbn?'':(im&&im.getAttribute('src'))||''};
+  else if(im&&im.getAttribute('src'))src={img:im.getAttribute('src')};
   else if(typeof window.__zusmoBannerPick==='function'){try{var pk=window.__zusmoBannerPick();src={video:pk.video,img:pk.img}}catch(e){}}
   if(!src||(!src.video&&!src.img))return;
   var key=(src.video||'')+'|'+(src.img||''),old=ban.querySelector('.zp-sh-media');
