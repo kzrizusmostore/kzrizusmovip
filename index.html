@@ -40,6 +40,12 @@ A. ATURAN WAJIB (MANDATORY RULES)
 B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
    kecuali pemilik meminta secara eksplisit)
 
+ * Tampilan kartu Buy VIP Zusmo Shadow versi lama (14 Des 2026, permintaan pemilik: rombak total, hanya tampilan; markup dan skrip tidak berubah): panel dengan pendar dua warna (radial-gradient biru kiri atas + merah kanan bawah),
+   bingkai gradasi logam di setiap baris (.zp-tier::before dengan mask, semua tier berbingkai warna), blur kaca pada baris dan dialog (backdrop-filter), baris Max lebih tinggi (padding 19px, nama 19px, harga emas .t-max),
+   nama role gradasi teks (background-clip:text), pilihan titik radial (.zp-rad radial-gradient), ubin metode bayar yang membungkus dengan lebar berbeda (flex-wrap), label FAQ huruf kapital, strip Upgrade/Manfaat satu bingkai bergaris tengah
+   (.zp-strip+.zp-strip border-left), kartu tautan bergradasi, dan nama dialog berfont Rajdhani. Sudah diganti: permukaan gelap rata, baris sama tinggi dengan ubin batang jaringan 44px, nama role dan harga besar (harga selalu putih),
+   bingkai warna tier hanya pada baris terpilih (cincin + tanda centang), lima ubin bayar sama lebar, Upgrade/Manfaat dan tautan bantuan satu gaya ubin dua kolom, FAQ huruf biasa. Jangan dibuat ulang.
+
  * Gaya baris paket role VIP Zusmo Shadow (14 Des 2026, pilihan pemilik "Logam + Glasses", hanya tampilan): baris rata penuh dengan garis atas (border-top) dan latar solid #120d0e/#151011/#171011,
    latar merah solid tombol #zpBuy dan tombol Beli lembar, serta tint tetap .t-max. Sudah diganti: panel kaca dengan pendar warna tier, baris kartu kaca (blur dibatasi html:not(.kz-lowfx)), bingkai gradasi logam
    (#shadowmenu .zp-tier::before dengan mask), nama role gradasi logam, tombol merah bergradasi. Jangan dibuat ulang.
@@ -2364,8 +2370,8 @@ arm();if(document.readyState==='loading')document.addEventListener('DOMContentLo
 </script>
 <div class="page" id="apk"><h1>𝗔𝗣𝗞 𝗭𝗨𝗦𝗠𝗢</h1><p class="subtitle" data-i18n="apk.subtitle">Pilih versi APK</p><div class="grid"><div class="apk-image" onclick="showPage('shadowmenu')" style="cursor:pointer"><img loading="lazy" decoding="async" src="zusmo-asset/x5ozja.png" style="width:100%;display:block;aspect-ratio:3/4;object-fit:contain;border-radius:0"></div><div class="apk-image" onclick="showPage('beta')" style="cursor:pointer"><img loading="lazy" decoding="async" src="zusmo-asset/pbpi6q.png" style="width:100%;display:block;aspect-ratio:3/4;object-fit:contain;border-radius:0"></div><div class="apk-image" onclick="showPage('lvl')" style="cursor:pointer"><img loading="lazy" decoding="async" src="zusmo-asset/gb1c39.png" style="width:100%;display:block;aspect-ratio:3/4;object-fit:contain;border-radius:0"></div></div></div><div class="page" id="shadowmenu"><button type="button" class="zo-fab zs-fab" data-zo-group="shadow" aria-label="Buka grup Live Chat Zusmo Shadow" title="Grup Live Chat Zusmo Shadow"><i class="fa-solid fa-comments" aria-hidden="true"></i><span class="zo-fab-t">SHADOW</span></button><div class="zs-demo" aria-label="Demo Zusmo Shadow"><div class="hm-spot-art" aria-hidden="true"><img class="on" src="zusmo-asset/azd7bw.jpg" alt="" decoding="async"><img alt="" decoding="async"></div></div><h1 class="zs-title"><span class="zs-word-1" data-text="ZUSMO">ZUSMO</span><span class="zs-word-2" data-text="SHADOW">SHADOW</span></h1><div class="zp"><div class="zp-access"><div><div class="shine-card" aria-label="Download" onclick="showPage('downloadui')" style="cursor:pointer;"><img decoding="async" src="zusmo-asset/kcxby8.png" alt=""></div><small class="zp-cap">Download gratis</small></div><div><div class="shine-card" aria-label="Buka VIP" onclick="if(typeof dismissNewBadge==='function'){dismissNewBadge('bukavip');}openVipShadowApp()" style="cursor:pointer;"><img decoding="async" src="zusmo-asset/edczch.png" alt=""></div><small class="zp-cap">Buka panel VIP</small><span class="hm-new-dot" id="newBadge_bukavip" style="display:none;"></span></div></div><section id="vippricelist" class="zp-plans" data-hari="356"><button type="button" class="zp-toggle" id="zpToggle" aria-expanded="false" aria-controls="zpBody"><span><b>Buy VIP</b><small>Pilih paket Basic sampai Max</small></span><i class="fa-solid fa-chevron-down zp-chev" aria-hidden="true"></i></button><div class="zp-promo" id="zpPromo" role="timer" hidden><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>Promo berakhir dalam</span><b id="zpPromoT">02:00:00</b></div><div class="zp-body" id="zpBody"><div><button type="button" class="zp-tier t-basic" data-tier="basic" data-harga="10000" data-fitur="Skin tembus lobi|Emote tembus lobi|EvoGun tembus lobi" aria-pressed="false"><span class="zp-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="zp-info"><span class="zp-line"><b>Basic</b></span><small></small></span><span class="zp-price-wrap"><span class="zp-price">Rp 10.000</span><small></small></span><span class="zp-rad" aria-hidden="true"></span></button><button type="button" class="zp-tier t-elite" data-tier="elite" data-harga="15000" data-fitur="Skin tembus lobi|Emote tembus lobi|EvoGun tembus lobi|Tembus lobi teman" aria-pressed="false"><span class="zp-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="zp-info"><span class="zp-line"><b>Elite</b></span><small></small></span><span class="zp-price-wrap"><span class="zp-price">Rp 15.000</span><small></small></span><span class="zp-rad" aria-hidden="true"></span></button><button type="button" class="zp-tier t-ultimate" data-tier="ultimate" data-harga="25000" data-fitur="Skin tembus lobi|Emote tembus lobi|EvoGun tembus lobi|Tembus lobi teman|Tembus in game" aria-pressed="false"><span class="zp-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="zp-info"><span class="zp-line"><b>Ultimate</b></span><small></small></span><span class="zp-price-wrap"><span class="zp-price">Rp 25.000</span><small></small></span><span class="zp-rad" aria-hidden="true"></span></button><button type="button" class="zp-tier t-max sel" data-tier="max" data-harga="30000" data-fitur="Skin tembus lobi|Emote tembus lobi|EvoGun tembus lobi|Tembus lobi teman|Tembus in game|Tanpa key login|Full update" aria-pressed="true"><span class="zp-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="zp-info"><span class="zp-line"><b>Max</b><em class="zp-flag">Terbaik</em></span><small></small></span><span class="zp-price-wrap"><span class="zp-price">Rp 30.000</span><small></small></span><span class="zp-rad" aria-hidden="true"></span></button><button type="button" class="zp-buy" id="zpBuy"><span>Lihat rincian Max</span></button><div class="zp-trust" role="list" aria-label="Metode pembayaran"><span class="zp-pay zp-qris" role="listitem"><i class="fa-solid fa-qrcode" aria-hidden="true"></i>QRIS</span><span class="zp-pay" role="listitem"><img loading="lazy" decoding="async" src="zusmo-asset/logodana.png" alt="DANA"></span><span class="zp-pay" role="listitem"><img loading="lazy" decoding="async" src="zusmo-asset/logogopay.png" alt="GoPay"></span><span class="zp-pay" role="listitem"><img loading="lazy" decoding="async" src="zusmo-asset/logoovo.png" alt="OVO"></span><span class="zp-pay" role="listitem"><img loading="lazy" decoding="async" src="zusmo-asset/logospay.png" alt="ShopeePay"></span></div><p class="zp-trust-n">Butuh bantuan? Order manual dibantu admin lewat WhatsApp</p><div class="zp-acts"><button type="button" class="zp-act zp-strip" onclick="showPage('upgradevip')"><i class="fa-solid fa-angles-up" aria-hidden="true"></i><span><b>Upgrade</b><small>Naikkan role</small></span></button><button type="button" class="zp-act zp-strip" onclick="showPage('manfaatvip')"><i class="fa-solid fa-gem" aria-hidden="true"></i><span><b>Manfaat</b><small>Bandingkan</small></span></button></div><div class="zp-faq"><b class="zp-faq-t">Pertanyaan seputar VIP</b><details class="zp-faq-i"><summary>Berapa lama key aktif setelah bayar?</summary><p>Key langsung muncul di halaman sukses begitu pembayaran terverifikasi, lalu aktif selama <b id="zpFaqHari"></b> hari.</p></details><details class="zp-faq-i"><summary>Key hilang atau tidak bisa dipakai?</summary><p>Buka Riwayat key di bawah panel untuk melihat key yang pernah kamu dapat di perangkat ini. Kalau key tidak ada atau tidak bisa dipakai, hubungi admin lewat WhatsApp dan sebutkan Order ID.</p></details><details class="zp-faq-i"><summary>Bisa dipakai di lebih dari satu HP?</summary><p>Sebelum memakai key di HP lain, tanyakan dulu ke admin lewat WhatsApp supaya key tidak bermasalah.</p></details></div></div></div><dialog class="zp-sheet" id="zpSheet" aria-labelledby="zpShN"><div class="zp-sh-in"><b class="zp-sh-n" id="zpShN"></b><div class="vpl-promo-row" id="zpShRow" hidden><s id="zpShOld"></s><b id="zpShPct"></b></div><span class="zp-sh-p" id="zpShP"></span><ul class="zp-sh-l" id="zpShL"></ul><div class="zp-lb"><b class="zp-lb-t">Lencana role</b><div class="zp-lb-r" id="zpLb"></div><p class="zp-lb-c">Pilih satu dari 3 gaya di Edit Profil, bagian Role.</p></div><div class="zp-vc"><div class="zp-vc-row"><input type="text" class="zp-vc-in" id="zpVcIn" placeholder="Kode voucher" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-label="Kode voucher"><button type="button" class="zp-vc-go" id="zpVcGo">Pakai</button></div><p class="zp-vc-msg" id="zpVcMsg" role="status" aria-live="polite"></p><dl class="zp-vc-sum" id="zpVcSum" hidden><div><dt>Potongan voucher</dt><dd id="zpVcPot"></dd></div><div class="zp-vc-tot"><dt>Total</dt><dd id="zpVcTot"></dd></div></dl></div><p class="zp-sh-m" id="zpShM"></p><div class="zp-promo" id="zpShPromo" role="timer" hidden><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>Promo berakhir dalam</span><b id="zpShPromoT">00:00:00</b></div><div class="zp-sh-bt"><button type="button" class="zp-sh-no" id="zpShNo">Batal</button><button type="button" class="zp-sh-go" id="zpShGo"></button></div></div></dialog></section><div class="zp-links"><button type="button" class="zp-act zp-link" onclick="showPage('vipKeyHistoryPage')"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span><b>Riwayat key</b><small>Key VIP kamu</small></span></button><button type="button" class="zp-act zp-link" onclick="showPage('vipverify')"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span><b>Channel VIP</b><small>Khusus member</small></span></button><button type="button" class="zp-act zp-link" onclick="openHtmlAsset('reseller.html')"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span><b>Reseller</b><small>Gabung jualan</small></span></button><button type="button" class="zp-act zp-link" onclick="showPage('faqPage')"><i class="fa-solid fa-circle-question" aria-hidden="true"></i><span><b>FAQ</b><small>Tanya jawab</small></span></button></div></div></div>
 <style id="zs-page">
-/* Halaman Zusmo Shadow: SATU blok gaya. Gaya lembut: permukaan gelap tenang, garis tipis, warna tier diredam. Jangan menambah blok tambalan, ubah aturan di sini. */
-#shadowmenu{--zp-gold:#dcc28a;--zp-line:rgba(255,255,255,.07);--zp-mut:#9d9396;--zp-ease:cubic-bezier(.4,0,.2,1);padding-bottom:104px}
+/* Halaman Zusmo Shadow: SATU blok gaya. Permukaan gelap rata, garis tipis, aksen warna hanya di tempat yang perlu. Jangan menambah blok tambalan, ubah aturan di sini. */
+#shadowmenu{--zp-gold:#dcc28a;--zp-line:rgba(255,255,255,.08);--zp-surf:rgba(255,255,255,.04);--zp-mut:#a19a9c;--zp-faint:#8d8588;--zp-ease:cubic-bezier(.4,0,.2,1);padding-bottom:104px}
 /* banner demo: selebar layar, memudar penuh ke hitam sebelum judul */
 #shadowmenu .zs-demo{position:relative;width:100vw;margin:-24px 0 0 calc(50% - 50vw);padding:0}
 #shadowmenu .zs-demo .hm-spot-art{position:relative;display:grid;-webkit-mask-image:linear-gradient(#000 10%,rgba(0,0,0,.65) 38%,rgba(0,0,0,.18) 62%,transparent 82%);mask-image:linear-gradient(#000 10%,rgba(0,0,0,.65) 38%,rgba(0,0,0,.18) 62%,transparent 82%)}
@@ -2378,17 +2384,19 @@ html.kz-lowfx #shadowmenu .zs-demo .hm-spot-art img{transition:none}
 #shadowmenu .zp-access>div{min-width:0}
 #shadowmenu .zp-access img{display:block;width:100%;aspect-ratio:1280/900;object-fit:cover;border-radius:18px}
 #shadowmenu .zp-cap{display:block;margin-top:7px;text-align:center;font:500 12px/1.3 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
-/* panel paket: satu bingkai lembut, bisa dilipat (default tertutup) */
-#shadowmenu .zp-plans{margin:0 0 12px;border:1px solid rgba(255,255,255,.12);border-radius:22px;overflow:hidden;background:radial-gradient(70% 45% at 0% 0%,rgba(106,168,240,.17),transparent 70%),radial-gradient(70% 45% at 100% 100%,rgba(228,134,124,.17),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1)}
+/* panel paket (rombak total 14 Des 2026): SATU permukaan gelap rata, bisa dilipat (default tertutup). Irama jarak 8/12/16; radius panel 24, baris 18, tombol dan kotak 16, ubin 12. Warna tier HANYA di ubin batang, nama role, dan cincin baris terpilih; harga selalu putih; keempat baris sama tinggi. Jangan menambah blok tambalan, ubah aturan di sini. */
+#shadowmenu .zp-plans{margin:0 0 12px;border:1px solid rgba(255,255,255,.1);border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#1b1416 0,#0e0a0b 100%);box-shadow:0 16px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07)}
 #shadowmenu .zp button{font:inherit;color:#f1ecec;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #shadowmenu .zp button:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:-3px}
-#shadowmenu .zp-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px 18px;border:0;background:none;text-align:left;transition:background .25s var(--zp-ease)}
+/* kepala panel */
+#shadowmenu .zp-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:18px 12px 16px;border:0;background:none;text-align:left;transition:background .25s var(--zp-ease)}
 #shadowmenu .zp-toggle:active{background:rgba(255,255,255,.03)}
-#shadowmenu .zp-toggle b{display:block;font:600 16.5px/1.25 "Outfit",system-ui,sans-serif;color:#fff}
-#shadowmenu .zp-toggle small{display:block;margin-top:2px;font:400 11.5px/1.4 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
-#shadowmenu .zp-chev{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:12px;color:#cfc6c8;background:rgba(255,255,255,.06);transition:transform .35s var(--zp-ease),background .25s var(--zp-ease)}
-#shadowmenu .zp-plans.open .zp-chev{transform:rotate(180deg);background:rgba(255,255,255,.1)}
-#shadowmenu .zp-promo{--pc:var(--zp-gold);display:flex;align-items:center;gap:9px;margin:0 10px 10px;padding:10px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--pc) 28%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 14%,transparent),rgba(228,134,124,.08));font:500 12.5px/1.3 "Outfit",system-ui,sans-serif;color:#e9e1e2;transition:border-color .6s var(--zp-ease)}
+#shadowmenu .zp-toggle b{display:block;font:700 20px/1.2 "Outfit",system-ui,sans-serif;letter-spacing:-.01em;color:#fff}
+#shadowmenu .zp-toggle small{display:block;margin-top:3px;font:400 12px/1.4 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
+#shadowmenu .zp-chev{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-size:13px;color:#d6cdcf;background:rgba(255,255,255,.07);transition:transform .35s var(--zp-ease),background .25s var(--zp-ease)}
+#shadowmenu .zp-plans.open .zp-chev{transform:rotate(180deg);background:rgba(255,255,255,.11)}
+/* hitung mundur promo */
+#shadowmenu .zp-promo{--pc:var(--zp-gold);display:flex;align-items:center;gap:10px;min-height:42px;margin:0 12px 12px;padding:0 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--pc) 30%,transparent);background:color-mix(in srgb,var(--pc) 9%,rgba(255,255,255,.02));font:500 12.5px/1.3 "Outfit",system-ui,sans-serif;color:#e9e1e2;transition:border-color .6s var(--zp-ease)}
 #shadowmenu .zp-promo[hidden]{display:none}
 #shadowmenu .zp-promo[data-tahap="2"]{--pc:#ff9f43}
 #shadowmenu .zp-promo[data-tahap="3"]{--pc:#ff6b3d}
@@ -2396,77 +2404,101 @@ html.kz-lowfx #shadowmenu .zs-demo .hm-spot-art img{transition:none}
 #shadowmenu .vpl-promo-row[hidden]{display:none}
 #shadowmenu .zp-promo i{flex:none;font-size:13px;color:var(--pc);transition:color .6s var(--zp-ease)}
 #shadowmenu .zp-promo span{flex:1;min-width:0}
-#shadowmenu .zp-promo b{flex:none;font:600 15px/1 "Outfit",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.03em;color:var(--pc);transition:color .6s var(--zp-ease)}
+#shadowmenu .zp-promo b{flex:none;font:700 15px/1 "Outfit",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.03em;color:var(--pc);transition:color .6s var(--zp-ease)}
+/* isi panel (lipat/buka) */
 #shadowmenu .zp-body{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .38s var(--zp-ease),opacity .3s var(--zp-ease),visibility 0s .38s}
-#shadowmenu .zp-body>div{min-height:0;overflow:hidden;padding:0 10px}
+#shadowmenu .zp-body>div{min-height:0;overflow:hidden;padding:0 12px}
 #shadowmenu .zp-plans.open .zp-body{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .38s var(--zp-ease),opacity .35s var(--zp-ease) .05s,visibility 0s}
-/* baris role: naik dari Basic ke Max */
-#shadowmenu .zp-tier{--c:#aeb3bb;position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) auto 18px;align-items:center;gap:13px;width:100%;margin:0 0 8px;padding:14px 16px;overflow:hidden;text-align:left;border:0;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 10%,rgba(255,255,255,.07)),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 16px rgba(0,0,0,.28);transition:filter .25s var(--zp-ease),transform .2s var(--zp-ease)}
-#shadowmenu .zp-tier::before{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.7),var(--c) 35%,rgba(255,255,255,.06) 60%,var(--c));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-html:not(.kz-lowfx) #shadowmenu .zp-tier,html:not(.kz-lowfx) #shadowmenu .zp .zp-sheet{-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
-#shadowmenu .zp-tier:active{filter:brightness(1.12);transform:scale(.99)}
+/* baris role: ubin batang | nama + user aktif | harga + terjual | pilihan. Semua baris sama tinggi. */
+#shadowmenu .zp-tier{--c:#aeb3bb;--bt:44px;position:relative;display:grid;grid-template-columns:var(--bt) minmax(0,1fr) auto 22px;align-items:center;gap:12px;width:100%;min-height:88px;margin:0 0 8px;padding:12px 14px;overflow:hidden;text-align:left;border:1px solid var(--zp-line);border-radius:18px;background:var(--zp-surf);transition:background .25s var(--zp-ease),border-color .25s var(--zp-ease),box-shadow .25s var(--zp-ease),transform .2s var(--zp-ease)}
+#shadowmenu .zp-tier:active{transform:scale(.99)}
+#shadowmenu .zp-tier.sel{border-color:color-mix(in srgb,var(--c) 70%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,rgba(255,255,255,.03)),color-mix(in srgb,var(--c) 4%,transparent) 75%);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 32%,transparent)}
 #shadowmenu .t-elite{--c:#6aa8f0}
 #shadowmenu .t-ultimate{--c:#a98bd8}
-#shadowmenu .t-max{--c:#e4867c;padding:19px 16px}
-/* batang tingkat: jumlah batang menyala = tingkat role */
-#shadowmenu .zp-bars{display:flex;align-items:flex-end;gap:3px;height:22px}
-#shadowmenu .zp-bars i{display:block;width:5px;border-radius:3px;background:rgba(255,255,255,.1)}
-#shadowmenu .zp-bars i:nth-child(1){height:6px}
-#shadowmenu .zp-bars i:nth-child(2){height:11px}
-#shadowmenu .zp-bars i:nth-child(3){height:16px}
-#shadowmenu .zp-bars i:nth-child(4){height:22px}
-#shadowmenu .t-basic .zp-bars i:nth-child(-n+1),#shadowmenu .t-elite .zp-bars i:nth-child(-n+2),#shadowmenu .t-ultimate .zp-bars i:nth-child(-n+3),#shadowmenu .t-max .zp-bars i:nth-child(-n+4){background:var(--c);opacity:.85}
+#shadowmenu .t-max{--c:#e4867c}
+/* logo jaringan: ubin dengan empat batang, jumlah batang menyala = tingkat role */
+#shadowmenu .zp-bars{display:flex;align-items:flex-end;justify-content:center;gap:3px;box-sizing:border-box;width:var(--bt);height:var(--bt);padding-bottom:9px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--c) 14%,rgba(255,255,255,.03))}
+#shadowmenu .zp-bars i{display:block;width:5px;border-radius:3px;background:rgba(255,255,255,.14)}
+#shadowmenu .zp-bars i:nth-child(1){height:8px}
+#shadowmenu .zp-bars i:nth-child(2){height:13px}
+#shadowmenu .zp-bars i:nth-child(3){height:18px}
+#shadowmenu .zp-bars i:nth-child(4){height:24px}
+#shadowmenu .t-basic .zp-bars i:nth-child(-n+1),#shadowmenu .t-elite .zp-bars i:nth-child(-n+2),#shadowmenu .t-ultimate .zp-bars i:nth-child(-n+3),#shadowmenu .t-max .zp-bars i:nth-child(-n+4){background:var(--c);box-shadow:0 0 8px color-mix(in srgb,var(--c) 55%,transparent)}
 #shadowmenu .zp-info{min-width:0}
-#shadowmenu .zp-line{display:flex;align-items:center;gap:8px}
-#shadowmenu .zp-line b{font:600 17px/1.2 "Outfit",system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#fff,var(--c) 85%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-#shadowmenu .t-max .zp-line b{font-size:19px}
-#shadowmenu .zp-flag{padding:2px 9px;border-radius:999px;font:500 10.5px/1.5 "Outfit",system-ui,sans-serif;font-style:normal;color:var(--zp-gold);border:1px solid rgba(220,194,138,.32);background:rgba(220,194,138,.08)}
-#shadowmenu .zp-info small{display:flex;align-items:center;gap:6px;margin-top:3px;font:400 11.5px/1.4 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
-#shadowmenu .zp-info small::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px rgba(74,222,128,.65)}
-#shadowmenu .zp-price-wrap{text-align:right;white-space:nowrap}
-#shadowmenu .zp-price{display:block;font:600 18px/1.1 "Outfit",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff}
-#shadowmenu .t-max .zp-price{color:var(--zp-gold)}
-#shadowmenu .zp-price-wrap small{display:block;margin-top:3px;font:400 10.5px/1 "Outfit",system-ui,sans-serif;color:#7f777a}
-#shadowmenu .zp-price-wrap .vpl-promo-row{justify-content:flex-end;gap:5px;margin-bottom:3px}
-#shadowmenu .zp-rad{width:18px;height:18px;border-radius:50%;border:2px solid #4a4144;transition:border-color .25s var(--zp-ease),background .25s var(--zp-ease)}
-#shadowmenu .zp-tier.sel{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 28%,rgba(255,255,255,.06)),color-mix(in srgb,var(--c) 8%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent),0 6px 16px rgba(0,0,0,.28)}
-#shadowmenu .zp-tier.sel .zp-rad{border-color:var(--c);background:radial-gradient(var(--c) 42%,transparent 48%)}
+#shadowmenu .zp-line{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+#shadowmenu .zp-line b{font:700 clamp(17px,5vw,20px)/1.15 "Outfit",system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;color:color-mix(in srgb,var(--c) 38%,#fff)}
+#shadowmenu .zp-flag{padding:2px 8px;border-radius:999px;font:600 10px/1.5 "Outfit",system-ui,sans-serif;font-style:normal;color:var(--zp-gold);border:1px solid rgba(220,194,138,.35);background:rgba(220,194,138,.08)}
+#shadowmenu .zp-info small{display:block;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 11px/1.3 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
+#shadowmenu .zp-info small::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;vertical-align:1px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px rgba(74,222,128,.6)}
+/* harga: coret + persen di atas, harga besar, terjual di bawah; rata kanan */
+#shadowmenu .zp-price-wrap{display:grid;justify-items:end;gap:3px;text-align:right;white-space:nowrap}
+#shadowmenu .zp-price{display:block;font:700 clamp(18px,5.3vw,22px)/1.1 "Outfit",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:#fff}
+#shadowmenu .zp-price-wrap small{display:block;font:400 10.5px/1.2 "Outfit",system-ui,sans-serif;color:var(--zp-faint)}
+#shadowmenu .zp-price-wrap .vpl-promo-row{justify-content:flex-end;gap:5px;margin:0}
+#shadowmenu .vpl-promo-row s{font-size:10.5px;font-weight:500;color:var(--zp-faint);text-decoration-color:rgba(255,95,98,.8)}
+#shadowmenu .vpl-promo-row b{padding:2px 6px;border:1px solid rgba(255,70,74,.32);background:rgba(255,60,64,.14);box-shadow:none;font-size:9.5px;font-weight:700;color:#ff9a9d}
+/* pilihan: lingkaran, terisi tanda centang saat dipilih */
+#shadowmenu .zp-rad{position:relative;width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:2px solid #5a5155;transition:border-color .25s var(--zp-ease),background .25s var(--zp-ease)}
+#shadowmenu .zp-rad::after{content:"";position:absolute;left:5.5px;top:2px;width:5px;height:9px;border:solid #16100f;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .2s var(--zp-ease)}
+#shadowmenu .zp-tier.sel .zp-rad{border-color:var(--c);background:var(--c)}
+#shadowmenu .zp-tier.sel .zp-rad::after{transform:rotate(45deg) scale(1)}
 /* pilih dulu, beli kemudian: tombol rincian + lembar konfirmasi (dialog bawaan, muncul dari bawah) */
-#shadowmenu .zp .zp-buy{display:flex;align-items:center;justify-content:center;width:100%;margin:4px 0 12px;padding:15px 18px;border-radius:16px;background:linear-gradient(180deg,#ff4a4f,#b3151a);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(229,38,43,.28);color:#fff;font:700 15px/1.2 "Outfit",system-ui,sans-serif;transition:transform .2s var(--zp-ease)}
+#shadowmenu .zp .zp-buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:12px 0 16px;padding:0 18px;border:0;border-radius:16px;background:linear-gradient(180deg,#f3454a,#bf171d);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px rgba(229,38,43,.26);color:#fff;font:700 16px/1.2 "Outfit",system-ui,sans-serif;transition:transform .2s var(--zp-ease)}
 #shadowmenu .zp .zp-buy:active{transform:scale(.98)}
-#shadowmenu .zp-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 8px}
-#shadowmenu .zp-pay{display:grid;place-items:center;width:48px;height:32px;border-radius:9px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.3)}
-#shadowmenu .zp-pay img{display:block;width:70%;height:70%;object-fit:contain}
-#shadowmenu .zp-qris{grid-auto-flow:column;gap:5px;width:auto;padding:0 11px;background:linear-gradient(150deg,#e8c877,#a8863f);color:#1a1205;font:700 11px/1 "Outfit",system-ui,sans-serif}
+/* metode bayar: lima ubin sama lebar */
+#shadowmenu .zp-trust{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 10px}
+#shadowmenu .zp-pay{display:grid;place-items:center;height:36px;border-radius:11px;background:#f3f0f0;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+#shadowmenu .zp-pay img{display:block;width:72%;height:68%;object-fit:contain}
+#shadowmenu .zp-qris{grid-auto-flow:column;gap:5px;padding:0 4px;background:linear-gradient(150deg,#ecce85,#b08c43);color:#1a1205;font:800 11px/1 "Outfit",system-ui,sans-serif;letter-spacing:.02em}
 #shadowmenu .zp-qris i{font-size:13px}
-#shadowmenu .zp-trust-n{margin:0 0 12px;text-align:center;font:400 11.5px/1.4 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
-#shadowmenu .zp .zp-sheet{--c:#aeb3bb;width:100%;max-width:520px;max-height:90dvh;margin:auto auto 0;padding:0;border:0;border-top:1px solid var(--c);border-radius:22px 22px 0 0;background:linear-gradient(180deg,rgba(46,28,32,.82),rgba(18,12,14,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.28);color:#f1ecec;overflow:auto}
+#shadowmenu .zp-trust-n{margin:0 0 16px;padding:0 6px;text-align:center;text-wrap:balance;font:400 11.5px/1.45 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
+/* Upgrade / Manfaat (di dalam panel) dan tautan bantuan (di bawah panel): satu gaya ubin dua kolom */
+#shadowmenu .zp-acts,#shadowmenu .zp-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#shadowmenu .zp-acts{margin:0 0 16px}
+#shadowmenu .zp-strip,#shadowmenu .zp-link{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px;text-align:left;border:1px solid var(--zp-line);border-radius:16px;background:var(--zp-surf);transition:background .25s var(--zp-ease),transform .2s var(--zp-ease)}
+#shadowmenu .zp-strip:active,#shadowmenu .zp-link:active{background:rgba(255,255,255,.08);transform:scale(.985)}
+#shadowmenu .zp-strip i,#shadowmenu .zp-link i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;font-size:16px;color:var(--zp-gold);background:rgba(255,255,255,.06)}
+#shadowmenu .zp-strip span,#shadowmenu .zp-link span{min-width:0}
+#shadowmenu .zp-strip b,#shadowmenu .zp-link b{display:block;font:600 14px/1.25 "Outfit",system-ui,sans-serif;color:#fff}
+#shadowmenu .zp-strip small,#shadowmenu .zp-link small{display:block;margin-top:2px;font:400 11px/1.3 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
+/* FAQ singkat di dalam panel */
+#shadowmenu .zp-faq{margin:0 0 12px;overflow:hidden;border:1px solid var(--zp-line);border-radius:16px;background:var(--zp-surf)}
+#shadowmenu .zp-faq-t{display:block;padding:14px 16px 12px;font:600 13px/1.3 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
+#shadowmenu .zp-faq-i{border-top:1px solid var(--zp-line)}
+#shadowmenu .zp-faq-i summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:12px 16px;list-style:none;cursor:pointer;font:500 13.5px/1.35 "Outfit",system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent}
+#shadowmenu .zp-faq-i summary::-webkit-details-marker{display:none}
+#shadowmenu .zp-faq-i summary::after{content:"\203A";flex:none;font-size:20px;line-height:1;color:var(--zp-mut);transition:transform .25s var(--zp-ease)}
+#shadowmenu .zp-faq-i[open] summary::after{transform:rotate(90deg)}
+#shadowmenu .zp-faq-i p{margin:0;padding:0 16px 14px;font:400 12.5px/1.55 "Outfit",system-ui,sans-serif;color:#d8d0d2}
+#shadowmenu .zp-links{margin:0}
+/* lembar konfirmasi beli */
+#shadowmenu .zp .zp-sheet{--c:#aeb3bb;width:100%;max-width:520px;max-height:90dvh;margin:auto auto 0;padding:0;border:0;border-top:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:24px 24px 0 0;background:linear-gradient(180deg,#1d1517 0,#0e0a0b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);color:#f1ecec;overflow:auto}
 #shadowmenu .zp .zp-sheet::backdrop{background:rgba(0,0,0,.62)}
 #shadowmenu .zp .zp-sheet[open]{animation:zpUp .22s var(--zp-ease)}
 @keyframes zpUp{from{transform:translateY(24px);opacity:0}}
-#shadowmenu .zp-sh-in{padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
-#shadowmenu .zp-sh-n{display:block;font:700 26px/1.1 "Rajdhani","Outfit",system-ui,sans-serif;color:var(--c);background:linear-gradient(180deg,#fff,var(--c) 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-#shadowmenu .zp-sh-p{display:block;margin:4px 0 12px;font:700 22px/1.1 "Outfit",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#shadowmenu .zp-sh-in{padding:22px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+#shadowmenu .zp-sh-n{display:block;font:700 26px/1.1 "Outfit",system-ui,sans-serif;letter-spacing:-.01em;color:color-mix(in srgb,var(--c) 38%,#fff)}
+#shadowmenu .zp-sh-p{display:block;margin:4px 0 14px;font:700 24px/1.1 "Outfit",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff}
 #shadowmenu .zp-sh-l{margin:0;padding:0;list-style:none}
-#shadowmenu .zp-sh-l li{padding:3px 0;font:400 13.5px/1.4 "Outfit",system-ui,sans-serif;color:#d8d0d2}
-#shadowmenu .zp-sh-l li::before{content:"\2713";margin-right:8px;font-weight:700;color:var(--c)}
-#shadowmenu .zp-sh-m{margin:10px 0 16px;font:400 12px/1.4 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
+#shadowmenu .zp-sh-l li{padding:4px 0;font:400 14px/1.45 "Outfit",system-ui,sans-serif;color:#e4dcde}
+#shadowmenu .zp-sh-l li::before{content:"\2713";margin-right:10px;font-weight:700;color:var(--c)}
+#shadowmenu .zp-sh-m{margin:12px 0 16px;font:400 12px/1.4 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
 #shadowmenu .zp-sh-bt{display:flex;gap:10px}
-#shadowmenu .zp .zp-sh-no{padding:14px 18px;border:1px solid var(--zp-line);border-radius:16px;background:rgba(255,255,255,.05);font:600 14px/1.2 "Outfit",system-ui,sans-serif}
-#shadowmenu .zp .zp-sh-go{flex:1;padding:14px 12px;border-radius:16px;background:linear-gradient(180deg,#ff4a4f,#b3151a);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);color:#fff;font:700 15px/1.2 "Outfit",system-ui,sans-serif}
+#shadowmenu .zp .zp-sh-no{min-height:52px;padding:0 20px;border:1px solid var(--zp-line);border-radius:16px;background:var(--zp-surf);font:600 14px/1.2 "Outfit",system-ui,sans-serif}
+#shadowmenu .zp .zp-sh-go{flex:1;min-height:52px;padding:0 14px;border:0;border-radius:16px;background:linear-gradient(180deg,#f3454a,#bf171d);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px rgba(229,38,43,.26);color:#fff;font:700 15px/1.2 "Outfit",system-ui,sans-serif}
 #shadowmenu .zp-sh-in .vpl-promo-row{margin:6px 0 0}
 #shadowmenu .zp-sh-in .vpl-promo-row s{font-size:13px}
 #shadowmenu .zp-sh-in .vpl-promo-row b{font-size:11px}
 #shadowmenu .zp-sh-in .zp-promo{margin:0 0 14px}
-#shadowmenu .zp-lb{margin:14px 0 0}
+#shadowmenu .zp-lb{margin:16px 0 0}
 #shadowmenu .zp-lb-t{display:block;margin:0 0 8px;font:600 12px/1.3 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
 #shadowmenu .zp-lb-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #shadowmenu .zp-lb-p{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;padding:8px 4px;border-radius:999px;border:1px solid currentColor;font:700 11px/1 "Rajdhani","Outfit",sans-serif;letter-spacing:.3px;text-transform:uppercase}
 #shadowmenu .zp-lb-p i{font-size:10px}
 #shadowmenu .zp-lb-c{margin:8px 0 0;font:400 11.5px/1.4 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
-#shadowmenu .zp-vc{margin:14px 0 0}
+#shadowmenu .zp-vc{margin:16px 0 0}
 #shadowmenu .zp-vc-row{display:flex;gap:8px}
-#shadowmenu .zp-vc-in{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--zp-line);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;font:600 15px/1.2 "Outfit",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#shadowmenu .zp-vc-in{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--zp-line);border-radius:14px;background:var(--zp-surf);color:#fff;font:600 15px/1.2 "Outfit",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 #shadowmenu .zp-vc-in::placeholder{font-weight:400;letter-spacing:0;text-transform:none;color:var(--zp-mut)}
 #shadowmenu .zp-vc-in:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:-2px}
 #shadowmenu .zp .zp-vc-go{flex:none;min-width:76px;padding:12px 16px;border:1px solid var(--zp-line);border-radius:14px;background:rgba(255,255,255,.08);font:600 13.5px/1.2 "Outfit",system-ui,sans-serif}
@@ -2474,41 +2506,19 @@ html:not(.kz-lowfx) #shadowmenu .zp-tier,html:not(.kz-lowfx) #shadowmenu .zp .zp
 #shadowmenu .zp-vc-msg:empty{display:none}
 #shadowmenu .zp-vc-msg.ok{color:#7fe3a1}
 #shadowmenu .zp-vc-msg.err{color:#ff8a8a}
-#shadowmenu .zp-vc-sum{margin:8px 0 0;padding:10px 14px;border:1px solid var(--zp-line);border-radius:14px;background:rgba(255,255,255,.04)}
+#shadowmenu .zp-vc-sum{margin:8px 0 0;padding:10px 14px;border:1px solid var(--zp-line);border-radius:14px;background:var(--zp-surf)}
 #shadowmenu .zp-vc-sum div{display:flex;justify-content:space-between;gap:12px;font:500 13px/1.6 "Outfit",system-ui,sans-serif;color:#d8d0d2}
 #shadowmenu .zp-vc-sum dd{margin:0;font-variant-numeric:tabular-nums}
 #shadowmenu .zp-vc-sum .zp-vc-tot{margin-top:2px;padding-top:6px;border-top:1px solid var(--zp-line);font-weight:700;color:#fff}
 html.kz-lowfx #shadowmenu .zp .zp-sheet[open]{animation:none}
-/* upgrade / manfaat: bagian dari bingkai yang sama */
-#shadowmenu .zp-acts{display:grid;grid-template-columns:1fr 1fr;margin:0 0 10px;overflow:hidden;border:1px solid var(--zp-line);border-radius:14px;background:rgba(255,255,255,.03)}
-#shadowmenu .zp-strip{display:flex;align-items:center;gap:11px;padding:14px 18px;border:0;background:none;text-align:left;transition:background .25s var(--zp-ease)}
-#shadowmenu .zp-strip:active{background:rgba(255,255,255,.03)}
-#shadowmenu .zp-strip+.zp-strip{border-left:1px solid var(--zp-line)}
-#shadowmenu .zp-strip i{flex:none;width:18px;font-size:16px;text-align:center;color:var(--zp-gold);opacity:.9}
-#shadowmenu .zp-strip b,#shadowmenu .zp-link b{display:block;font:600 13.5px/1.25 "Outfit",system-ui,sans-serif;color:#fff}
-#shadowmenu .zp-strip small,#shadowmenu .zp-link small{display:block;margin-top:1px;font:400 11px/1.3 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
-/* FAQ singkat di dalam panel paket */
-#shadowmenu .zp-faq{margin:0 0 10px;overflow:hidden;border:1px solid var(--zp-line);border-radius:14px;background:rgba(255,255,255,.03)}
-#shadowmenu .zp-faq-t{display:block;padding:12px 16px 2px;font:600 11.5px/1.3 "Outfit",system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--zp-mut)}
-#shadowmenu .zp-faq-i+.zp-faq-i{border-top:1px solid var(--zp-line)}
-#shadowmenu .zp-faq-i summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;list-style:none;cursor:pointer;font:500 13.5px/1.35 "Outfit",system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent}
-#shadowmenu .zp-faq-i summary::-webkit-details-marker{display:none}
-#shadowmenu .zp-faq-i summary::after{content:"\203A";flex:none;font-size:18px;line-height:1;color:var(--zp-mut)}
-#shadowmenu .zp-faq-i[open] summary::after{transform:rotate(90deg)}
-#shadowmenu .zp-faq-i p{margin:0;padding:0 16px 14px;font:400 12.5px/1.55 "Outfit",system-ui,sans-serif;color:#d8d0d2}
-/* tautan bantuan */
-#shadowmenu .zp-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#shadowmenu .zp-link{display:flex;align-items:center;gap:11px;min-height:62px;padding:11px 13px;text-align:left;border:1px solid var(--zp-line);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:background .25s var(--zp-ease),transform .2s var(--zp-ease)}
-#shadowmenu .zp-link:active{background:rgba(255,255,255,.08);transform:scale(.985)}
-#shadowmenu .zp-link i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;font-size:15px;color:#d9a8ad;background:rgba(255,255,255,.06)}
 /* ketukan: riak halus */
 #shadowmenu .zp-tier,#shadowmenu .zp-act{position:relative;overflow:hidden}
 #shadowmenu .zp-rip{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.14),rgba(255,255,255,0) 65%);animation:zpRip .6s ease-out forwards}
 #shadowmenu .zp-act.zp-pop{animation:zpPop .22s ease}
 @keyframes zpRip{from{transform:scale(0);opacity:1}to{transform:scale(1);opacity:0}}
 @keyframes zpPop{45%{transform:scale(.98)}}
-@media (max-width:350px){#shadowmenu .zp-tier{grid-template-columns:24px minmax(0,1fr) auto 18px;gap:10px;padding-left:14px;padding-right:14px}#shadowmenu .zp-line b{font-size:16px}#shadowmenu .zp-price{font-size:16px}}
-@media (prefers-reduced-motion:reduce){#shadowmenu .zp-rip,#shadowmenu .zp-act.zp-pop{animation:none}#shadowmenu .zs-demo .hm-spot-art img,#shadowmenu .zp-body,#shadowmenu .zp-chev,#shadowmenu .zp-tier,#shadowmenu .zp-link,#shadowmenu .zp-rad,#shadowmenu .zp .zp-buy,#shadowmenu .zp-promo,#shadowmenu .zp-promo i,#shadowmenu .zp-promo b{transition:none}#shadowmenu .zp .zp-sheet[open]{animation:none}}
+@media (max-width:380px){#shadowmenu .zp-tier{--bt:38px;grid-template-columns:var(--bt) minmax(0,1fr) auto 20px;gap:9px;padding:10px 12px}#shadowmenu .zp-bars{padding-bottom:7px;border-radius:12px}#shadowmenu .zp-bars i{width:4px}#shadowmenu .zp-rad{width:20px;height:20px}#shadowmenu .zp-rad::after{left:4.5px;top:1.5px}#shadowmenu .zp-info small{font-size:10.5px}#shadowmenu .zp-strip,#shadowmenu .zp-link{gap:10px;padding:10px}#shadowmenu .zp-strip i,#shadowmenu .zp-link i{width:36px;height:36px}}
+@media (prefers-reduced-motion:reduce){#shadowmenu .zp-rip,#shadowmenu .zp-act.zp-pop{animation:none}#shadowmenu .zs-demo .hm-spot-art img,#shadowmenu .zp-body,#shadowmenu .zp-chev,#shadowmenu .zp-tier,#shadowmenu .zp-strip,#shadowmenu .zp-link,#shadowmenu .zp-rad,#shadowmenu .zp-rad::after,#shadowmenu .zp-faq-i summary::after,#shadowmenu .zp .zp-buy,#shadowmenu .zp-promo,#shadowmenu .zp-promo i,#shadowmenu .zp-promo b{transition:none}#shadowmenu .zp .zp-sheet[open]{animation:none}}
 </style><script id="zs-menu-keys-js">
 (function(){
 var root=document.getElementById('shadowmenu');
