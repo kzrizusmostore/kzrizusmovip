@@ -43,6 +43,9 @@ B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
  * Dialog beli VIP: banner seukuran Profil + gelap/blur + nama akun (14 Des 2026, permintaan pemilik: banner dialog jangan 16:9, samakan dengan Home/Profil; banner sedikit lebih gelap dan sedikit blur karena fokus ke teks; judul = nama akun (Guest atau apa pun), bukan nama role; username di bawahnya; pil role di samping username, bukan di samping nama). Build jastip-v4-20261214-shadow-sheet6.
    DIHAPUS: aspect-ratio 16/9 pada .zp-sh-hero; nama role (Basic/Elite/Ultimate/Max) sebagai judul .zp-sh-n; pil #zpLb di dalam baris nama .zp-sh-nr.
    DIHAPUS: logo .zp-logo yang dipotong dari kartu zusmo-asset/edczch.png (background-position 50% 19.8%, ukuran 294%) pada dialog beli dan kepala panel Buy VIP; kini memakai file logo bulat utuh zusmo-asset/20260904_073401.png (center/contain), sama dengan logo kartu Home dan header aplikasi VIP. Jangan dipotong dari kartu lagi. edczch.png tetap dipakai ubin 'Buka panel VIP'.
+   DIHAPUS: blur dan scale pada .zp-sh-media (banner dialog hanya diredupkan, brightness .62) beserta aturan html.kz-lowfx-nya; box-shadow ring 7px bertinta role pada .zp-sh-hero .zp-logo.
+   DITAMBAH: cincin tepi logo bergradasi warna role (Basic putih-abu, Elite biru, Ultimate ungu, Max merah) = ROLE_RING (window.ZUSMO_ROLE_RING) di script profil; dipakai dialog beli (.zp-sh-hero .zp-logo::after, tebal --rt 7px, diisi dari tier yang dipilih), avatar Profil dan Home (style kz-role-ring, tebal 2px; ringSync memasang --rg1..3 di #dpAvatar, Home ikut karena menyalin hero Profil).
+   DIUBAH: tombol Beli (.zp-sh-go) bergradasi warna role (rg2 ke rg3: Basic putih-abu dengan teks gelap --gt, Elite biru, Ultimate ungu, Max merah), bukan merah tetap.
    DITAMBAH: warna nama dialog mengikuti role yang dipilih lewat window.ZUSMO_PAINT_NAME (gradasi sama dengan Tampilan > Warna nama): BASIC putih (tanpa gradasi), ELITE dan ULTIMATE perak, MAX emas; username tetap putih. Tidak mengubah pilihan Warna nama milik user.
    DIUBAH: .zp-sh-hero aspect-ratio 50/21 (= tinggi banner Profil, --dp-banner-h lebar x .42); .zp-sh-media blur 2,5px + brightness .62 + .zp-sh-ban::before penggelap tipis (html.kz-lowfx: tanpa blur); #zpShN diisi nama dari #dpName (cadangan hmDisplayName, lalu Guest); baris baru .zp-sh-un = @username (#zpShU, dari #dpUser / dpUsername / kzGuestUser) + titik + pil #zpLb; fungsi akun() di zs-page-js. Nama role tetap tampil di pil dan di tombol Beli.
 
@@ -1767,6 +1770,9 @@ body.zo-is-admin .zo-admin-only{display:flex!important}
 .kzs-open[data-claim="1"]::after{content:"";position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#ff2b2b;box-shadow:0 0 0 2px #111}
 .topbar-pro button.kzs-open{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
+<style id="kz-role-ring">/* cincin avatar Profil dan Home = gradasi warna role (variabel --rg1..3 dipasang di #dpAvatar oleh ringSync; Home menyalin hero Profil). Tanpa variabel = putih seperti semula. Tebal tetap 2px. */
+#developerTab .dp-avatar,#home .hdp .dp-avatar{border-color:transparent!important}
+#developerTab .dp-avatar::after,#home .hdp .dp-avatar::after{content:"";position:absolute;inset:-2px;padding:2px;border-radius:50%;pointer-events:none;background:linear-gradient(135deg,var(--rg1,rgba(255,255,255,.7)),var(--rg2,rgba(255,255,255,.7)) 52%,var(--rg3,rgba(255,255,255,.7)));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}</style>
 </head><body><!-- ATURAN WAJIB ada di komentar paling atas file ini. Satu fitur satu UI. Ganti = hapus yang lama. Jangan dobel, jangan dimatikan dengan false/hidden. --><div id="kzSplash" class="kzs" aria-hidden="true">
 <div class="kzs-glow"></div>
 <div class="kzs-stage">
@@ -2610,11 +2616,11 @@ html.kz-lowfx #shadowmenu .zs-demo .hm-spot-art img{transition:none}
 #shadowmenu .zp-sh-hero{position:relative;aspect-ratio:50/21;margin-bottom:-72px}
 #shadowmenu .zp-sh-ban{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 150% at 12% 0%,color-mix(in srgb,var(--c) 58%,transparent),transparent 64%),radial-gradient(100% 130% at 100% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 66%),linear-gradient(135deg,color-mix(in srgb,var(--c) 38%,#1a0c0e),#0a0707);-webkit-mask-image:linear-gradient(#000 0,#000 40%,rgba(0,0,0,.94) 48%,rgba(0,0,0,.82) 56%,rgba(0,0,0,.65) 64%,rgba(0,0,0,.46) 72%,rgba(0,0,0,.28) 80%,rgba(0,0,0,.13) 88%,rgba(0,0,0,.04) 95%,transparent 100%);mask-image:linear-gradient(#000 0,#000 40%,rgba(0,0,0,.94) 48%,rgba(0,0,0,.82) 56%,rgba(0,0,0,.65) 64%,rgba(0,0,0,.46) 72%,rgba(0,0,0,.28) 80%,rgba(0,0,0,.13) 88%,rgba(0,0,0,.04) 95%,transparent 100%)}
 #shadowmenu .zp-sh-ban::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.38))}
-#shadowmenu .zp-sh-hero .zp-logo{position:absolute;right:18px;bottom:26px;z-index:2;width:104px;height:104px;box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 18%,#1a1012),0 8px 18px rgba(0,0,0,.45)}
-#shadowmenu .zp-sh-hero .zp-logo::after{display:none}
+#shadowmenu .zp-sh-hero .zp-logo{--rt:7px;position:absolute;right:18px;bottom:26px;z-index:2;width:104px;height:104px;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+/* cincin tepi logo = gradasi warna role (--rg1..3 diisi dari ZUSMO_ROLE_RING saat dialog dibuka); tebal diatur --rt */
+#shadowmenu .zp-sh-hero .zp-logo::after{display:block;inset:calc(var(--rt) * -1);padding:var(--rt);border-radius:50%;background:linear-gradient(135deg,var(--rg1,var(--c)),var(--rg2,var(--c)) 52%,var(--rg3,var(--c)));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:none}
 
-#shadowmenu .zp-sh-media{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;pointer-events:none;filter:blur(2.5px) brightness(.62) saturate(.92);transform:scale(1.05)}
-html.kz-lowfx #shadowmenu .zp-sh-media{filter:brightness(.55);transform:none}
+#shadowmenu .zp-sh-media{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;pointer-events:none;filter:brightness(.62) saturate(.92)}
 #shadowmenu .zp .zp-sheet:focus,#shadowmenu .zp .zp-sheet:focus-visible{outline:0!important;outline-offset:0}
 #shadowmenu .zp-sh-in{position:relative;z-index:1;padding:8px 18px 0}
 #shadowmenu .zp-sh-nr{display:flex;align-items:center;gap:8px;min-width:0;padding-right:124px}
@@ -2630,7 +2636,7 @@ html.kz-lowfx #shadowmenu .zp-sh-media{filter:brightness(.55);transform:none}
 #shadowmenu .zp-sh-m{margin:6px 0 8px;font:400 12px/1.4 "Outfit",system-ui,sans-serif;color:var(--zp-mut)}
 #shadowmenu .zp-sh-bt{display:flex;gap:8px;position:sticky;bottom:0;padding:8px 0 calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(14,10,11,0),#0e0a0b 10px)}
 #shadowmenu .zp .zp-sh-no{min-height:46px;padding:0 18px;border:1px solid var(--zp-line);border-radius:14px;background:var(--zp-surf);font:700 14px/1.2 "Outfit",system-ui,sans-serif}
-#shadowmenu .zp .zp-sh-go{flex:1;min-height:46px;padding:0 14px;border:0;border-radius:14px;background:linear-gradient(135deg,#ff3b3b,#c40d0d);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.3);color:#fff;font:800 15px/1.2 "Outfit",system-ui,sans-serif}
+#shadowmenu .zp .zp-sh-go{flex:1;min-height:46px;padding:0 14px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--rg2,#ff3b3b),var(--rg3,#c40d0d));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px color-mix(in srgb,var(--rg2,#ff3b3b) 30%,rgba(0,0,0,.3));color:var(--gt,#fff);font:800 15px/1.2 "Outfit",system-ui,sans-serif}
 #shadowmenu .zp-sh-in .vpl-promo-row{margin:0}
 #shadowmenu .zp-sh-in .vpl-promo-row s{font-size:13px}
 #shadowmenu .zp-sh-in .vpl-promo-row b{font-size:11px}
@@ -6224,6 +6230,7 @@ window.__kzDpMediaDB=window.__kzDpMediaDB||(function(){
     $('dpRoleText').textContent=role;
     var r=$('dpRole');r.style.color=color||'';
     try{roleVarApply(r,role,roleVarNow(),roleIconNow());}catch(e){}
+    ringSync();
     /* Halaman home mengikuti profil: nama & role diambil dari sini, tidak bisa diubah terpisah. */
     try{var hn=$('hmNameText');if(hn&&hn.textContent!==name)hn.textContent=name;var rb=$('roleBadge');if(rb){rb.textContent=role;rb.style.color=color||'';}var sn=$('sdName');if(sn)sn.textContent=name;var sr=$('sdRole');if(sr)sr.textContent=role;}catch(e){}
   }
@@ -6262,6 +6269,11 @@ window.__kzDpMediaDB=window.__kzDpMediaDB||(function(){
      Sengaja TIDAK menulis 'role'/'roleColor' karena dipakai untuk membuka fitur premium. */
   var ROLE_ORDER=['FREE','BASIC','ELITE','ULTIMATE','MAX'];
   var ROLE_COLORS={FREE:'#a8a8a8',BASIC:'#ffffff',ELITE:'#0a84ff',ULTIMATE:'#A855F7',MAX:'#ff3c3c'};
+  /* cincin tepi logo/avatar: gradasi 3 titik per role (terang, utama, gelap). Dipakai dialog beli VIP, Home, dan Profil (variabel CSS --rg1..3). */
+  var ROLE_RING={FREE:['#d4d4d8','#a8a8a8','#6e6e73'],BASIC:['#ffffff','#dcdce0','#8e8e93'],ELITE:['#8adcff','#0a84ff','#0057b8'],ULTIMATE:['#dcb8ff','#A855F7','#6d28d9'],MAX:['#ff9a7a','#ff3c3c','#a30015']};
+  window.ZUSMO_ROLE_RING=ROLE_RING;
+  function ringSync(){try{var av=$('dpAvatar');if(!av)return;var rg=ROLE_RING[roleNow()]||ROLE_RING.FREE;av.style.setProperty('--rg1',rg[0]);av.style.setProperty('--rg2',rg[1]);av.style.setProperty('--rg3',rg[2]);}catch(e){}}
+  window.addEventListener('zusmo:role-change',ringSync);
   try{localStorage.removeItem('dpRoleColors');}catch(e){}
   /* ===== riwayat VIP -> role profil =====
      Role profil = tier VIP TERTINGGI yang pernah dimiliki: order/beli (riwayat key), key yang pernah dipakai,
@@ -26982,6 +26994,9 @@ body:has(.fd-layer)::after,body.kz-fp-open::after{opacity:0!important;transform:
   /* warna nama mengikuti role yang dipilih (gradasi yang sama dengan Tampilan > Warna nama): Basic putih, Elite/Ultimate perak, Max emas; username tetap putih */
   var lk={BASIC:'',ELITE:'perak',ULTIMATE:'perak',MAX:'emas'}[cur.dataset.tier.toUpperCase()]||'';
   if(typeof window.ZUSMO_PAINT_NAME==='function')window.ZUSMO_PAINT_NAME(nn,lk);
+  var rg=(window.ZUSMO_ROLE_RING||{})[cur.dataset.tier.toUpperCase()];
+  ['--rg1','--rg2','--rg3'].forEach(function(k,i){if(rg)sheet.style.setProperty(k,rg[i]);else sheet.style.removeProperty(k)});
+  sheet.style.setProperty('--gt',cur.dataset.tier==='basic'?'#0c0c0e':'#fff');/* tombol Beli: teks gelap di atas Basic yang terang */
   isiHarga();lencana();
   ul.textContent='';cur.dataset.fitur.split('|').forEach(function(f){var li=d.createElement('li');li.textContent=f;ul.appendChild(li)});
   d.getElementById('zpShGo').textContent='Beli '+nama(cur);
