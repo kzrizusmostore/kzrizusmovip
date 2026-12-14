@@ -40,6 +40,9 @@ A. ATURAN WAJIB (MANDATORY RULES)
 B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
    kecuali pemilik meminta secara eksplisit)
 
+ * Preview bingkai dan tombol Shop dirombak (15 Des 2026, permintaan pemilik): foto avatar di preview Shop memakai geometri yang sama dengan avatar Home/Profil (slot 1/w, foto 86,8% di lubang bingkai, bingkai selebar --fr-w digeser --fr-x/--fr-y, clip lg-zoom) sehingga pas; preview menjalankan efek gerak .kz-fx[data-fx] yang sama dengan avatar; semua tombol Shop (.shp-btn: Pakai, Beli, Dipakai, Batal, Lanjut, Muat ulang) berganti gaya pil lewat helper useBtn (varian .buy emas, .on terpasang, .ghost netral) dan harga paket .shp-pack-rp jadi pil. kz-build: jastip-v4-20261215-shop-bingkai.
+   DIHAPUS: ukuran avatar lama frameThumb (lebar 100/w persen tanpa lubang bingkai, ring inset:0 dengan background-image langsung), konstanta FRAME_BOX, gaya tombol .shp-btn lama (garis merah transparan, teks merah muda), aturan .shp-fr-box img.av dan .shp-fr-box .ring. Jangan dibuat ulang gaya lama.
+
  * Notifikasi diganti Shop (14 Des 2026, permintaan pemilik): halaman #notifikasi (daftar kabar, filter Semua/Pembaruan/Promo) dan tombol lonceng
    di bar atas diganti halaman #shopTab (banner, bingkai avatar, diamond, streak) dan tombol #tbShopBtn. kz-build: jastip-v4-20261214-shop.
    DIHAPUS: div#notifikasi beserta semua .nf-*; tombol #notifBell dan titik merah #zcbBellDot; menu drawer "Notifikasi"; script notification-center-script
@@ -442,7 +445,7 @@ C. PETA SUMBER TUNGGAL (tiap fitur hanya tinggal di sini; ubah di sini)
 
  * Shop: SATU sumber halaman #shopTab dengan script shop-js dan style shop-style (tab Banner, Bingkai, Diamond, Streak). Harga ada di PRICE (0 = gratis;
    rencana banner 500, bingkai 1.000, streak 300) dan paket rupiah di PACKS. Banner memakai window.onSelectBanner, bingkai memakai localStorage dpAvatarFrame
-   + event zusmo:avatar-frame, saldo memakai window.getDiamond/setDiamond/addHistoryEntry. Diamond dibeli lewat QRIS ke admin WhatsApp, admin mengirim kode
+   + event zusmo:avatar-frame, saldo memakai window.getDiamond/setDiamond/addHistoryEntry. Diamond dibeli lewat pilihan metode (QRIS 1, QRIS 2, DANA, GoPay, ShopeePay, OVO, Order Manual; nomor dari VPNBUY_DATA.payments), makin besar paket makin murah per Diamond (tidak semua paket persis berurutan); patokan: 5.000 Diamond = Rp3.000 (termurah), 200.000 Diamond = Rp60.000 (terbesar), admin mengirim kode
    Redeem. Pulihkan Streak memakai window.kzsStreakShop (script kzs-js, RPC streak_restore). Tombol di bar atas #tbShopBtn, menu drawer "Shop", rute ?go=shop.
 
 D. CHECKLIST SEBELUM MENGIRIM HASIL
@@ -455,7 +458,7 @@ D. CHECKLIST SEBELUM MENGIRIM HASIL
 ##########################################################################
 -->
 <html lang="id"><head>
-<meta name="kz-build" content="jastip-v4-20261214-shop">
+<meta name="kz-build" content="jastip-v4-20261215-shop-bingkai">
 <style id="kz-enter-css">#zauGate.zau-leaving{opacity:0!important;transform:scale(1.03);pointer-events:none;transition:opacity .32s ease,transform .32s ease}@keyframes kzEnterRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}html.kz-enter #home>.hdp,html.kz-enter #home>.hm-section-lbl,html.kz-enter #home>.hm-spot,html.kz-enter #home>.hmg,html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu,html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation:kzEnterRise .46s var(--ease-out) both}html.kz-enter #home>.hm-section-lbl{animation-delay:.06s}html.kz-enter #home>.hm-spot{animation-delay:.1s}html.kz-enter #home>.hmg{animation-delay:.16s}html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu{animation-delay:.22s}html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation-delay:.28s}@media (prefers-reduced-motion:reduce){.page.active,.page.active:has(>.zo-fab)>*:not(.zo-fab){animation:none!important}#zauGate.zau-leaving{transition:none}html.kz-enter #home>*{animation:none!important}}</style>
 <script id="kz-sb-pause">
 /* ===== MODE TAMU OTOMATIS SUPABASE (cek kesehatan) =====
@@ -748,7 +751,7 @@ html.kz-boot::after{content:"";position:fixed;z-index:2147483646;left:50%;top:50
 .kzs-static .kzs-fill{transform:none}
 </style><title>KZRIZUSMO FF</title><link rel="canonical" href="https://www.kzrizusmostore.com/"/><meta property="og:url" content="https://www.kzrizusmostore.com/"/><meta property="og:site_name" content="KZRIZUSMO FF"/><meta property="og:title" content="KZRIZUSMO FF"/><meta name="twitter:card" content="summary_large_image"/><meta name="application-name" content="KZRIZUSMO FF"/><link rel="manifest" href="/manifest.webmanifest?v=10"/><meta name="apple-mobile-web-app-capable" content="yes"/><script>window.__kzReferralLandingCode=(function(){try{var r=String(new URLSearchParams(location.search).get("ref")||"").trim().toUpperCase();if(!/^[A-Z0-9]{8}$/.test(r))return "";window.__kzSuppressInstallForReferral=true;try{sessionStorage.setItem("kz_referral_pending_v1",r)}catch(e){}return r}catch(e){return ""}})();window._kzDeferredPrompt=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();if(window.__kzSuppressInstallForReferral)return;window._kzDeferredPrompt=e;});</script><meta name="theme-color" content="#0a0a0a"/><link rel="icon" type="image/png" href="https://www.kzrizusmostore.com/zusmo-asset/icon-192.png" sizes="192x192"/><link rel="apple-touch-icon" href="https://www.kzrizusmostore.com/zusmo-asset/icon-180.png"/><meta property="og:image" content="https://www.kzrizusmostore.com/zusmo-asset/icon-512.png"/><meta name="twitter:image" content="https://www.kzrizusmostore.com/zusmo-asset/icon-512.png"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"KZRIZUSMO FF","url":"https://www.kzrizusmostore.com/","image":"https://www.kzrizusmostore.com/zusmo-asset/icon-512.png"}</script><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="KZRIZUSMO FF"/><script>window.KZRIZUSMO_OFFICIAL_SITE="https://www.kzrizusmostore.com";</script><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script><script>
 var KOLEKSI_BANNER_PH = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%227%22%3E%3Crect width=%2216%22 height=%227%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E";
-window.__zusmoBanners = [ { id:'sukuna', name:'Koleksi 21', img:'zusmo-asset/sydc3m.jpg', video:'zusmo-asset/myei3q.mp4' }, { id:'zdefault', name:'Koleksi 22', img:'zusmo-asset/defaultprofile.jpg', video:'zusmo-asset/selamat-datang-di-arenaku-storm-arena-trailer-1080-ytshorts.savetube.me.mp4' }, { id:'zkdef', name:'Koleksi 23', img:KOLEKSI_BANNER_PH, video:'zusmo-asset/3e7d82a4b374fdcb22bad5b268f52901.mp4' } ].concat(
+window.__zusmoBanners = [ { id:'sukuna', name:'Koleksi 21', img:'zusmo-asset/sydc3m.jpg', video:'zusmo-asset/myei3q.mp4' }, { id:'zdefault', name:'Koleksi 22', img:KOLEKSI_BANNER_PH, video:'zusmo-asset/selamat-datang-di-arenaku-storm-arena-trailer-1080-ytshorts.savetube.me.mp4' }, { id:'zkdef', name:'Koleksi 23', img:KOLEKSI_BANNER_PH, video:'zusmo-asset/3e7d82a4b374fdcb22bad5b268f52901.mp4' } ].concat(
   Array.apply(null,{length:20}).map(function(_,i){var n=i+1;return { id:'bn'+n, name:'Koleksi '+n, img:KOLEKSI_BANNER_PH, video:'zusmo-asset/'+n+'.mp4' };})
 );
 /* Default profil KZRIZUSMO: dipakai otomatis saat Supabase (SQL) tutup, dan jadi pilihan awal form daftar saat SQL buka. Satu sumber id; file di zusmo-asset/. */
@@ -1932,7 +1935,7 @@ html.kz-lowfx .kz-fx::before,html.kz-lowfx .kz-fx::after{animation:none}
   </div></div><div class="transition" id="tr"></div><div class="container"><div class="page active" id="home"><div class="hdp hdp-idle" id="hdpHero"><img class="hm-avatar" src="zusmo-asset/677288085_miwamikadono.jpg" alt="" style="display:none"><div id="hdpInner"><div class="hdp-sk" aria-hidden="true"><div class="hdp-sk-hero"><div class="hdp-sk-banner"></div><div class="hdp-sk-av"></div><div class="hdp-sk-id"><i class="hdp-sk-line hdp-sk-name"></i><i class="hdp-sk-line hdp-sk-handle"></i></div></div><div class="hdp-sk-stats"><i class="hdp-sk-stat"></i><i class="hdp-sk-stat"></i><i class="hdp-sk-stat"></i></div></div></div><script id="kz-hero-cache">
 /* Hero Home langsung tampil dari data terakhir di HP (banner, avatar, nama, statistik), tanpa menunggu Supabase. */
 (function(){
- var DEF='zusmo-asset/defaultprofile.jpg';
+ var DEF=(typeof KOLEKSI_BANNER_PH==='string'&&KOLEKSI_BANNER_PH)||'';
  function ls(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
  var H=window.kzHero={
   key:function(){return ls('dpCustomBanner')==='idb:video'?'cv:'+ls('dpBannerVer'):'id:'+(ls('zusmo_settings_banner')||'zkdef')},
@@ -2220,7 +2223,7 @@ arm();if(document.readyState==='loading')document.addEventListener('DOMContentLo
 #home .cifm-indonesia td{color:#eee;font-weight:600;}
 #home .cifm-indonesia .cifm-code{background:rgba(255,43,43,.18);color:var(--cifm-accent);}
 #home .cifm-ok{background:#18382c;color:#9de9c0;}
-</style><div class="cifm-references"><details class="cifm-reference"><summary>Supported Regions</summary><div class="cifm-table-wrap"><table aria-label="Supported Regions"><thead><tr><th scope="col">Code</th><th scope="col">Region</th><th scope="col">Location</th></tr></thead><tbody><tr class="cifm-indonesia"><th scope="row"><code class="cifm-code">ID</code></th><td>Indonesia</td><td>Southeast Asia</td></tr><tr><th scope="row"><code class="cifm-code">BD</code></th><td>Bangladesh</td><td>South Asia</td></tr><tr><th scope="row"><code class="cifm-code">IND</code></th><td>India</td><td>South Asia</td></tr><tr><th scope="row"><code class="cifm-code">PK</code></th><td>Pakistan</td><td>South Asia</td></tr><tr><th scope="row"><code class="cifm-code">SG</code></th><td>Singapore</td><td>Southeast Asia</td></tr><tr><th scope="row"><code class="cifm-code">TH</code></th><td>Thailand</td><td>Southeast Asia</td></tr><tr><th scope="row"><code class="cifm-code">VN</code></th><td>Vietnam</td><td>Southeast Asia</td></tr><tr><th scope="row"><code class="cifm-code">TW</code></th><td>Taiwan</td><td>East Asia</td></tr><tr><th scope="row"><code class="cifm-code">BR</code></th><td>Brazil</td><td>South America</td></tr><tr><th scope="row"><code class="cifm-code">SAC</code></th><td>South America</td><td>South America</td></tr><tr><th scope="row"><code class="cifm-code">US</code></th><td>United States</td><td>North America</td></tr><tr><th scope="row"><code class="cifm-code">NA</code></th><td>North America</td><td>North America</td></tr><tr><th scope="row"><code class="cifm-code">ME</code></th><td>Middle East</td><td>Middle East</td></tr><tr><th scope="row"><code class="cifm-code">RU</code></th><td>Russia</td><td>CIS</td></tr><tr><th scope="row"><code class="cifm-code">CIS</code></th><td>CIS Countries</td><td>CIS</td></tr><tr><th scope="row"><code class="cifm-code">EUROPE</code></th><td>Europe</td><td>Europe</td></tr></tbody></table></div></details></div><div class="hm-section-lbl" style="margin-top:18px;"><span data-i18n="home.moreMenu">Lainnya</span></div><div class="hm-menu" onclick="dismissNewBadge('redeemPage');showPage('redeemPage')" style="position:relative;"><span class="hm-tile-badge" id="newBadge_redeemPage" style="top:10px;right:10px;"></span><div class="hm-menu-icon"><i class="fa-solid fa-ticket"></i></div><div class="hm-menu-body"><h4>REDEEM KODE</h4><small>Tukar kode redeem untuk hadiah</small></div><i class="fa-solid fa-chevron-right hm-menu-arrow"></i></div><div class="hm-menu" onclick="showPage('giftPrime')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('giftPrime');}"><div class="hm-menu-icon"><i class="fa-solid fa-gift"></i></div><div class="hm-menu-body"><h4>GIFT TOKO PRIME</h4><small>Jasa gift item Hadiah Prime</small></div><i class="fa-solid fa-chevron-right hm-menu-arrow"></i></div><div class="hm-menu" onclick="window.open('https://kzrizusmostore.gamesquad.id','_blank')"><div class="hm-menu-icon"><i class="fa-solid fa-gamepad"></i></div><div class="hm-menu-body"><h4 data-i18n="home.topupTitle">TOPUP GAME</h4><small data-i18n="home.topupDesc">Game favorit kamu</small></div><i class="fa-solid fa-chevron-right hm-menu-arrow"></i></div><div class="hm-section-lbl" style="margin-top:18px;"><span data-i18n="home.community">Komunitas</span></div><div class="hm-social-row"><div class="hm-social wa" onclick="window.open('https://whatsapp.com/channel/0029VbDOVUJIHphDqJoiNH1L','_blank')"><i class="fa-brands fa-whatsapp"></i><span>WHATSAPP</span></div><div class="hm-social tt" onclick="window.open('https://www.tiktok.com/@kzrizusmo_store','_blank')"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;display:block;margin:0 auto"><path d="M27.5 7h7.8c.4 5.3 3.5 9.8 8.7 11.2v7.6c-3-.3-5.8-1.3-8.7-3.2v14.1c0 7.1-5.8 12.9-12.9 12.9S9.5 43.8 9.5 36.7 15.3 23.8 22.4 23.8c.7 0 1.3.06 1.9.14v7.8a5.27 5.27 0 00-1.9-.34c-2.9 0-5.2 2.33-5.2 5.22s2.3 5.22 5.2 5.22 5.2-2.33 5.2-5.22V7z" fill="#25f4ee" transform="translate(2.5,2.5)"/><path d="M27.5 7h7.8c.4 5.3 3.5 9.8 8.7 11.2v7.6c-3-.3-5.8-1.3-8.7-3.2v14.1c0 7.1-5.8 12.9-12.9 12.9S9.5 43.8 9.5 36.7 15.3 23.8 22.4 23.8c.7 0 1.3.06 1.9.14v7.8a5.27 5.27 0 00-1.9-.34c-2.9 0-5.2 2.33-5.2 5.22s2.3 5.22 5.2 5.22 5.2-2.33 5.2-5.22V7z" fill="#fe2c55" transform="translate(-2.5,-2.5)"/><path d="M27.5 7h7.8c.4 5.3 3.5 9.8 8.7 11.2v7.6c-3-.3-5.8-1.3-8.7-3.2v14.1c0 7.1-5.8 12.9-12.9 12.9S9.5 43.8 9.5 36.7 15.3 23.8 22.4 23.8c.7 0 1.3.06 1.9.14v7.8a5.27 5.27 0 00-1.9-.34c-2.9 0-5.2 2.33-5.2 5.22s2.3 5.22 5.2 5.22 5.2-2.33 5.2-5.22V7z" fill="#ffffff"/></svg><span>TIKTOK</span></div></div><div class="hm-footer">© 2026 <span>KZRIZUSMO</span><span data-i18n="home.devTag">DEV</span></div></div><div class="page" id="shopTab"><header class="shp-head"><div class="shp-head-copy"><span class="shp-eyebrow">KZRIZUSMO FF</span><h1>Shop</h1><p>Banner, bingkai avatar, diamond, dan streak.</p></div><div class="shp-bal" role="status" aria-label="Saldo diamond"><img src="zusmo-asset/onzrii.png" alt="" width="16" height="16"><b id="shopDiamondBalance">0</b></div></header><div class="shp-tabs" role="tablist" aria-label="Kategori Shop"><button type="button" role="tab" class="shp-tab" data-shp="banner" aria-selected="true"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Banner</span></button><button type="button" role="tab" class="shp-tab" data-shp="frame" aria-selected="false"><i class="fa-regular fa-circle-user" aria-hidden="true"></i><span>Bingkai</span></button><button type="button" role="tab" class="shp-tab" data-shp="diamond" aria-selected="false"><i class="fa-regular fa-gem" aria-hidden="true"></i><span>Diamond</span></button><button type="button" role="tab" class="shp-tab" data-shp="streak" aria-selected="false"><i class="fa-solid fa-fire" aria-hidden="true"></i><span>Streak</span></button></div><div class="shp-panel" id="shpPanel" role="tabpanel" aria-live="polite"></div><div class="shp-sheet" id="shpSheet" role="dialog" aria-modal="true" aria-labelledby="shpSheetTitle"><div class="shp-sheet-card"><div class="shp-sheet-handle" aria-hidden="true"></div><div class="shp-sheet-body" id="shpSheetBody"></div><div class="shp-sheet-actions"><button type="button" class="shp-btn" id="shpSheetNo">Batal</button><button type="button" class="shp-btn main" id="shpSheetOk">Lanjut</button></div></div></div></div><style id="shop-style">#shopTab{max-width:680px;margin-inline:auto;padding:12px 0 88px;color:#f7f7f8}
+</style><div class="cifm-references"><details class="cifm-reference"><summary>Supported Regions</summary><div class="cifm-table-wrap"><table aria-label="Supported Regions"><thead><tr><th scope="col">Code</th><th scope="col">Region</th><th scope="col">Location</th></tr></thead><tbody><tr class="cifm-indonesia"><th scope="row"><code class="cifm-code">ID</code></th><td>Indonesia</td><td>Southeast Asia</td></tr><tr><th scope="row"><code class="cifm-code">BD</code></th><td>Bangladesh</td><td>South Asia</td></tr><tr><th scope="row"><code class="cifm-code">IND</code></th><td>India</td><td>South Asia</td></tr><tr><th scope="row"><code class="cifm-code">PK</code></th><td>Pakistan</td><td>South Asia</td></tr><tr><th scope="row"><code class="cifm-code">SG</code></th><td>Singapore</td><td>Southeast Asia</td></tr><tr><th scope="row"><code class="cifm-code">TH</code></th><td>Thailand</td><td>Southeast Asia</td></tr><tr><th scope="row"><code class="cifm-code">VN</code></th><td>Vietnam</td><td>Southeast Asia</td></tr><tr><th scope="row"><code class="cifm-code">TW</code></th><td>Taiwan</td><td>East Asia</td></tr><tr><th scope="row"><code class="cifm-code">BR</code></th><td>Brazil</td><td>South America</td></tr><tr><th scope="row"><code class="cifm-code">SAC</code></th><td>South America</td><td>South America</td></tr><tr><th scope="row"><code class="cifm-code">US</code></th><td>United States</td><td>North America</td></tr><tr><th scope="row"><code class="cifm-code">NA</code></th><td>North America</td><td>North America</td></tr><tr><th scope="row"><code class="cifm-code">ME</code></th><td>Middle East</td><td>Middle East</td></tr><tr><th scope="row"><code class="cifm-code">RU</code></th><td>Russia</td><td>CIS</td></tr><tr><th scope="row"><code class="cifm-code">CIS</code></th><td>CIS Countries</td><td>CIS</td></tr><tr><th scope="row"><code class="cifm-code">EUROPE</code></th><td>Europe</td><td>Europe</td></tr></tbody></table></div></details></div><div class="hm-section-lbl" style="margin-top:18px;"><span data-i18n="home.moreMenu">Lainnya</span></div><div class="hm-menu" onclick="dismissNewBadge('redeemPage');showPage('redeemPage')" style="position:relative;"><span class="hm-tile-badge" id="newBadge_redeemPage" style="top:10px;right:10px;"></span><div class="hm-menu-icon"><i class="fa-solid fa-ticket"></i></div><div class="hm-menu-body"><h4>REDEEM KODE</h4><small>Tukar kode redeem untuk hadiah</small></div><i class="fa-solid fa-chevron-right hm-menu-arrow"></i></div><div class="hm-menu" onclick="showPage('giftPrime')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('giftPrime');}"><div class="hm-menu-icon"><i class="fa-solid fa-gift"></i></div><div class="hm-menu-body"><h4>GIFT TOKO PRIME</h4><small>Jasa gift item Hadiah Prime</small></div><i class="fa-solid fa-chevron-right hm-menu-arrow"></i></div><div class="hm-menu" onclick="window.open('https://kzrizusmostore.gamesquad.id','_blank')"><div class="hm-menu-icon"><i class="fa-solid fa-gamepad"></i></div><div class="hm-menu-body"><h4 data-i18n="home.topupTitle">TOPUP GAME</h4><small data-i18n="home.topupDesc">Game favorit kamu</small></div><i class="fa-solid fa-chevron-right hm-menu-arrow"></i></div><div class="hm-section-lbl" style="margin-top:18px;"><span data-i18n="home.community">Komunitas</span></div><div class="hm-social-row"><div class="hm-social wa" onclick="window.open('https://whatsapp.com/channel/0029VbDOVUJIHphDqJoiNH1L','_blank')"><i class="fa-brands fa-whatsapp"></i><span>WHATSAPP</span></div><div class="hm-social tt" onclick="window.open('https://www.tiktok.com/@kzrizusmo_store','_blank')"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;display:block;margin:0 auto"><path d="M27.5 7h7.8c.4 5.3 3.5 9.8 8.7 11.2v7.6c-3-.3-5.8-1.3-8.7-3.2v14.1c0 7.1-5.8 12.9-12.9 12.9S9.5 43.8 9.5 36.7 15.3 23.8 22.4 23.8c.7 0 1.3.06 1.9.14v7.8a5.27 5.27 0 00-1.9-.34c-2.9 0-5.2 2.33-5.2 5.22s2.3 5.22 5.2 5.22 5.2-2.33 5.2-5.22V7z" fill="#25f4ee" transform="translate(2.5,2.5)"/><path d="M27.5 7h7.8c.4 5.3 3.5 9.8 8.7 11.2v7.6c-3-.3-5.8-1.3-8.7-3.2v14.1c0 7.1-5.8 12.9-12.9 12.9S9.5 43.8 9.5 36.7 15.3 23.8 22.4 23.8c.7 0 1.3.06 1.9.14v7.8a5.27 5.27 0 00-1.9-.34c-2.9 0-5.2 2.33-5.2 5.22s2.3 5.22 5.2 5.22 5.2-2.33 5.2-5.22V7z" fill="#fe2c55" transform="translate(-2.5,-2.5)"/><path d="M27.5 7h7.8c.4 5.3 3.5 9.8 8.7 11.2v7.6c-3-.3-5.8-1.3-8.7-3.2v14.1c0 7.1-5.8 12.9-12.9 12.9S9.5 43.8 9.5 36.7 15.3 23.8 22.4 23.8c.7 0 1.3.06 1.9.14v7.8a5.27 5.27 0 00-1.9-.34c-2.9 0-5.2 2.33-5.2 5.22s2.3 5.22 5.2 5.22 5.2-2.33 5.2-5.22V7z" fill="#ffffff"/></svg><span>TIKTOK</span></div></div><div class="hm-footer">© 2026 <span>KZRIZUSMO</span><span data-i18n="home.devTag">DEV</span></div></div><div class="page" id="shopTab"><header class="shp-head"><div class="shp-head-copy"><span class="shp-eyebrow">KZRIZUSMO FF</span><h1>Shop</h1><p>Banner, bingkai avatar, diamond, dan streak.</p></div><div class="shp-bal" role="status" aria-label="Saldo diamond"><img src="zusmo-asset/onzrii.png" alt="" width="16" height="16"><b id="shopDiamondBalance">0</b></div></header><div class="shp-tabs" role="tablist" aria-label="Kategori Shop"><button type="button" role="tab" class="shp-tab" data-shp="banner" aria-selected="true"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Banner</span></button><button type="button" role="tab" class="shp-tab" data-shp="frame" aria-selected="false"><i class="fa-regular fa-circle-user" aria-hidden="true"></i><span>Bingkai</span></button><button type="button" role="tab" class="shp-tab" data-shp="diamond" aria-selected="false"><i class="fa-regular fa-gem" aria-hidden="true"></i><span>Diamond</span></button><button type="button" role="tab" class="shp-tab" data-shp="streak" aria-selected="false"><i class="fa-solid fa-fire" aria-hidden="true"></i><span>Streak</span></button></div><div class="shp-panel" id="shpPanel" role="tabpanel" aria-live="polite"></div><div class="shp-sheet" id="shpSheet" role="dialog" aria-modal="true" aria-labelledby="shpSheetTitle"><div class="shp-sheet-card"><div class="shp-sheet-handle" aria-hidden="true"></div><div class="shp-sheet-body" id="shpSheetBody"></div><div class="shp-sheet-actions"><button type="button" class="shp-btn ghost" id="shpSheetNo">Batal</button><button type="button" class="shp-btn main" id="shpSheetOk">Lanjut</button></div></div></div></div><style id="shop-style">#shopTab{max-width:680px;margin-inline:auto;padding:12px 0 88px;color:#f7f7f8}
 #shopTab .shp-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px;margin-bottom:14px;border-radius:18px;background:linear-gradient(145deg,rgba(38,15,19,.92),rgba(15,14,16,.98));border:1px solid rgba(255,91,102,.2)}
 #shopTab .shp-head-copy{min-width:0}
 #shopTab .shp-eyebrow{display:block;margin-bottom:5px;font-size:8px;letter-spacing:1.65px;font-weight:800;color:rgba(255,125,135,.78)}
@@ -2246,15 +2249,22 @@ arm();if(document.readyState==='loading')document.addEventListener('DOMContentLo
 #shopTab .shp-price{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#e8c877;font-variant-numeric:tabular-nums}
 #shopTab .shp-price img{width:12px;height:12px;object-fit:contain}
 #shopTab .shp-price.free{color:#7cffa0}
-#shopTab .shp-btn{min-height:40px;padding:8px 14px;border:1px solid rgba(255,59,59,.45);border-radius:10px;background:rgba(255,59,59,.12);color:#ff8585;font:700 11px 'Inter',system-ui,sans-serif;cursor:pointer}
-#shopTab .shp-btn.main{border-color:#ff3b3b;background:linear-gradient(135deg,#ff3b3b,#c40d0d);color:#fff}
-#shopTab .shp-btn.sm{min-height:36px;padding:7px 12px}
-#shopTab .shp-btn.on{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#aaa;cursor:default}
-#shopTab .shp-btn:active{transform:scale(.97)}
+#shopTab .shp-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(180deg,#ff5a5f,#e5242d 58%,#b8121c);color:#fff;font:800 12px/1 'Inter',system-ui,sans-serif;letter-spacing:.2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(0,0,0,.2),0 6px 14px -5px rgba(255,59,59,.6);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,filter .15s}
+#shopTab .shp-btn i{font-size:11px}
+#shopTab .shp-btn.main{min-height:48px;font-size:13px}
+#shopTab .shp-btn.sm{min-height:38px;padding:0 16px}
+#shopTab .shp-btn.buy{background:linear-gradient(180deg,#ffe28a,#f0bb3a 58%,#c88f16);color:#2b1c00;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.16),0 6px 14px -5px rgba(240,187,58,.55)}
+#shopTab .shp-btn.ghost{background:#232327;color:#d7d7dc;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+#shopTab .shp-btn.on{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);cursor:default}
+#shopTab .shp-btn.on i{color:#7cffa0}
+#shopTab .shp-btn:not(.on):active{transform:scale(.95);filter:brightness(.92)}
 #shopTab .shp-fr{align-items:center;padding:12px 6px 10px;gap:8px;text-align:center}
-#shopTab .shp-fr-box{position:relative;width:76px;height:76px}
-#shopTab .shp-fr-box img.av{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover}
-#shopTab .shp-fr-box .ring{position:absolute;inset:0;background:center/contain no-repeat}
+#shopTab .shp-fr-box{position:relative;width:clamp(80px,23.5vw,100px);aspect-ratio:1}
+#shopTab .shp-fr-in{position:absolute;left:50%;top:50%;translate:-50% -50%}
+#shopTab .shp-fr-in .av{position:absolute;inset:6.6%;width:86.8%;height:86.8%;border-radius:50%;object-fit:cover}
+#shopTab .shp-fr-in img.av.lg-zoom{clip-path:circle(47.6%)}
+#shopTab .shp-fr-in .av.ph{display:grid;place-items:center;background:#26262b;color:#6f6f78;font-size:22px}
+#shopTab .shp-fr-in .ring{position:absolute;left:calc(50% + var(--fr-x) * 100%);top:calc(50% + var(--fr-y) * 100%);width:calc(var(--fr-w) * 100%);height:calc(var(--fr-w) * 100%);translate:-50% -50%;background:var(--fr-img) center/contain no-repeat}
 #shopTab .shp-fr-box .none{position:absolute;inset:0;display:grid;place-items:center;color:#777;font-size:20px}
 #shopTab .shp-fr .shp-btn{width:100%}
 #shopTab .shp-list{display:grid;gap:10px}
@@ -2265,7 +2275,7 @@ arm();if(document.readyState==='loading')document.addEventListener('DOMContentLo
 #shopTab .shp-pack-main{flex:1;min-width:0}
 #shopTab .shp-pack-main b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
 #shopTab .shp-pack-main small{font-size:10px;color:#8f8990}
-#shopTab .shp-pack-rp{flex:none;font-size:13px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+#shopTab .shp-pack-rp{flex:none;padding:9px 14px;border-radius:999px;background:linear-gradient(180deg,#ff5a5f,#e5242d 58%,#b8121c);color:#fff;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(0,0,0,.2),0 6px 14px -5px rgba(255,59,59,.6)}
 #shopTab .shp-box{padding:16px;border-radius:14px;background:#121114;border:1px solid rgba(255,255,255,.09)}
 #shopTab .shp-box h2{margin:0 0 6px;font-size:15px}
 #shopTab .shp-box p{margin:0 0 12px;font-size:12px;line-height:1.65;color:#a3a3a8}
@@ -2283,7 +2293,27 @@ arm();if(document.readyState==='loading')document.addEventListener('DOMContentLo
 #shopTab .shp-sheet-lines li b.bad{color:#ff6b6b}
 #shopTab .shp-steps{margin:0 0 14px;padding-left:18px;font-size:12px;line-height:1.7;color:#c9c9ce}
 #shopTab .shp-sheet-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:6px}
-#shopTab .shp-sheet-actions .shp-btn{min-height:46px;font-size:12px}
+body:has(#shpSheet.open) .app-bottombar{transform:translate(-50%,140%)!important;pointer-events:none!important}
+#shopTab .shp-sheet-card{display:flex;flex-direction:column;max-height:88vh;overflow:hidden}
+#shopTab .shp-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#shopTab .shp-sheet-actions{flex:none;padding-top:10px}
+#shopTab .shp-sheet-actions .shp-btn.off{opacity:.45}
+#shopTab .shp-pm-list{display:grid;gap:8px;margin:0 0 12px}
+#shopTab .shp-pm{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:#121114;color:inherit;text-align:left;font:inherit;text-decoration:none;cursor:pointer}
+#shopTab .shp-pm.on{border-color:#ff4a4a;background:rgba(255,43,43,.1)}
+#shopTab .shp-pm-ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:11px;background:#fff;overflow:hidden;color:#111}
+#shopTab .shp-pm-ic img{width:100%;height:100%;object-fit:contain}
+#shopTab .shp-pm-ic i{font-size:18px}
+#shopTab .shp-pm-main{flex:1;min-width:0}
+#shopTab .shp-pm-main b{display:block;font-size:13px}
+#shopTab .shp-pm-main small{display:block;font-size:10.5px;color:#8f8990;overflow-wrap:anywhere}
+#shopTab .shp-pm-ck{display:none;color:#ff4a4a;font-size:16px}
+#shopTab .shp-pm.on .shp-pm-ck{display:block}
+#shopTab .shp-numbox{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#121114;border:1px solid rgba(255,255,255,.09)}
+#shopTab .shp-numbox small{display:block;font-size:10.5px;color:#8f8990}
+#shopTab .shp-numbox b{display:block;margin-top:2px;font-size:16px;letter-spacing:.3px;font-variant-numeric:tabular-nums}
+#shopTab .shp-back{margin:0 0 4px}
+#shopTab .shp-sheet-actions .shp-btn{min-height:50px;font-size:13px}
 #shopTab button:focus-visible{outline:2px solid #ff969e;outline-offset:3px}
 @media(max-width:360px){#shopTab .shp-grid.f3{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><style id="gift-prime-style"> #giftPrime #gpShop.gp-list{display:flex;flex-direction:column;gap:0;position:absolute;top:0;left:0;z-index:2;box-sizing:border-box;width:45.3%;height:100%;margin:0;overflow:hidden;padding:1.8cqw 1.8cqw;border-radius:6px 0 0 6px;background:radial-gradient(120% 60% at 0 0,rgba(255,214,140,.22),transparent 60%),linear-gradient(180deg,#b9772f 0,#9a5c24 55%,#7f4719 100%);}
 #giftPrime .gp-scene{grid-area:list;position:relative;overflow:hidden;container-type:inline-size;aspect-ratio:1280/784;border-radius:6px;background:radial-gradient(90% 80% at 80% 40%,#2a1b0c,#0a0806);}
@@ -4798,8 +4828,8 @@ render();
 /* Harga dalam Diamond. 0 = gratis. Rencana harga saat berhenti gratis: banner 500, bingkai 1.000. */
 var PRICE={banner:0,frame:0,streak:300};
 /* Paket diamond: harga rupiah diisi pemilik. Bayar QRIS lewat admin, admin mengirim kode Redeem. */
-var PACKS=[{d:100,rp:3000},{d:300,rp:8000},{d:600,rp:15000},{d:1200,rp:28000},{d:3000,rp:65000}];
-var WA='6283800287738',ICON='zusmo-asset/onzrii.png',FRAME_BOX=76;
+var PACKS=[{d:5000,rp:3000},{d:7500,rp:4000},{d:10000,rp:5000},{d:12500,rp:7000},{d:15000,rp:8000},{d:20000,rp:10000},{d:30000,rp:14000},{d:40000,rp:19000},{d:50000,rp:22000},{d:60000,rp:26000},{d:75000,rp:31000},{d:100000,rp:38000},{d:125000,rp:45000},{d:150000,rp:51000},{d:175000,rp:56000},{d:200000,rp:60000}];
+var WA='6283800287738',ICON='zusmo-asset/onzrii.png';
 var tab='banner',onOk=null,io=null;
 var $=function(i){return document.getElementById(i)};
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -4819,6 +4849,11 @@ function spend(n,title,desc){
 function priceHtml(p){
   return p>0?'<span class="shp-price"><img src="'+ICON+'" alt="">'+fmt(p)+'</span>':'<span class="shp-price free">Gratis</span>';
 }
+/* tombol aksi kartu Shop: Pakai (merah), Beli (emas, ada harga), Dipakai (terpasang) */
+function useBtn(act,id,on,got){
+  var cls=on?' on':got?'':' buy',lbl=on?'<i class="fa-solid fa-circle-check" aria-hidden="true"></i>Dipakai':got?'Pakai':'<i class="fa-solid fa-gem" aria-hidden="true"></i>Beli';
+  return '<button type="button" class="shp-btn sm'+cls+'" data-act="'+act+'" data-id="'+esc(id)+'"'+(on?' aria-pressed="true"':'')+'>'+lbl+'</button>';
+}
 
 /* ---- banner ---- */
 function bannerList(){
@@ -4829,7 +4864,7 @@ function bannerList(){
 function bannerActive(){return ls('zusmo_settings_banner')||(window.__zusmoDefBannerId?window.__zusmoDefBannerId():'')}
 function bannerCard(b,act){
   var on=b.id===act,got=PRICE.banner<=0||lsList('zusmo_owned_banners').indexOf(b.id)>=0;
-  return '<div class="shp-card'+(on?' on':'')+'"><div class="shp-media"><img data-src="'+esc(b.img)+'" alt="">'+(b.video?'<video muted loop playsinline preload="none" data-src="'+esc(b.video)+'"></video>':'')+'</div><div class="shp-info"><div class="shp-name">'+esc(b.name)+'</div><div class="shp-row">'+priceHtml(got?0:PRICE.banner)+'<button type="button" class="shp-btn sm'+(on?' on':'')+'" data-act="banner" data-id="'+esc(b.id)+'">'+(on?'Dipakai':got?'Pakai':'Beli')+'</button></div></div></div>';
+  return '<div class="shp-card'+(on?' on':'')+'"><div class="shp-media"><img data-src="'+esc(b.img)+'" alt="">'+(b.video?'<video muted loop playsinline preload="none" data-src="'+esc(b.video)+'"></video>':'')+'</div><div class="shp-info"><div class="shp-name">'+esc(b.name)+'</div><div class="shp-row">'+priceHtml(got?0:PRICE.banner)+useBtn('banner',b.id,on,got)+'</div></div></div>';
 }
 function lazyMedia(root){
   if(io)io.disconnect();
@@ -4850,17 +4885,18 @@ function frameActive(){return ls('dpAvatarFrame')||'none'}
 function frameThumb(F){
   if(F[0]==='none')return '<div class="shp-fr-box"><span class="none"><i class="fa-solid fa-ban" aria-hidden="true"></i></span></div>';
   var av='';try{av=window.__zusmoAvatarSrc()}catch(e){}
-  var w=+F[2]||1.1,a=100/w;
-  return '<div class="shp-fr-box"><img class="av" src="'+esc(av)+'" alt="" style="width:'+a.toFixed(2)+'%;height:'+a.toFixed(2)+'%"><span class="ring" style="background-image:var(--bingkai-'+F[0]+');transform:translate('+((+F[3]||0)/w*100).toFixed(2)+'%,'+((+F[4]||0)/w*100).toFixed(2)+'%)"></span></div>';
+  /* geometri sama dengan avatar Home/Profil: slot avatar = 1/w kotak, foto 86,8% di tengah slot, bingkai selebar w x slot digeser x,y */
+  var w=+F[2]||1.1,s=(100/w).toFixed(3);
+  return '<div class="shp-fr-box"><div class="shp-fr-in" style="width:'+s+'%;height:'+s+'%;--fr-img:var(--bingkai-'+esc(F[0])+');--fr-w:'+w+';--fr-x:'+(+F[3]||0)+';--fr-y:'+(+F[4]||0)+'">'+(av?'<img class="av" src="'+esc(av)+'" alt="">':'<span class="av ph"><i class="fa-solid fa-user" aria-hidden="true"></i></span>')+'<span class="ring"></span><span class="kz-fx" data-fx="'+esc(F[0])+'" aria-hidden="true"></span></div></div>';
 }
 function frameCard(F,act){
   var on=F[0]===act,got=PRICE.frame<=0||F[0]==='none'||lsList('zusmo_owned_frames').indexOf(F[0])>=0;
-  return '<div class="shp-card shp-fr'+(on?' on':'')+'">'+frameThumb(F)+'<div class="shp-name">'+esc(F[1])+'</div>'+priceHtml(got?0:PRICE.frame)+'<button type="button" class="shp-btn sm'+(on?' on':'')+'" data-act="frame" data-id="'+esc(F[0])+'">'+(on?'Dipakai':got?'Pakai':'Beli')+'</button></div>';
+  return '<div class="shp-card shp-fr'+(on?' on':'')+'">'+frameThumb(F)+'<div class="shp-name">'+esc(F[1])+'</div>'+priceHtml(got?0:PRICE.frame)+useBtn('frame',F[0],on,got)+'</div>';
 }
 
 /* ---- diamond ---- */
 function packHtml(p,i){
-  return '<button type="button" class="shp-pack" data-act="pack" data-id="'+i+'"><span class="shp-pack-ic"><img src="'+ICON+'" alt=""></span><span class="shp-pack-main"><b>'+fmt(p.d)+' Diamond</b><small>Bayar QRIS, dikonfirmasi admin</small></span><span class="shp-pack-rp">Rp '+fmt(p.rp)+'</span></button>';
+  return '<button type="button" class="shp-pack" data-act="pack" data-id="'+i+'"><span class="shp-pack-ic"><img src="'+ICON+'" alt=""></span><span class="shp-pack-main"><b>'+fmt(p.d)+' Diamond</b><small>QRIS, DANA, GoPay, ShopeePay, OVO</small></span><span class="shp-pack-rp">Rp '+fmt(p.rp)+'</span></button>';
 }
 
 /* ---- streak ---- */
@@ -4878,10 +4914,10 @@ function render(){
   var h='';
   if(tab==='banner'){
     var act=bannerActive();
-    h='<div class="shp-note"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Semua banner gratis untuk sementara.</span></div><div class="shp-grid">'+bannerList().map(function(b){return bannerCard(b,act)}).join('')+'</div>';
+    h='<div class="shp-grid">'+bannerList().map(function(b){return bannerCard(b,act)}).join('')+'</div>';
   }else if(tab==='frame'){
     var fa=frameActive();
-    h='<div class="shp-note"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Semua bingkai gratis untuk sementara.</span></div><div class="shp-grid f3">'+frameList().map(function(F){return frameCard(F,fa)}).join('')+'</div>';
+    h='<div class="shp-grid f3">'+frameList().map(function(F){return frameCard(F,fa)}).join('')+'</div>';
   }else if(tab==='diamond'){
     h='<div class="shp-list">'+PACKS.map(packHtml).join('')+'</div>';
   }else{
@@ -4893,8 +4929,8 @@ function render(){
 
 /* ---- sheet ---- */
 function openSheet(o){
-  $('shpSheetBody').innerHTML=o.html;
-  var ok=$('shpSheetOk');ok.textContent=o.ok;ok.dataset.busy='';
+  $('shpSheetBody').innerHTML=o.html;$('shpSheetBody').onclick=null;
+  var ok=$('shpSheetOk');ok.textContent=o.ok;ok.dataset.busy='';ok.classList.remove('off');
   onOk=o.run;
   $('shpSheet').classList.add('open');
 }
@@ -4936,16 +4972,61 @@ function pickFrame(k){
     closeSheet();applyFrame(k);
   },'Beli & pakai');
 }
-function orderMsg(p){
-  return 'Halo Admin, saya mau order *DIAMOND ZUSMO* :\n\n\u{1F48E} Paket : '+fmt(p.d)+' Diamond\n\u{1F4B0} Harga : Rp '+fmt(p.rp)+'\n\u{1F4B3} Metode : QRIS\n\nMohon kirimkan QRIS untuk pembayaran, terima kasih.';
+var METHODS=[
+  {k:'qris',n:'QRIS 1',d:'Minta QRIS ke admin lewat WhatsApp',ic:'fa-qrcode',wa:1},
+  {k:'qris2',n:'QRIS 2',d:'Semua e-wallet & m-banking, + biaya admin',ic:'fa-qrcode'},
+  {k:'dana',n:'DANA',d:'Bayar dari saldo DANA',img:'zusmo-asset/logodana.png',hm:'dana'},
+  {k:'gopay',n:'GoPay',d:'Bayar dari saldo GoPay',img:'zusmo-asset/logogopay.png',hm:'gopay'},
+  {k:'shopee',n:'ShopeePay',d:'Bayar dari saldo ShopeePay',img:'zusmo-asset/logospay.png',hm:'shopeepay'},
+  {k:'ovo',n:'OVO',d:'Bayar dari saldo OVO',img:'zusmo-asset/logoovo.png',hm:'ovo'},
+  {k:'wa',n:'Order Manual',d:'Dibantu admin lewat WhatsApp',ic:'fa-brands fa-whatsapp',wa:1}
+];
+function methodOf(k){return METHODS.filter(function(m){return m.k===k})[0]}
+function orderMsg(p,m,paid){
+  return 'Halo Admin, saya '+(paid?'sudah bayar':'mau order')+' *DIAMOND ZUSMO* :\n\n\u{1F48E} Paket : '+fmt(p.d)+' Diamond\n\u{1F4B0} Harga : Rp '+fmt(p.rp)+'\n\u{1F4B3} Metode : '+m.n+'\n\n'+(paid?'Mohon dicek dan dikirimkan kode Redeem-nya, terima kasih.':(m.k==='qris'?'Mohon kirimkan QRIS untuk pembayaran, terima kasih.':'Mohon dibantu prosesnya, terima kasih.'));
+}
+function openWa(msg){
+  var url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  var w=window.open(url,'_blank','noopener');if(!w)location.href=url;
+}
+function methodBtn(m){
+  var ic=m.img?'<img src="'+m.img+'" alt="" onerror="this.style.display=\'none\'">':'<i class="fa-solid '+m.ic+'" aria-hidden="true"></i>';
+  return '<button type="button" class="shp-pm" data-act="paym" data-id="'+m.k+'"><span class="shp-pm-ic">'+ic+'</span><span class="shp-pm-main"><b>'+esc(m.n)+'</b><small>'+esc(m.d)+'</small></span><i class="fa-solid fa-circle-check shp-pm-ck" aria-hidden="true"></i></button>';
 }
 function pickPack(i){
   var p=PACKS[i];if(!p)return;
+  var chosen=null;
   openSheet({
-    html:'<h2 id="shpSheetTitle">'+fmt(p.d)+' Diamond</h2><p class="sub">Rp '+fmt(p.rp)+' lewat QRIS</p><ol class="shp-steps"><li>Kirim pesanan ke admin lewat WhatsApp.</li><li>Bayar dengan QRIS yang dikirim admin.</li><li>Admin mengirim kode. Tukar di menu Redeem Kode.</li></ol>',
-    ok:'Pesan via WhatsApp',
-    run:function(){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(orderMsg(p)),'_blank');closeSheet();toast('Pesanan diteruskan ke WhatsApp admin.')}
+    html:'<h2 id="shpSheetTitle">'+fmt(p.d)+' Diamond</h2><p class="sub">Rp '+fmt(p.rp)+' · pilih metode pembayaran</p><div class="shp-pm-list">'+METHODS.map(methodBtn).join('')+'</div>',
+    ok:'Pilih metode',
+    run:function(){if(chosen)payWith(p,chosen);else toast('Pilih metode pembayaran dulu.',true)}
   });
+  $('shpSheetOk').classList.add('off');
+  $('shpSheetBody').onclick=function(e){
+    var b=e.target.closest&&e.target.closest('[data-act="paym"]');if(!b)return;
+    chosen=methodOf(b.dataset.id);
+    Array.prototype.forEach.call($('shpSheetBody').querySelectorAll('.shp-pm'),function(x){x.classList.toggle('on',x===b)});
+    var ok=$('shpSheetOk');ok.classList.remove('off');
+    ok.textContent=chosen.wa?'Lanjut ke WhatsApp':'Lanjut ke Pembayaran';
+  };
+}
+function payWith(p,m){
+  if(m.wa){openWa(orderMsg(p,m,false));closeSheet();toast('Pesanan diteruskan ke WhatsApp admin.');return}
+  var d=(window.VPNBUY_DATA&&window.VPNBUY_DATA.payments&&window.VPNBUY_DATA.payments[m.k])||{},num=d.value||'';
+  var h='<h2 id="shpSheetTitle">Bayar via '+esc(m.n)+'</h2><p class="sub">Total Rp '+fmt(p.rp)+' untuk '+fmt(p.d)+' Diamond</p>'
+    +(num?'<div class="shp-numbox"><div><small>Nomor tujuan</small><b>'+esc(num)+'</b></div><button type="button" class="shp-btn sm ghost" data-act="copy" data-id="'+esc(num)+'">Salin</button></div>':'');
+  if(m.k==='qris2'){
+    h+='<p class="sub">Pilih salah satu link top up e-wallet di bawah, buka di browser. Dikenakan biaya admin Rp 1.000.</p><div class="shp-pm-list">'
+      +METHODS.filter(function(x){return x.hm}).map(function(x){return '<a class="shp-pm" href="https://www.hotelmurah.com/pulsa/top-up-'+x.hm+'" target="_blank" rel="noopener noreferrer"><span class="shp-pm-ic"><img src="'+x.img+'" alt="" onerror="this.style.display=\'none\'"></span><span class="shp-pm-main"><b>'+esc(x.n)+'</b><small>hotelmurah.com/pulsa/top-up-'+x.hm+'</small></span></a>'}).join('')+'</div>';
+  }else{
+    h+='<p class="sub">Transfer sesuai total, lalu tekan Saya sudah bayar. Admin mengirim kode Redeem lewat WhatsApp.</p>';
+  }
+  h+='<button type="button" class="shp-btn sm ghost shp-back" data-act="paym-back" data-id="'+PACKS.indexOf(p)+'"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Ganti metode</button>';
+  openSheet({html:h,ok:'Saya sudah bayar',run:function(){openWa(orderMsg(p,m,true));closeSheet();toast('Konfirmasi diteruskan ke WhatsApp admin.')}});
+}
+function copyText(t,btn){
+  function done(ok){btn.textContent=ok?'Tersalin':'Salin manual';setTimeout(function(){btn.textContent='Salin'},1800)}
+  try{navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
 }
 function buyStreak(){
   var api=window.kzsStreakShop,i=api&&api.info();
@@ -4967,12 +5048,15 @@ document.addEventListener('click',function(e){
   if(!t)return;
   if(t.id==='shpSheet'){if(e.target===t)closeSheet();return}
   if(t.id==='shpSheetNo'){closeSheet();return}
-  if(t.id==='shpSheetOk'){if(onOk)onOk();return}
+  if(t.id==='shpSheetOk'){if(t.classList.contains('off'))return;if(onOk)onOk();return}
   if(t.dataset.shp){tab=t.dataset.shp;render();if(tab==='streak'&&window.kzsStreakShop)window.kzsStreakShop.refresh().then(function(){if(tab==='streak')render()});return}
   var a=t.dataset.act;
+  if(a==='paym')return;
   if(a==='banner')pickBanner(t.dataset.id);
   else if(a==='frame')pickFrame(t.dataset.id);
   else if(a==='pack')pickPack(+t.dataset.id);
+  else if(a==='paym-back')pickPack(+t.dataset.id);
+  else if(a==='copy')copyText(t.dataset.id,t);
   else if(a==='streak-buy')buyStreak();
   else if(a==='streak-reload'&&window.kzsStreakShop)window.kzsStreakShop.refresh().then(render);
 });
@@ -6509,9 +6593,10 @@ window.__kzDpMediaDB=window.__kzDpMediaDB||(function(){
       vid=document.createElement('video');vid.id='dpBannerVid';vid.muted=true;vid.loop=true;vid.autoplay=true;vid.playsInline=true;vid.preload='auto';
       vid.setAttribute('muted','');vid.setAttribute('playsinline','');
       img.parentNode.insertBefore(vid,img.nextSibling);
-      try{new IntersectionObserver(function(en){en.forEach(function(e){if(!vid.getAttribute('src')) return;if(e.isIntersecting) vid.play().catch(function(){});else vid.pause();});}).observe(wrap);}catch(e){}
+      try{new IntersectionObserver(function(en){en.forEach(function(e){var cv=$('dpBannerVid');if(!cv||!cv.getAttribute('src')) return;if(e.isIntersecting) cv.play().catch(function(){});else cv.pause();});}).observe(wrap);}catch(e){}
     }
-    function stopVid(){try{vid.pause();}catch(e){}vid.removeAttribute('src');vid.style.display='none';try{vid.load();}catch(e){}}
+    function dropPending(){var pv=wrap._bnNv;wrap._bnNv=null;if(!pv)return;try{pv.onloadeddata=null;pv.onerror=null;pv.pause();pv.removeAttribute('src');pv.load();if(pv.parentNode)pv.parentNode.removeChild(pv);}catch(e){}}
+    function stopVid(){dropPending();try{vid.pause();}catch(e){}vid.removeAttribute('src');vid.style.display='none';try{vid.load();}catch(e){}}
     function showImg(src){
       stopVid();
       if(!src){wrap.classList.add('is-fallback');return;}
@@ -6520,12 +6605,38 @@ window.__kzDpMediaDB=window.__kzDpMediaDB||(function(){
       img.src=src;
     }
     function showVideo(src,poster,onBad){
-      if(poster){img.onload=function(){wrap.classList.remove('is-fallback');};img.onerror=null;img.src=poster;}
-      vid.style.display='block';vid.muted=true;
-      vid.onloadeddata=function(){if(wrap.dataset.bnKey!==key) return;wrap.classList.remove('is-fallback');vid.style.display='block';};
-      vid.onerror=function(){if(wrap.dataset.bnKey!==key) return;onBad();};
-      vid.src=src;
-      var pr=vid.play();if(pr&&pr.catch) pr.catch(function(){});
+      /* poster polos (placeholder gelap) tidak dipasang, supaya gambar lama tidak berubah jadi kosong saat video baru dimuat */
+      if(poster&&String(poster).indexOf('data:')!==0){img.onload=function(){wrap.classList.remove('is-fallback');};img.onerror=null;img.src=poster;}
+      dropPending();
+      var old=$('dpBannerVid')||vid;
+      if(!old.getAttribute('src')||old.style.display==='none'){
+        vid.style.display='block';vid.muted=true;
+        vid.onloadeddata=function(){if(wrap.dataset.bnKey!==key) return;wrap.classList.remove('is-fallback');vid.style.display='block';};
+        vid.onerror=function(){if(wrap.dataset.bnKey!==key) return;onBad();};
+        vid.src=src;
+        var pr0=vid.play();if(pr0&&pr0.catch) pr0.catch(function(){});
+        return;
+      }
+      /* video lama tetap tampil sampai video baru siap, baru ditukar (tidak ada jeda kosong) */
+      var nv=document.createElement('video');
+      nv.muted=true;nv.loop=true;nv.autoplay=true;nv.playsInline=true;nv.preload='auto';
+      nv.setAttribute('muted','');nv.setAttribute('playsinline','');
+      nv.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-1';
+      wrap._bnNv=nv;
+      nv.onloadeddata=function(){
+        if(wrap._bnNv!==nv||wrap.dataset.bnKey!==key){try{if(nv.parentNode)nv.parentNode.removeChild(nv);}catch(e){}return;}
+        wrap._bnNv=null;nv.onloadeddata=null;nv.onerror=null;
+        var cur=$('dpBannerVid');
+        nv.style.cssText='display:block';
+        if(cur&&cur.parentNode){cur.parentNode.insertBefore(nv,cur);try{cur.pause();}catch(e){}cur.parentNode.removeChild(cur);}
+        else if(img.parentNode){img.parentNode.insertBefore(nv,img.nextSibling);}
+        nv.id='dpBannerVid';
+        wrap.classList.remove('is-fallback');
+        var pr=nv.play();if(pr&&pr.catch) pr.catch(function(){});
+      };
+      nv.onerror=function(){if(wrap._bnNv!==nv) return;wrap._bnNv=null;try{if(nv.parentNode)nv.parentNode.removeChild(nv);}catch(e){}if(wrap.dataset.bnKey===key) onBad();};
+      document.body.appendChild(nv);
+      nv.src=src;
     }
     function showDefault(){
       if(d&&d.video) showVideo(d.video,d.img||'',function(){showImg(d.img||'');});
@@ -25765,9 +25876,10 @@ function sync(){
  var cs=st?st.cloneNode(true):null;
  [c,cs].forEach(function(r){if(!r)return;r.removeAttribute('id');r.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id');});});
  if(nm)nm.id='hmNameText';if(rt)rt.id='roleBadge';
+ var snap='';try{var ov=host.querySelector('video');if(ov&&ov.videoWidth&&ov.readyState>=2){var cvs=document.createElement('canvas');cvs.width=480;cvs.height=Math.round(480*ov.videoHeight/ov.videoWidth);cvs.getContext('2d').drawImage(ov,0,0,cvs.width,cvs.height);snap=cvs.toDataURL('image/jpeg',.7);}}catch(x){snap='';}
  var wasSk=!!host.querySelector('.hdp-sk');host.innerHTML='';host.appendChild(c);if(cs)host.appendChild(cs);if(wasSk){host.classList.add('hdp-in');setTimeout(function(){host.classList.remove('hdp-in')},500);}
  host.removeAttribute('data-cached');
- host.querySelectorAll('video').forEach(function(v){v.loop=true;v.playsInline=true;if(window.kzHero)v.poster=window.kzHero.poster();});musicSync();musicPlay();
+ host.querySelectorAll('video').forEach(function(v){v.loop=true;v.playsInline=true;if(snap)v.poster=snap;else if(window.kzHero)v.poster=window.kzHero.poster();});musicSync();musicPlay();
  if(window.kzHero)window.kzHero.save(host);
 }
 function later(){clearTimeout(t);t=setTimeout(sync,60);}
