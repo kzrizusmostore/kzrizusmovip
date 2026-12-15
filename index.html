@@ -27515,7 +27515,9 @@ html.zc-on #zcChat{--zc-w:min(340px,calc(100vw - 24px),calc((var(--zc-vh,100dvh)
 html.zc-on body #zcChat#zcChat .zc-shell{width:var(--zc-w)!important;height:calc(var(--zc-w) * 2.1667)!important;max-height:100%!important;margin:0 auto!important;position:relative;top:50%;translate:0 -50%}
 html.zc-on #zcChat::before{left:calc(50% - var(--zc-w) / 2 - 3px)}
 html.zc-on #zcChat::after{right:calc(50% - var(--zc-w) / 2 - 3px)}
-html.zc-on.zc-typing #zcChat{--zc-w:calc(100vw - 14px)}
+/* skala isi seperti layar HP asli; font input 20px x 0,8 = 16px agar tidak auto-zoom */
+html.zc-on #zcChat .zc-body{zoom:.8}
+html.zc-on #zcChat .zc-body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,[contenteditable=true]){font-size:20px!important}
 html.zc-on.zc-typing body #zcChat#zcChat .zc-shell{height:100%!important}
 .zc-off .zc-sig i{opacity:.25}
 .zc-batt{position:relative;width:21px;height:11px;border:1px solid #bbb;border-radius:3px;padding:1px;box-sizing:border-box}
@@ -27545,8 +27547,8 @@ html.zc-on.zc-typing body #zcChat#zcChat .zc-shell{height:100%!important}
  function later(){fit();setTimeout(fit,400);}
  new MutationObserver(later).observe(page,{attributes:true,attributeFilter:['class']});
  addEventListener('resize',later);
- page.addEventListener('focusin',function(e){if(e.target.matches('textarea,input[type=text],[contenteditable=true]')){root.classList.add('zc-typing');fit();}});
- page.addEventListener('focusout',function(){root.classList.remove('zc-typing');later();});
+ page.addEventListener('focusin',function(e){if(e.target.matches('textarea,input[type=text],[contenteditable=true]')){var sh2=page.querySelector('.zc-shell');if(!root.classList.contains('zc-typing'))page.style.setProperty('--zc-w',sh2.offsetWidth+'px');root.classList.add('zc-typing');fit();}});
+ page.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(a&&page.contains(a)&&a.matches('textarea,input[type=text],[contenteditable=true]'))return;root.classList.remove('zc-typing');page.style.removeProperty('--zc-w');later();},250);});
  later();
  if(navigator.getBattery)navigator.getBattery().then(function(b){
   function show(){var n=Math.round(b.level*100);pct.textContent=(b.charging?'\u26A1':'')+n+'%';ic.hidden=false;ic.firstChild.style.width=n+'%';ic.firstChild.style.background=b.charging?'#34c759':n<=20?'#ff3b30':'#fff';}
