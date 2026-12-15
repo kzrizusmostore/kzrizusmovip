@@ -40,6 +40,8 @@ A. ATURAN WAJIB (MANDATORY RULES)
 B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
    kecuali pemilik meminta secara eksplisit)
 
+ * Bingkai VIP utuh di Home, tombol plus Profil, pratinjau dialog beli per role (15 Des 2026, permintaan pemilik). DIUBAH: sync() di script hero Home (#hdpInner) kini membuat ulang isi .kz-fx[data-kids] di salinan hero lewat ZUSMO_FXKIDS dengan id berakhiran h, dan tidak lagi menghapus id di dalam .kz-fx (dulu id gradien dan clipPath terhapus sehingga url(#...) menunjuk ke salinan Profil yang tersembunyi dan bingkai Home jadi transparan); #developerTab .dp-avatar-plus z-index 1 jadi 6 (dulu tertutup .kz-fx); ZUSMO_FRAME untuk #zpSheet memakai bingkai VIP sesuai role (BASIC vbasic, ELITE velite, ULTIMATE vultimate, MAX vmax). DIHAPUS: penghapusan id semua elemen di dalam .kz-fx pada salinan hero Home; pratinjau dialog beli yang memakai dpAvatarFrame atau bingkai max (Kristal Biru) untuk semua role dan hanya tampil di role MAX; cabang el.id!=='dpAvatar' di ZUSMO_FRAME. DITAMBAH: tidak ada. kz-build: jastip-v4-20261215-bingkai-vip11.
+
  * Angin zamrud ditempel persis ke 4 bingkai VIP + silau menyapu dihaluskan (15 Des 2026, permintaan pemilik). DIUBAH: aturan .kz-fx[data-fx="angin"]::before dan ::after kini dipakai bersama angin, vbasic, velite, vultimate, vmax lewat variabel --wc, --wc2, --wd, --w1..--w4, --wt, --wdt, --wo (angin tetap bernilai sama: 2 dtk, kilau 5 dtk). Max = Angin Zamrud (hanya warna merah role); Ultimate, Elite, Basic diturunkan: putaran 2,8/3,6/5 dtk, opasitas .85/.7/.5, cincin arus makin sempit, arus kedua makin redup lalu hilang, kilau 3/2/1 titik. Objek VZ kini dua svg per bingkai (badan; soket logo + papan nama) supaya angin lewat di atas pelat tetapi di bawah logo dan papan nama; z-index .kz-fx>.vs svg dan .kz-fx>.lg, .kz-fx>.sh. Silau menyapu: .kz-fx .gs, gradasi gg@@ dan rect.gs (lebar 46 jadi 18, puncak .4 jadi .16, siklus 3,6 dtk jadi 10 dtk); .kz-fx>.sh::before dan @keyframes vzSh (puncak .7 jadi .3, pita lebih sempit, siklus 3,6 dtk jadi 10 dtk dengan sapuan 3 dtk). DIHAPUS (diganti efek angin asli): g.wd, g.wp, gradasi gw@@ di VZ, aturan .kz-fx .wd, .kz-fx .wp, alas gelap arus buatan putaran sebelumnya. Jangan dibuat ulang. kz-build: jastip-v4-20261215-bingkai-vip10.
 
  * Angin zamrud + tebal bingkai VIP per role (15 Des 2026, permintaan pemilik). DITAMBAH: g.wd (arus angin berputar, Ultimate dan Max punya lapisan kedua berlawanan arah), g.wp (kilau di pelat), gradasi gw@@ di objek VZ; aturan .kz-fx .wd dan .kz-fx .wp (memakai @keyframes vzS yang sudah ada). Warna ikut role: Basic perak, Elite biru, Ultimate ungu, Max merah. DIUBAH: tebal pelat dan cincin dasar VZ Basic 8, Elite 13, Ultimate 19, Max 28 (sisi dalam tetap 152 supaya foto tidak berubah; permata, garis kilap, denyut data, pangkal duri sisi ikut menyesuaikan). DIHAPUS: tidak ada. kz-build: jastip-v4-20261215-bingkai-vip9.
@@ -533,7 +535,7 @@ D. CHECKLIST SEBELUM MENGIRIM HASIL
 ##########################################################################
 -->
 <html lang="id"><head>
-<meta name="kz-build" content="jastip-v4-20261215-bingkai-vip10">
+<meta name="kz-build" content="jastip-v4-20261215-bingkai-vip11">
 <style id="kz-enter-css">#zauGate.zau-leaving{opacity:0!important;transform:scale(1.03);pointer-events:none;transition:opacity .32s ease,transform .32s ease}@keyframes kzEnterRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}html.kz-enter #home>.hdp,html.kz-enter #home>.hm-section-lbl,html.kz-enter #home>.hm-spot,html.kz-enter #home>.hmg,html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu,html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation:kzEnterRise .46s var(--ease-out) both}html.kz-enter #home>.hm-section-lbl{animation-delay:.06s}html.kz-enter #home>.hm-spot{animation-delay:.1s}html.kz-enter #home>.hmg{animation-delay:.16s}html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu{animation-delay:.22s}html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation-delay:.28s}@media (prefers-reduced-motion:reduce){.page.active,.page.active:has(>.zo-fab)>*:not(.zo-fab){animation:none!important}#zauGate.zau-leaving{transition:none}html.kz-enter #home>*{animation:none!important}}</style>
 <script id="kz-sb-pause">
 /* ===== MODE TAMU OTOMATIS SUPABASE (cek kesehatan) =====
@@ -1529,7 +1531,7 @@ html.kz-lowfx .zx-nl-flow,html.kz-lowfx .zx-nl-rise,html.kz-lowfx .zx-nl-neon,ht
 #developerTab{--dp-orange:#ff8a1f;--dp-seen:rgba(255,255,255,.32);--dp-av-bg:#060608}
 #developerTab .dp-avatar.dp-has-story{border:4px solid transparent;background:linear-gradient(var(--dp-av-bg),var(--dp-av-bg)) padding-box,linear-gradient(45deg,var(--dp-orange),var(--dp-red)) border-box;cursor:pointer}
 #developerTab .dp-avatar.dp-has-story.dp-seen{background:linear-gradient(var(--dp-av-bg),var(--dp-av-bg)) padding-box,linear-gradient(var(--dp-seen),var(--dp-seen)) border-box}
-#developerTab .dp-avatar-plus{pointer-events:auto;cursor:pointer;z-index:1}
+#developerTab .dp-avatar-plus{pointer-events:auto;cursor:pointer;z-index:6}
 #developerTab .dp-hl-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
 #developerTab .dp-hl-title{font:700 14px/1 'Rajdhani','Outfit',sans-serif;letter-spacing:.6px;color:var(--dp-text);text-transform:uppercase}
 #developerTab .dp-hl-arc{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--dp-line);background:var(--dp-glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--dp-text);font:600 12px/1 'Outfit',system-ui,sans-serif;cursor:pointer;transition:transform .15s ease,border-color .15s ease}
@@ -7065,7 +7067,7 @@ window.__kzDpMediaDB=window.__kzDpMediaDB||(function(){
   window.ZUSMO_FRAME=function(el,role){
     var off=false;try{off=localStorage.getItem('dpPrime8')==='0';}catch(e){}
     var k='';try{k=localStorage.getItem('dpAvatarFrame')||'';}catch(e){}
-    if(!k&&role==='MAX'&&(el.id!=='dpAvatar'||(window.kzLook&&window.kzLook.has('frame','max'))))k='max';
+    if(el.id==='zpSheet')k={BASIC:'vbasic',ELITE:'velite',ULTIMATE:'vultimate',MAX:'vmax'}[role]||'';else if(!k&&role==='MAX'&&window.kzLook&&window.kzLook.has('frame','max'))k='max';
     /* logo Prime 8: paket bingkai Kristal Biru milik sendiri, atau capaian Prime 8 (boleh disembunyikan) */
     var p8=window.ZUSMO_PRIME8_OPEN(),paket=k==='max'&&!!window.kzLook&&window.kzLook.has('frame','max');
     if(p8?!off:paket)el.setAttribute('data-prime8','on');else el.removeAttribute('data-prime8');
@@ -25345,7 +25347,8 @@ function sync(){
  var eb=document.createElement('button');eb.type='button';eb.className='hdp-edit';eb.setAttribute('aria-label','Ganti banner');eb.innerHTML='<i class="fa-solid fa-pen" aria-hidden="true"></i>';c.appendChild(eb);
  var row=q(c,'.dp-name-row');if(row&&nm){Array.prototype.slice.call(row.children).forEach(function(e){if(e!==nm)e.remove();});}
  var cs=st?st.cloneNode(true):null;
- [c,cs].forEach(function(r){if(!r)return;r.removeAttribute('id');r.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id');});});
+ c.querySelectorAll('.kz-fx[data-kids]').forEach(function(x){var s=window.ZUSMO_FXKIDS&&window.ZUSMO_FXKIDS(x.getAttribute('data-fx'));if(s)x.innerHTML=s.replace(/ id="([^"]+)"/g,' id="$1h"').replace(/url\(#([^)\s"']+)\)/g,'url(#$1h)');});
+ [c,cs].forEach(function(r){if(!r)return;r.removeAttribute('id');r.querySelectorAll('[id]').forEach(function(e){if(!e.closest('.kz-fx'))e.removeAttribute('id');});});
  if(nm)nm.id='hmNameText';if(rt)rt.id='roleBadge';
  var snap='';try{var ov=host.querySelector('video');if(ov&&ov.videoWidth&&ov.readyState>=2){var cvs=document.createElement('canvas');cvs.width=480;cvs.height=Math.round(480*ov.videoHeight/ov.videoWidth);cvs.getContext('2d').drawImage(ov,0,0,cvs.width,cvs.height);snap=cvs.toDataURL('image/jpeg',.7);}}catch(x){snap='';}
  var wasSk=!!host.querySelector('.hdp-sk');host.innerHTML='';host.appendChild(c);if(cs)host.appendChild(cs);if(wasSk){host.classList.add('hdp-in');setTimeout(function(){host.classList.remove('hdp-in')},500);}
