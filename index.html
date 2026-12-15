@@ -40,6 +40,8 @@ A. ATURAN WAJIB (MANDATORY RULES)
 B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
    kecuali pemilik meminta secara eksplisit)
 
+ * Kartu preview Shop (15 Des 2026, permintaan pemilik: tanpa teks role, bagian bawah transparan bergradasi, bukan kotak). DIUBAH: .shp-pv tanpa latar dan garis (transparan), mask banner lebih lembut (#000 35%, .55 62%, transparan). DIHAPUS: pil role (span.shp-pv-role + CSS, variabel role/#dpRoleText di pvRender). Jangan dibuat ulang. kz-build: jastip-v4-20261215-shop-pv3.
+ * Perbaikan Shop + gaya nama (15 Des 2026, permintaan pemilik: gaya nama tanpa efek cahaya di luar huruf; tanpa teks "PREVIEW"; preview banner harus tampil). DIUBAH: kolom filter drop-shadow di semua entri kzLook.TEXT dikosongkan; .zx-nl-neon dan .zx-nl-glitch tidak lagi memakai @keyframes zxNlNeon/zxNlGlitch (berisi filter drop-shadow). pvRender(): banner video (bn video, zkdef, dst; img-nya hanya placeholder abu) kini tampil lewat <video muted loop playsinline autoplay>, banner kustom dpCustomBanner ikut dipakai, bagian banner hanya dibuat ulang bila sumbernya berganti. DIHAPUS: span.shp-pv-tag (label PREVIEW) + CSS-nya, @keyframes zxNlNeon dan zxNlGlitch. Jangan dibuat ulang. kz-build: jastip-v4-20261215-shop-pv2.
  * Shop: header diganti kartu PREVIEW (15 Des 2026, permintaan pemilik: kartu atas Shop jadi preview seperti hero Home/Profil: banner gradasi, avatar di kanan menimpa tepi bawah, nama + username). DIUBAH: #shopTab header.shp-head (eyebrow, judul, deskripsi, pil saldo .shp-bal/#shopDiamondBalance) diganti section#shpPv yang diisi pvRender() di skrip Shop (dipanggil dari render()); banner dari bannerList()/kzHero.poster(), avatar + bingkai lewat frameThumb(), nama lewat ZUSMO_PAINT_NAME, username dan role dari #dpUser/#dpRoleText. Ketuk gambar kartu banner = preview banner (data-act ban-pv); ketuk kartu bingkai pertama kali = preview, ketuk lagi = alur pakai/beli lama (pickFrame); tab Nama memakai tryLook yang sudah ada. Preview hanya tampilan, tidak menyimpan/menarik saldo, dan reset saat pindah tab atau buka Shop. Saldo diamond tetap tampil di bar atas halaman. DIHAPUS: header.shp-head dan CSS-nya (.shp-head, .shp-eyebrow, .shp-bal), kotak preview nama .shp-look-pv di tab Nama. Referensi #shopDiamondBalance di fungsi saldo/diamondFx dibiarkan karena sudah terjaga (filter(Boolean)/cek null). kz-build: jastip-v4-20261215-shop-preview.
  * Judul ZUSMO SHADOW diturunkan (15 Des 2026, permintaan pemilik: teks diturunkan saja, tidak ada perubahan lain). DIUBAH: #shadowmenu .zs-title ditambah padding-top:16vw (judul tetap di tengah area di bawah padding, jadi turun sekitar 8vw; ubah angka ini untuk menyetel lebih naik/turun). DIHAPUS: tidak ada. kz-build: jastip-v4-20261215-judul-turun.
  * Start panel + kolom key (15 Des 2026, permintaan pemilik: panel langsung ke dashboard, popup key baru muncul setelah tombol AKTIFKAN ditekan; saran kata sandi/login masih muncul di keyboard). DIUBAH: ge() langsung te("vpn") (layar loading pe() tidak dipanggil lagi); klik #vpnBtn tanpa key membuka te("auth"); ketuk area gelap menutup popup (juga tanpa key); te("auth") tidak lagi menyimpan zusmo_shadow_last_screen=auth; __zsVipAutoLogin membuka popup dulu; #keyInput kini <textarea> satu baris (Enter/baris baru = kirim) karena Chrome tetap menawarkan login pada input teks di halaman yang punya form login; sw.js?v=19 jadi v=20. DIHAPUS: popup otomatis saat start. Jangan dikembalikan. kz-build: jastip-v4-20261215-key-start.
@@ -915,14 +917,12 @@ window.__zusmoRenderBanner = function(on){
 </script><style id="kz-look-css">/* animasi gaya nama dari Shop (dipakai Profil, Live Chat, Tampilan, Shop) */
 .zx-nl-flow{animation:zxNlFlow 3s linear infinite}
 .zx-nl-rise{animation:zxNlRise 2.8s linear infinite}
-.zx-nl-neon{animation:zxNlFlow 3s linear infinite,zxNlNeon 1.3s ease-in-out infinite alternate}
-.zx-nl-glitch{animation:zxNlFlow 2.2s linear infinite,zxNlGlitch 2.4s steps(1) infinite}
+.zx-nl-neon{animation:zxNlFlow 3s linear infinite}
+.zx-nl-glitch{animation:zxNlFlow 2.2s linear infinite}
 .zx-nl-stars{animation:zxNlStars 3s linear infinite}
 @keyframes zxNlFlow{to{background-position:-200% 0}}
 @keyframes zxNlRise{to{background-position:0 -300%}}
 @keyframes zxNlStars{to{background-position:26px 0,-38px 0,-200% 0}}
-@keyframes zxNlNeon{from{filter:drop-shadow(0 0 2px #22d3ee) drop-shadow(0 0 6px #22d3ee)}to{filter:drop-shadow(0 0 3px #e879f9) drop-shadow(0 0 10px #e879f9)}}
-@keyframes zxNlGlitch{0%,14%,22%,58%,66%,100%{filter:drop-shadow(-1px 0 #ff0a6c) drop-shadow(1px 0 #00e5ff)}8%{filter:drop-shadow(-4px 1px #ff0a6c) drop-shadow(3px -1px #00e5ff)}11%{filter:drop-shadow(3px 0 #ff0a6c) drop-shadow(-3px 0 #00e5ff) hue-rotate(40deg)}60%{filter:drop-shadow(5px 0 #00e5ff) drop-shadow(-2px 1px #ff0a6c)}63%{filter:drop-shadow(-3px -1px #00e5ff) drop-shadow(4px 1px #ff0a6c) brightness(1.4)}}
 html.kz-lowfx .zx-nl-flow,html.kz-lowfx .zx-nl-rise,html.kz-lowfx .zx-nl-neon,html.kz-lowfx .zx-nl-glitch,html.kz-lowfx .zx-nl-stars{animation:none}
 @media (prefers-reduced-motion:reduce){.zx-nl-flow,.zx-nl-rise,.zx-nl-neon,.zx-nl-glitch,.zx-nl-stars{animation:none}}
 </style><script id="kz-look-js">
@@ -936,24 +936,24 @@ html.kz-lowfx .zx-nl-flow,html.kz-lowfx .zx-nl-rise,html.kz-lowfx .zx-nl-neon,ht
   var PREMIUM=['phoenix','pegasus','naga','angin','kucing','beruang','lotus','harimau'];
   /* gaya nama: [id, nama, kelas harga, harga (permanen), background, animasi, background-size, glow] */
   var TEXT=[
-    ['t_red','Rubi','Biasa',600,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#ffe4e6 0%,#fb7185 32%,#be123c 54%,#f43f5e 76%,#fecdd3)','flow','200% 100%,100% 100%','drop-shadow(0 0 5px rgba(244,63,94,.55))'],
-    ['t_sky','Safir','Biasa',600,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#e0f2fe 0%,#38bdf8 32%,#1d4ed8 54%,#3b82f6 76%,#bae6fd)','flow','200% 100%,100% 100%','drop-shadow(0 0 5px rgba(56,189,248,.55))'],
-    ['t_emerald','Zamrud','Biasa',600,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#d1fae5 0%,#34d399 32%,#047857 54%,#10b981 76%,#a7f3d0)','flow','200% 100%,100% 100%','drop-shadow(0 0 5px rgba(16,185,129,.55))'],
-    ['t_sunset','Senja','Langka',2000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#fde047,#fb923c,#f43f5e,#a855f7,#f43f5e,#fb923c,#fde047)','flow','200% 100%,200% 100%','drop-shadow(0 0 5px rgba(244,63,94,.45))'],
-    ['t_ocean','Samudra','Langka',2000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#99f6e4,#22d3ee,#3b82f6,#4f46e5,#3b82f6,#22d3ee,#99f6e4)','flow','200% 100%,200% 100%','drop-shadow(0 0 5px rgba(34,211,238,.45))'],
-    ['t_candy','Permen','Langka',2400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#f9a8d4,#fde68a,#a7f3d0,#93c5fd,#c4b5fd,#f9a8d4)','flow','200% 100%,200% 100%','drop-shadow(0 0 5px rgba(196,181,253,.5))'],
-    ['t_rose','Rose Gold','Langka',2400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#fff1ec 0%,#f7b9a6 34%,#a8655a 54%,#e9a48f 74%,#ffe4dc)','flow','200% 100%,100% 100%','drop-shadow(0 0 5px rgba(247,185,166,.45))'],
-    ['t_chrome','Chrome','Langka',2400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#ffffff 0%,#cbd5e1 38%,#475569 52%,#94a3b8 68%,#f8fafc)','flow','200% 100%,100% 100%','drop-shadow(0 0 5px rgba(203,213,225,.45))'],
-    ['t_shine','Kilau Emas','Epik',6000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#fffbe0 0%,#fcd34d 34%,#a16207 53%,#eab308 72%,#fef9c3)','flow','200% 100%,100% 100%','drop-shadow(0 0 7px rgba(250,204,21,.65))'],
-    ['t_aurora','Aurora','Epik',6400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#34d399,#22d3ee,#818cf8,#e879f9,#818cf8,#22d3ee,#34d399)','flow','200% 100%,200% 100%','drop-shadow(0 0 7px rgba(52,211,153,.6))'],
-    ['t_fire','Bara Api','Epik',7200,'linear-gradient(180deg,#fef08a 0%,#fb923c 17%,#dc2626 33%,#fb923c 50%,#fef08a 62%,#f97316 76%,#ef4444 88%,#fef08a)','rise','100% 300%','drop-shadow(0 0 7px rgba(249,115,22,.75))'],
+    ['t_red','Rubi','Biasa',600,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#ffe4e6 0%,#fb7185 32%,#be123c 54%,#f43f5e 76%,#fecdd3)','flow','200% 100%,100% 100%',''],
+    ['t_sky','Safir','Biasa',600,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#e0f2fe 0%,#38bdf8 32%,#1d4ed8 54%,#3b82f6 76%,#bae6fd)','flow','200% 100%,100% 100%',''],
+    ['t_emerald','Zamrud','Biasa',600,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#d1fae5 0%,#34d399 32%,#047857 54%,#10b981 76%,#a7f3d0)','flow','200% 100%,100% 100%',''],
+    ['t_sunset','Senja','Langka',2000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#fde047,#fb923c,#f43f5e,#a855f7,#f43f5e,#fb923c,#fde047)','flow','200% 100%,200% 100%',''],
+    ['t_ocean','Samudra','Langka',2000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#99f6e4,#22d3ee,#3b82f6,#4f46e5,#3b82f6,#22d3ee,#99f6e4)','flow','200% 100%,200% 100%',''],
+    ['t_candy','Permen','Langka',2400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#f9a8d4,#fde68a,#a7f3d0,#93c5fd,#c4b5fd,#f9a8d4)','flow','200% 100%,200% 100%',''],
+    ['t_rose','Rose Gold','Langka',2400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#fff1ec 0%,#f7b9a6 34%,#a8655a 54%,#e9a48f 74%,#ffe4dc)','flow','200% 100%,100% 100%',''],
+    ['t_chrome','Chrome','Langka',2400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#ffffff 0%,#cbd5e1 38%,#475569 52%,#94a3b8 68%,#f8fafc)','flow','200% 100%,100% 100%',''],
+    ['t_shine','Kilau Emas','Epik',6000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#fffbe0 0%,#fcd34d 34%,#a16207 53%,#eab308 72%,#fef9c3)','flow','200% 100%,100% 100%',''],
+    ['t_aurora','Aurora','Epik',6400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#34d399,#22d3ee,#818cf8,#e879f9,#818cf8,#22d3ee,#34d399)','flow','200% 100%,200% 100%',''],
+    ['t_fire','Bara Api','Epik',7200,'linear-gradient(180deg,#fef08a 0%,#fb923c 17%,#dc2626 33%,#fb923c 50%,#fef08a 62%,#f97316 76%,#ef4444 88%,#fef08a)','rise','100% 300%',''],
     ['t_neon','Neon Pulse','Epik',8000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#67e8f9,#ffffff,#f0abfc,#ffffff,#67e8f9)','neon','200% 100%,200% 100%',''],
-    ['t_ice','Kristal Es','Epik',8000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(135deg,#ffffff 0%,#bae6fd 18%,#38bdf8 30%,#e0f2fe 42%,#7dd3fc 55%,#ffffff 66%,#60a5fa 80%,#dbeafe)','flow','200% 100%,100% 100%','drop-shadow(0 0 7px rgba(125,211,252,.8))'],
-    ['t_wave','Ombak','Legenda',10000,'linear-gradient(180deg,#e0f2fe 0%,#38bdf8 17%,#4338ca 33%,#38bdf8 50%,#e0f2fe 62%,#22d3ee 76%,#2563eb 88%,#e0f2fe)','rise','100% 300%','drop-shadow(0 0 7px rgba(56,189,248,.65))'],
-    ['t_lava','Magma','Legenda',11200,'radial-gradient(circle at 30% 40%,#fff7ae 0 1px,transparent 1.6px),radial-gradient(circle at 70% 65%,#fde047 0 1px,transparent 1.6px),linear-gradient(90deg,#7f1d1d,#ef4444,#fbbf24,#ef4444,#7f1d1d,#dc2626,#f97316,#7f1d1d)','stars','13px 7px,19px 9px,200% 100%','drop-shadow(0 0 8px rgba(239,68,68,.85))'],
+    ['t_ice','Kristal Es','Epik',8000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(135deg,#ffffff 0%,#bae6fd 18%,#38bdf8 30%,#e0f2fe 42%,#7dd3fc 55%,#ffffff 66%,#60a5fa 80%,#dbeafe)','flow','200% 100%,100% 100%',''],
+    ['t_wave','Ombak','Legenda',10000,'linear-gradient(180deg,#e0f2fe 0%,#38bdf8 17%,#4338ca 33%,#38bdf8 50%,#e0f2fe 62%,#22d3ee 76%,#2563eb 88%,#e0f2fe)','rise','100% 300%',''],
+    ['t_lava','Magma','Legenda',11200,'radial-gradient(circle at 30% 40%,#fff7ae 0 1px,transparent 1.6px),radial-gradient(circle at 70% 65%,#fde047 0 1px,transparent 1.6px),linear-gradient(90deg,#7f1d1d,#ef4444,#fbbf24,#ef4444,#7f1d1d,#dc2626,#f97316,#7f1d1d)','stars','13px 7px,19px 9px,200% 100%',''],
     ['t_glitch','Cyber Glitch','Legenda',11200,'repeating-linear-gradient(180deg,transparent 0 2px,rgba(0,0,0,.38) 2px 3px),linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#ffffff,#a5f3fc,#ffffff,#f5d0fe,#ffffff)','glitch','100% 100%,200% 100%,200% 100%',''],
-    ['t_galaxy','Galaksi','Legenda',14000,'radial-gradient(circle at 25% 30%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 70% 75%,#fde68a 0 1px,transparent 1.6px),linear-gradient(90deg,#6366f1,#a855f7,#ec4899,#8b5cf6,#3b82f6,#6366f1)','stars','13px 7px,19px 9px,200% 100%','drop-shadow(0 0 8px rgba(168,85,247,.8))'],
-    ['t_rgb','Pelangi RGB','Legenda',14000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#f43f5e,#f59e0b,#eab308,#22c55e,#06b6d4,#6366f1,#d946ef,#f43f5e)','flow','200% 100%,200% 100%','drop-shadow(0 0 5px rgba(255,255,255,.35))']
+    ['t_galaxy','Galaksi','Legenda',14000,'radial-gradient(circle at 25% 30%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 70% 75%,#fde68a 0 1px,transparent 1.6px),linear-gradient(90deg,#6366f1,#a855f7,#ec4899,#8b5cf6,#3b82f6,#6366f1)','stars','13px 7px,19px 9px,200% 100%',''],
+    ['t_rgb','Pelangi RGB','Legenda',14000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#f43f5e,#f59e0b,#eab308,#22c55e,#06b6d4,#6366f1,#d946ef,#f43f5e)','flow','200% 100%,200% 100%','']
   ];
   function ls(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
   function read(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.banner)return d}catch(e){}return null}
@@ -2611,17 +2611,15 @@ body:has(#shpSheet.open) .app-bottombar{transform:translate(-50%,140%)!important
 #shopTab .shp-seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:0}
 #shopTab .shp-note{margin:0;font-size:11px;color:#a3a3a8}
 
-#shopTab .shp-pv{position:relative;margin:0 0 14px;overflow:hidden;border-radius:18px;background:#0c0b0d;border:1px solid rgba(255,255,255,.09)}
-#shopTab .shp-pv-ban{position:relative;height:128px;overflow:hidden;background:linear-gradient(135deg,#4a0000,#0a0a0a);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-#shopTab .shp-pv-ban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#shopTab .shp-pv{position:relative;margin:0 0 14px;overflow:hidden;border-radius:18px 18px 0 0;background:transparent;border:0}
+#shopTab .shp-pv-ban{position:relative;height:128px;overflow:hidden;background:linear-gradient(135deg,#4a0000,#0a0a0a);-webkit-mask-image:linear-gradient(#000 35%,rgba(0,0,0,.55) 62%,transparent);mask-image:linear-gradient(#000 35%,rgba(0,0,0,.55) 62%,transparent)}
+#shopTab .shp-pv-ban img,#shopTab .shp-pv-ban video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #shopTab .shp-pv-row{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:-52px;padding:0 16px 14px}
 #shopTab .shp-pv-id{min-width:0;padding-bottom:4px}
 #shopTab .shp-pv-name{max-width:100%;font-size:22px;line-height:1.15;font-weight:800;overflow-wrap:anywhere}
 #shopTab .shp-pv-user{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:5px;font-size:12px;color:rgba(255,255,255,.6)}
-#shopTab .shp-pv-role{padding:2px 8px;border-radius:999px;background:rgba(255,59,59,.14);border:1px solid rgba(255,59,59,.35);font-size:10px;font-weight:800;letter-spacing:.06em;color:#ff8a8a}
 #shopTab .shp-pv-av{flex:none;width:96px}
 #shopTab .shp-pv-av .shp-fr-box{width:100%}
-#shopTab .shp-pv-tag{position:absolute;top:10px;left:12px;z-index:2;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,176,32,.55);font-size:10px;font-weight:800;letter-spacing:.06em;color:#ffcf66}
 #shopTab .shp-card.pv{border-color:#ffb020;box-shadow:0 0 0 1px #ffb020}
 #shopTab .shp-fr.pv{border-color:#ffb020}
 </style><style id="gift-prime-style"> #giftPrime #gpShop.gp-list{display:flex;flex-direction:column;gap:0;position:absolute;top:0;left:0;z-index:2;box-sizing:border-box;width:45.3%;height:100%;margin:0;overflow:hidden;padding:1.8cqw 1.8cqw;border-radius:6px 0 0 6px;background:radial-gradient(120% 60% at 0 0,rgba(255,214,140,.22),transparent 60%),linear-gradient(180deg,#b9772f 0,#9a5c24 55%,#7f4719 100%);}
@@ -5229,19 +5227,27 @@ setInterval(function(){
 },1000);
 
 var pvBan='',pvFrame='';
-/* kartu preview di atas Shop: banner gradasi, avatar + bingkai di kanan, nama + username; hanya tampilan sementara */
+/* kartu preview di atas Shop: banner gradasi (gambar atau video), avatar + bingkai di kanan, nama + username; hanya tampilan sementara */
 function pvRender(){
   var box=$('shpPv');if(!box)return;
+  if(!box.firstChild)box.innerHTML='<div class="shp-pv-ban"></div><div class="shp-pv-row"></div>';
   var act=bannerActive(),bid=pvBan||act,bl=bannerList().filter(function(x){return x.id===bid})[0];
-  var img=(bl&&bl.img)||(window.kzHero&&window.kzHero.poster&&window.kzHero.poster())||'';
+  var poster=(window.kzHero&&window.kzHero.poster&&window.kzHero.poster())||'',cb=ls('dpCustomBanner'),vid='',img='';
+  if(!pvBan&&cb)img=cb==='idb:video'?poster:cb;
+  else if(bl){vid=bl.video||'';img=bl.img||''}
+  else img=poster;
+  var key=(vid?'v:'+vid:'i:'+img),ban=box.firstChild;
+  if(box.dataset.bk!==key){
+    box.dataset.bk=key;
+    ban.innerHTML=vid?'<video src="'+esc(vid)+'" muted loop playsinline autoplay preload="auto"></video>':(img?'<img src="'+esc(img)+'" alt="">':'');
+    var v=ban.querySelector('video');
+    if(v){v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}
+  }
   var fa=frameActive(),fk=pvFrame||fa,FL=frameList(),F=FL.filter(function(x){return x[0]===fk})[0]||FL[0];
-  var cur=window.ZUSMO_LOOK_GET(),look=tryLook||cur;
-  var u=$('dpUser'),r=$('dpRoleText');
-  var user=((u&&u.textContent)||'').trim()||'@user',role=((r&&r.textContent)||'').trim()||'FREE';
-  var frPv=!!pvFrame&&pvFrame!==fa,prev=frPv||(!!pvBan&&pvBan!==act)||(!!tryLook&&tryLook!==cur);
-  box.innerHTML='<div class="shp-pv-ban">'+(img?'<img src="'+esc(img)+'" alt="">':'')+'</div>'
-    +(prev?'<span class="shp-pv-tag">PREVIEW'+(frPv?' \u00b7 ketuk lagi untuk pakai':'')+'</span>':'')
-    +'<div class="shp-pv-row"><div class="shp-pv-id"><div class="shp-pv-name" data-look="'+esc(look)+'">'+esc(myName())+'</div><div class="shp-pv-user"><span>'+esc(user)+'</span><span class="shp-pv-role">'+esc(role)+'</span></div></div><div class="shp-pv-av">'+frameThumb(F)+'</div></div>';
+  var look=tryLook||window.ZUSMO_LOOK_GET();
+  var u=$('dpUser');
+  var user=((u&&u.textContent)||'').trim()||'@user';
+  box.lastChild.innerHTML='<div class="shp-pv-id"><div class="shp-pv-name" data-look="'+esc(look)+'">'+esc(myName())+'</div><div class="shp-pv-user"><span>'+esc(user)+'</span></div></div><div class="shp-pv-av">'+frameThumb(F)+'</div>';
   paintLooks(box);
 }
 function render(){
