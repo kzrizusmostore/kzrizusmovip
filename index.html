@@ -40,6 +40,10 @@ A. ATURAN WAJIB (MANDATORY RULES)
 B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
    kecuali pemilik meminta secara eksplisit)
 
+ * Live chat hanya grup (15 Des 2026, permintaan pemilik: hemat Supabase). DIHAPUS: chat pribadi, Admin CS di dalam aplikasi (window.__zcCs), sapa acak otomatis, balas story, telepon/video,
+   realtime zc-private, pantau chat pribadi, notifikasi DM. Database: zusmo-hapus-private-chat.sql. Sisa kode/markup lama yang sudah tidak dipakai (disembunyikan style zc-grup-saja) masih harus dibuang.
+   Jangan dihidupkan lagi.
+
  * Sambutan bot "Selamat datang di Live Chat Zusmo, @username!" dihapus TOTAL (15 Des 2026, permintaan pemilik: pesan murni dari pengguna, boros Supabase). DIHAPUS: zcBotWelcomeLocal, zcBotBoot
    (dan pemanggilnya di zcAutoGreetSoon), ZC_BOT_WELCOME_RE (dan cabangnya di zcBotMsg), zcBotHint (teks "Ketuk /start untuk memulai."), ZC_WP_KEY, zcWelcomeLog, zcWelcomePush (dan pemanggilnya
    di onGlobalInsert), ZCW_LBL, zcwShow, tab admin "Sapaan" (#zcpTabBot, pane data-zp="botlog", nama tab botlog), RPC zc_bot_welcome_log_add dan zc_bot_welcome_log_list. Baris lama di database dihapus lewat
@@ -457,13 +461,6 @@ C. PETA SUMBER TUNGGAL (tiap fitur hanya tinggal di sini; ubah di sini)
    id ff-hub-script, (3) peta navigasi (nav map) di script utama
    (cari jwt:["cekidff", ...]).
  * Live chat: #zcChat dan script id zc-chat-script. Cek admin di server: fungsi zusmo_is_admin (zusmo-is-admin.sql).
- * Hapus chat pribadi PERMANEN (permintaan pemilik, 23 Nov 2026): satu sumber di zc-chat-script = zcAskDeleteChat (sheet konfirmasi) + zcDeleteChat
-   (RPC zc_delete_conversation, SQL zusmo-chat-hapus-chat.sql; menghapus baris private_messages kedua arah). Pintu masuk: tahan lama baris di daftar chat
-   (#zcConvList), tombol tempat sampah #zcDelChat di header chat (juga di chat Admin CS), ikon .zc-item-del di baris inbox Admin CS
-   (window.__zcCs.askDelete). Catatan/sematan/status lokal CS dibersihkan lewat window.__zcCsForget (zcai-js).
- * Admin CS (tombol headset #zcCsOpen di Live Chat) BERBEDA dari akun kzrizusmo_store. Akun Admin CS = daftar ZC_CS_USERNAMES (biella, nanaa_orikids)
-   di zc-chat-script (zcCsRole, zcCsConv, zcCsPeer, findCsUids). Pengguna biasa: tombol CS = chat dengan akun CS yang ditetapkan tetap dari id
-   pengguna, tidak muncul di daftar chat. Chat ke kzrizusmo_store = DM biasa, muncul di daftar chat (dashboard Live Chat), bukan di Admin CS.
    Akun CS: percakapan dengan non-staf hanya tampil di inbox tombol Admin CS, tidak di daftar chat. Akun kzrizusmo_store: tombol Admin CS membuka
    panel pantau hanya-baca berisi chat pengguna ke akun-akun CS (window.__zcCsMon -> openPanel(true) di zc-chat-script).
  * Mode maintenance Supabase (SEMENTARA): window.ZUSMO_SB_PAUSED diatur OTOMATIS oleh cek kesehatan di script id kz-sb-pause (script pertama di <head>; probe /auth/v1/health, status di localStorage kz_sb_health, muat ulang otomatis saat status berubah). Tidak ada flag manual lagi. Blok jaringan di kz-sb-pause, kartu maintenance (satu komponen: logo putih besar, tulisan Maintenance, tombol Kembali) dan pita "Mode tamu" dan pop up kzSbMaintModal (keduanya tidak tampil di 5 halaman utama: #home, #leaderboardTab, #progressTab, #communityTab, #developerTab) di script id kz-sb-maint sebelum </body>, guard kecil di zauShowGate, zauBootstrapWebsiteGate, start(), prmSyncScore, claim(), askCode, apOpenPasswordModal, kzRedeemFetch, vip_keys_idx fetch.
@@ -516,7 +513,7 @@ D. CHECKLIST SEBELUM MENGIRIM HASIL
 ##########################################################################
 -->
 <html lang="id"><head>
-<meta name="kz-build" content="jastip-v4-20261215-tanpa-sambutan">
+<meta name="kz-build" content="jastip-v4-20261215-statusbar">
 <style id="kz-enter-css">#zauGate.zau-leaving{opacity:0!important;transform:scale(1.03);pointer-events:none;transition:opacity .32s ease,transform .32s ease}@keyframes kzEnterRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}html.kz-enter #home>.hdp,html.kz-enter #home>.hm-section-lbl,html.kz-enter #home>.hm-spot,html.kz-enter #home>.hmg,html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu,html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation:kzEnterRise .46s var(--ease-out) both}html.kz-enter #home>.hm-section-lbl{animation-delay:.06s}html.kz-enter #home>.hm-spot{animation-delay:.1s}html.kz-enter #home>.hmg{animation-delay:.16s}html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu{animation-delay:.22s}html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation-delay:.28s}@media (prefers-reduced-motion:reduce){.page.active,.page.active:has(>.zo-fab)>*:not(.zo-fab){animation:none!important}#zauGate.zau-leaving{transition:none}html.kz-enter #home>*{animation:none!important}}</style>
 <script id="kz-sb-pause">
 /* ===== MODE TAMU OTOMATIS SUPABASE (cek kesehatan) =====
@@ -14716,7 +14713,7 @@ async function loadUnreadSummary(){
  if(g.last_read_at){var tt=Date.parse(g.last_read_at);if(!isNaN(tt)&&(!S.gSeen||isNaN(Date.parse(S.gSeen))||tt>Date.parse(S.gSeen))){S.gSeen=g.last_read_at;try{localStorage.setItem(zcSeenKey(),S.gSeen);}catch(e){}}}
  if(groupViewing()&&S.gUnreadN>0&&typeof gList!=='undefined'&&gList.items.length)markGroupSeen();
  var map={},missing=[];
- (d.private||[]).forEach(function(p){var id=String(p&&p.peer_id||'');if(UUID_RE.test(id))map[id]=Math.max(0,parseInt(p.unread,10)||0);});
+ [].forEach(function(p){var id=String(p&&p.peer_id||'');if(UUID_RE.test(id))map[id]=Math.max(0,parseInt(p.unread,10)||0);});
  Object.keys(map).forEach(function(id){if(map[id]>0&&!S.convs[id]){S.convs[id]={peer_id:id,last_content:'',last_at:null,last_sender:null,unread:0};missing.push(id);}});
  Object.keys(S.convs).forEach(function(k){
    var viewing=S.peer===k&&S.tab==='private'&&pageActive()&&!document.hidden;
@@ -15222,42 +15219,8 @@ function zcBotHidden(m){try{return !!m&&S.me&&String(m.sender_id)===String(S.me.
 /* Sapa acak: tiap pengguna masuk, kirim template sapaan ke 3 pengguna acak lewat chat PRIBADI (bukan grup).
    Tidak mengulang ke akun yang sama (dicatat lokal), pengirim tidak melihat pesannya (penanda tak terlihat), penerima melihatnya dari bot. */
 var ZC_GREET_TPL=['Hai boleh kenalan','Halo salam kenal dari zusmo','Main free fire bareng yuk','Woilah, lagi online juga ya?','Halo, boleh kenalan?','Yuk mabar free fire bareng'];
-async function zcGreetRandom(n){
- if(!S.sb||!S.me||!UUID_RE.test(String(S.me.id||'')))return 0;
- var key='zcGreeted:'+S.me.id,done={};
- try{done=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){done={};}
- var r=await S.sb.from('chat_profiles').select('user_id,username,is_admin,blacklisted').order('last_seen',{ascending:false}).limit(300);
- if(r.error)r=await S.sb.from('chat_profiles').select('user_id,username,is_admin').limit(300);
- if(r.error||!r.data)return 0;
- var pool=r.data.filter(function(p){
-  var id=String(p.user_id||'');
-  return UUID_RE.test(id)&&id!==String(S.me.id)&&id!==ZC_BOT_ID&&!done[id]&&!p.blacklisted&&p.username&&!isOwnerName(p.username);
- });
- for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=pool[i];pool[i]=pool[j];pool[j]=t;}
- var sent=0;
- for(var k=0;k<pool.length&&sent<n;k++){
-  var id=String(pool[k].user_id),txt=ZC_GREET_TPL[Math.floor(Math.random()*ZC_GREET_TPL.length)]+ZC_BOT_MARK;
-  try{
-   var q=await S.sb.rpc('zc_send_private',{p_receiver:id,p_content:txt});
-   if(!q.error){var d=one(q.data);if(!d||!d.blocked){done[id]=Date.now();sent++;}}
-   else console.warn('[zc-chat] sapa acak gagal:',q.error);
-  }catch(e){}
-  await new Promise(function(ok){setTimeout(ok,700+Math.floor(Math.random()*900));});
- }
- try{localStorage.setItem(key,JSON.stringify(done));}catch(e){}
- return sent;
-}
-function zcAutoGreetSoon(){
- try{zcLcvLoad();}catch(e){}
- try{
-  if(!S.me||S.me.is_admin||S.me.blacklisted||!S.me.username||iAmOwner()||isOwnerName(S.me.username))return;
-  var k='zcGreet:'+S.me.id;
-  try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
-  setTimeout(async function(){
-   try{await zcGreetRandom(5);}catch(e){console.warn('[zc-chat] sapa acak:',e);}
-  },5000+Math.floor(Math.random()*7000));
- }catch(e){}
-}
+async function zcGreetRandom(){return 0;}
+function zcAutoGreetSoon(){try{zcLcvLoad();}catch(e){}}
 function zcVioDur(min){return min>=60?(min/60)+' jam':min+' menit';}
 function zcVioLocalMin(){var a=[],now=Date.now();try{a=JSON.parse(localStorage.getItem('zcVioLog')||'[]');}catch(e){}a=(Array.isArray(a)?a:[]).filter(function(t){return now-t<864e5;});a.push(now);try{localStorage.setItem('zcVioLog',JSON.stringify(a.slice(-20)));}catch(e){}return ZC_VIO_LADDER[Math.min(a.length,ZC_VIO_LADDER.length)-1];}
 async function zcVioPunish(scope,id,code){
@@ -15269,7 +15232,7 @@ async function zcVioPunish(scope,id,code){
  }catch(e){console.warn('[zc-chat] zc_report_violation:',e);}
  if(!out.until){
   /* cadangan tanpa SQL: hapus lewat tabel; bisu hanya berlaku lokal sampai SQL dijalankan */
-  if(id!=null){try{var tbl=scope==='global'?'chat_messages':'private_messages',col=scope==='global'?'user_id':'sender_id';var u=await S.sb.from(tbl).update({deleted_at:new Date().toISOString()}).eq('id',id).eq(col,S.me.id).select('id');if(!u.error&&u.data&&u.data.length)out.deleted=true;}catch(e){}}
+  if(id!=null){try{var tbl='chat_messages',col='user_id';var u=await S.sb.from(tbl).update({deleted_at:new Date().toISOString()}).eq('id',id).eq(col,S.me.id).select('id');if(!u.error&&u.data&&u.data.length)out.deleted=true;}catch(e){}}
   out.min=zcVioLocalMin();out.until=new Date(Date.now()+out.min*60000).toISOString();out.local=true;
  }
  S.me.muted_until=out.until;try{setComposerState();}catch(e){}
@@ -15285,10 +15248,6 @@ async function zcViolate(scope,why,peer){
    var r=await insertVariants('chat_messages',[{user_id:uid,username:uname,content:content},{user_id:uid,content:content},{user_id:uid,username:uname,message:content},{user_id:uid,message:content}]);
    if(r&&!r.error)row=r.data;
    else{var rp=await S.sb.rpc('zc_send_global',{p_content:content});if(!rp.error){var d=one(rp.data);if(d&&d.id&&!d.blocked)row=d;}}
-  }else{
-   var rq=await S.sb.rpc('zc_send_private',{p_receiver:peer,p_content:content});
-   if(!rq.error){var d2=one(rq.data);if(d2&&d2.id&&!d2.blocked)row=d2;}
-   else{var r2=await insertVariants('private_messages',[{sender_id:uid,receiver_id:peer,content:content},{sender_id:uid,receiver_id:peer,message:content}]);if(r2&&!r2.error)row=r2.data;}
   }
  }catch(e){console.warn('[zc-chat] kirim penanda pelanggaran:',e);}
  var pun=await zcVioPunish(scope==='group'?'global':'private',row&&row.id!=null?row.id:null,code);
@@ -15416,7 +15375,7 @@ async function zcDeleteOwn(m,list){
   var r=await S.sb.rpc('zc_delete_own_message',{p_scope:scope,p_message_id:String(m.id)});
   if(!r.error&&r.data!==false)ok=true;
   else{
-   var tbl=scope==='global'?'chat_messages':'private_messages',col=scope==='global'?'user_id':'sender_id';
+   var tbl='chat_messages',col='user_id';
    var u=await S.sb.from(tbl).update({deleted_at:now}).eq('id',m.id).eq(col,S.me.id).select('id');
    if(!u.error&&u.data&&u.data.length)ok=true;
   }
@@ -15426,35 +15385,8 @@ async function zcDeleteOwn(m,list){
 }
 function zcCloseMsgMenu(){var o=document.getElementById('zcMsgMenu');if(o)o.remove();}
 /* ===== Hapus chat pribadi PERMANEN (daftar chat, header chat, inbox Admin CS). SQL: zusmo-chat-hapus-chat.sql (zc_delete_conversation) ===== */
-async function zcDeleteChat(peer){
- var me=S.me&&S.me.id;if(!me||!UUID_RE.test(String(peer))||peer===me)return false;
- var ok=false;
- try{
-  var r=await S.sb.rpc('zc_delete_conversation',{p_peer:peer});
-  if(!r.error)ok=true;
-  else if(missingBackend(r.error)){
-   var a=await S.sb.from('private_messages').delete().eq('sender_id',me).eq('receiver_id',peer).select('id');
-   var b=await S.sb.from('private_messages').delete().eq('sender_id',peer).eq('receiver_id',me).select('id');
-   if(!a.error&&!b.error&&((a.data||[]).length+(b.data||[]).length)>0)ok=true;
-  }else{flash(friendly(r.error));return false;}
- }catch(e){flash(friendly(e));return false;}
- if(!ok){flash('Hapus permanen belum aktif di server. Jalankan zusmo-chat-hapus-chat.sql di Supabase.');return false;}
- delete S.convs[peer];
- try{if(window.__zcCsForget)window.__zcCsForget(peer);}catch(e){}
- if(S.peer===peer)closeThread();
- renderConvs();renderBadges();try{zcCsSync();}catch(e){}try{loadUnreadSummary();}catch(e){}
- flash('Chat dihapus permanen.');return true;
-}
-function zcAskDeleteChat(peer){
- if(!S.ready||!S.me||!UUID_RE.test(String(peer))||peer===S.me.id)return;
- zcCloseMsgMenu();
- var p=S.profiles[peer]||{},nm=(p.display_name&&String(p.display_name).trim())||p.username||'pengguna',c=S.convs[peer]||{},cs=zcCsRole()!=='user'&&zcCsConv(peer);
- var sh=zcSheet(true);
- sh.appendChild(el('div','zc-ed-t','Hapus chat dengan '+nm+'?'));
- sh.appendChild(el('div','zc-ed-hint',(cs?'Seluruh chat pelanggan ini':'Seluruh isi chat ini')+' dihapus permanen dari server, termasuk di sisi lawan chat. Tidak bisa dikembalikan.'+(cs&&c.pers?' Chat ini juga berisi DM pribadi, semuanya ikut terhapus.':'')));
- var db=zcBtn('fa-regular fa-trash-can','Hapus permanen','zc-mm-del',async function(){db.disabled=true;zcCloseMsgMenu();await zcDeleteChat(peer);});
- sh.appendChild(db);sh.appendChild(zcBtn('fa-solid fa-xmark','Batal','zc-mm-cancel',zcCloseMsgMenu));
-}
+async function zcDeleteChat(){return false;}
+function zcAskDeleteChat(){}
 /* ===== v7: Edit pesan sendiri + Lapor pesan + antrean laporan admin ===== */
 var ZC_ED_MARK='\u2063\u2063',ZC_ED_MS=300000,zcReported={};
 var ZC_REP_WHY=[['spam','Spam atau promosi','fa-solid fa-bullhorn'],['penipuan','Penipuan','fa-solid fa-user-secret'],['pelecehan','Pelecehan atau kata kasar','fa-solid fa-face-angry'],['tidak_pantas','Konten tidak pantas','fa-solid fa-ban'],['lainnya','Lainnya','fa-regular fa-circle-question']];
@@ -15500,7 +15432,7 @@ async function zcEditSave(m,list,txt){
   var r=await S.sb.rpc('zc_edit_own_message',{p_scope:scope,p_message_id:String(m.id),p_content:raw});
   if(!r.error){if(r.data===true)ok=true;else late=true;}
   else{
-   var tbl=scope==='global'?'chat_messages':'private_messages',col=scope==='global'?'user_id':'sender_id',cols=['content','message'];
+   var tbl='chat_messages',col='user_id',cols=['content','message'];
    for(var i=0;i<cols.length&&!ok;i++){var p={};p[cols[i]]=raw;var u=await S.sb.from(tbl).update(p).eq('id',m.id).eq(col,S.me.id).is('deleted_at',null).select('id');if(!u.error&&u.data&&u.data.length)ok=true;}
   }
  }catch(e){}
@@ -15657,13 +15589,6 @@ async function zcReact(list,m,emoji){
    if(r&&!r.error)row=r.data;
    else{var rp=await S.sb.rpc('zc_send_global',{p_content:content});if(rp.error){flash(friendly(r&&r.error?r.error:rp.error));return;}var d=one(rp.data);if(d&&d.blocked){flash('Reaksi ditolak.');return;}row=(d&&d.id)?d:null;}
    if(row)gList.add(fillName({id:row.id,user_id:row.user_id||uid,username:row.username||uname,content:row.content!=null?row.content:(row.message!=null?row.message:content),created_at:row.created_at||new Date().toISOString(),deleted_at:row.deleted_at||null,is_admin:row.is_admin!==undefined?row.is_admin:!!S.me.is_admin}),false);
-   else{S.resyncAt=0;resync();}
-  }else{
-   var peer=S.peer;if(!peer||!UUID_RE.test(peer))return;
-   var rq=await S.sb.rpc('zc_send_private',{p_receiver:peer,p_content:content}),row2=null;
-   if(!rq.error){var d2=one(rq.data);if(d2&&d2.blocked){flash('Reaksi ditolak.');return;}row2=(d2&&d2.id)?d2:null;}
-   else{var r3=await insertVariants('private_messages',[{sender_id:uid,receiver_id:peer,content:content},{sender_id:uid,receiver_id:peer,message:content}]);if(r3.error){flash(friendly(r3.error));return;}row2=r3.data;}
-   if(row2){if(row2.content==null&&row2.message!=null)row2.content=row2.message;if(!row2.sender_id)row2.sender_id=uid;if(!row2.receiver_id)row2.receiver_id=peer;if(!row2.created_at)row2.created_at=new Date().toISOString();onPmInsert(row2);}
    else{S.resyncAt=0;resync();}
   }
  }catch(e){console.error('[zc-chat] reaksi:',e);flash(friendly(e));}
@@ -16201,43 +16126,9 @@ function renderOwnerRow(){
  row.classList.toggle('unread',!!un);
 }
 function renderConvs(){
- zcCsPurge();
  try{zdSync();}catch(e){console.warn('[zc-disc]',e);}
  renderGroupRow();zcRenderExtraGroups();renderOwnerRow();
- var box=$('zcConvList');box.textContent='';
- if(S.filter==='group')return;
- var q=(S.usersQ||'').toLowerCase();
- var arr=Object.keys(S.convs).filter(function(k){return zcInPersonal(k);}).map(function(k){return S.convs[k];}).sort(function(a,b){return Date.parse(b.last_at||0)-Date.parse(a.last_at||0);});
- if(S.filter==='unread')arr=arr.filter(function(c){return c.unread>0;});
- if(q)arr=arr.filter(function(c){var p=S.profiles[c.peer_id]||{};return String(p.username||'').toLowerCase().indexOf(q)!==-1||String(c.last_content||'').toLowerCase().indexOf(q)!==-1;});
- if(!arr.length){
-   var gHidden=$('zcGroupItem').hidden&&(!$('zcOwnerItem')||$('zcOwnerItem').hidden);
-   if(q){if(gHidden)box.appendChild(el('div','zc-empty','Tidak ada chat yang cocok.'));}
-   else if(S.filter==='unread'){if(gHidden)box.appendChild(el('div','zc-empty',S.unreadErr?'Status baca belum bisa dimuat. Periksa koneksi lalu buka ulang daftar chat.':(S.unreadLoading&&S.unreadRpc===null?'Memuat status baca…':'Tidak ada pesan yang belum dibaca.')));}
-   else box.appendChild(el('div','zc-empty','Belum ada chat pribadi.\nCari username temanmu lalu mulai ngobrol.'));
-   return;
- }
- arr.forEach(function(c){
-   var p=S.profiles[c.peer_id]||{id:c.peer_id,username:'Pengguna'};
-   var row=el('button','zc-item'+(c.unread?' unread':''));row.type='button';
-   var wrap=el('span','zc-av-wrap');wrap.appendChild(avatar(p.id,p.username));if(S.online[c.peer_id])wrap.appendChild(el('span','zc-av-on'));row.appendChild(wrap);
-   var body=el('div','zc-item-body'),top=el('div','zc-item-top');
-   var _cdn=zcShowFor(c.peer_id,'name')&&p.display_name&&String(p.display_name).trim(),_cn=el('span','zc-item-name',_cdn||p.username);ncApply(_cn,p.id||c.peer_id,'');top.appendChild(_cn);
-   top.appendChild(el('span','zc-item-time',listTime(c.last_at)));
-   body.appendChild(top);
-   var bot=el('div','zc-item-bot'),sub=el('span','zc-item-sub');
-   if(c.last_sender&&S.me&&c.last_sender===S.me.id)sub.appendChild(el('i','fa-solid fa-check zc-tick'));
-   sub.appendChild(document.createTextNode(c.last_content||''));
-   bot.appendChild(sub);
-   if(c.unread)bot.appendChild(el('span','zc-unread-badge',c.unread>99?'99+':String(c.unread)));
-   body.appendChild(bot);row.appendChild(body);
-   var tm=0,held=false;
-   row.addEventListener('pointerdown',function(){held=false;clearTimeout(tm);tm=setTimeout(function(){held=true;zcAskDeleteChat(c.peer_id);},650);});
-   ['pointerup','pointerleave','pointercancel'].forEach(function(ev){row.addEventListener(ev,function(){clearTimeout(tm);});});
-   row.addEventListener('contextmenu',function(e){e.preventDefault();});
-   row.addEventListener('click',function(){if(held){held=false;return;}openThread(c.peer_id);});
-   box.appendChild(row);
- });
+ var box=$('zcConvList');if(box)box.textContent='';
 }
 function renderBadges(){
  zcCsPurge();
@@ -16265,38 +16156,7 @@ async function ensureProfiles(ids){
    S.profiles[p.user_id]=Object.assign(S.profiles[p.user_id]||{},o);
  });
 }
-async function loadConvs(){
- /* Ambil pesan privat milik saya lewat 2 query eq() terpisah (aman dari cast UUID legacy
-    dan tidak menarik pesan orang lain). */
- var uid=String(S.me&&S.me.id||'');
- if(!UUID_RE.test(uid))throw new Error('Sesi pengguna tidak valid.');
- var qs=await Promise.all([
-   S.sb.from('private_messages').select('*').eq('sender_id',uid).order('created_at',{ascending:false}).limit(200),
-   S.sb.from('private_messages').select('*').eq('receiver_id',uid).order('created_at',{ascending:false}).limit(200)
- ]);
- if(qs[0].error&&qs[1].error)throw qs[0].error;
- var all=(qs[0].data||[]).concat(qs[1].data||[]),seenId={},next={};
- all.forEach(function(m){
-   if(seenId[m.id])return;seenId[m.id]=1;
-   if(zcBotHidden(m))return;
-   var sender=String(m.sender_id||''),receiver=String(m.receiver_id||'');
-   if(!UUID_RE.test(sender)||!UUID_RE.test(receiver))return;
-   if(sender!==uid&&receiver!==uid)return;
-   var peer=sender===uid?receiver:sender;
-   if(peer===uid)return;
-   var c=next[peer];
-   if(!c)c=next[peer]={peer_id:peer,last_content:'',last_at:null,last_sender:null,unread:0};
-   if(!zcRxIs(m)&&(!c.last_at||Date.parse(m.created_at||0)>Date.parse(c.last_at||0))){
-     c.last_content=txtOf(m);c.last_at=m.created_at;c.last_sender=sender;
-   }
-   if(receiver===uid&&m.read_at==null&&!m.deleted_at&&!zcRxIs(m))c.unread++;
-   if(zcCsRole()==='owner')zcCsFlag(c,m,uid);
- });
- S.convs=next;
- await ensureProfiles(Object.keys(next));
- renderConvs();renderBadges();
- try{await loadUnreadSummary();}catch(e){console.warn('[zc-chat] unread summary',e);}
-}
+async function loadConvs(){S.convs={};renderConvs();renderBadges();try{await loadUnreadSummary();}catch(e){console.warn('[zc-chat] unread summary',e);}}
 
 async function zcDropGrpRows(rows){
  try{var ids=rows.map(function(m){return m.id;}).filter(function(x){return x!=null;});if(!ids.length)return rows;var r=await S.sb.from('chat_messages').select('id').in('id',ids).not('grp','is',null);if(r.error||!r.data||!r.data.length)return rows;var bad={};r.data.forEach(function(x){bad[x.id]=1;});return rows.filter(function(m){return !bad[m.id];});}catch(e){return rows;}
@@ -16336,39 +16196,18 @@ async function fetchGlobal(before,lim){
  return {rows:rows,more:(rr.data||[]).length>=PAGE};
 }
 
-async function fetchThread(peer,before){
- peer=String(peer||'');
- if(!UUID_RE.test(peer))throw new Error('ID pengguna tidak valid untuk Live Chat.');
- var r=await S.sb.rpc('zc_fetch_thread',{p_peer:peer,p_before:before||null,p_limit:PAGE});
- if(!r.error)return {rows:(r.data||[]).filter(function(m){return !zcBotHidden(m);}),more:(r.data||[]).length>=PAGE};
- console.warn('[zc-chat] zc_fetch_thread gagal, fallback tabel:',r.error);
- var uid=String(S.me&&S.me.id||'');
- if(!UUID_RE.test(uid))throw new Error('Sesi pengguna tidak valid.');
- function side(a,b){
-   var q=S.sb.from('private_messages').select('*').eq('sender_id',a).eq('receiver_id',b);
-   if(before)q=q.lt('created_at',before);
-   return q.order('created_at',{ascending:false}).limit(PAGE);
- }
- var qs=await Promise.all([side(uid,peer),side(peer,uid)]);
- if(qs[0].error&&qs[1].error)throw qs[0].error;
- var rows=(qs[0].data||[]).concat(qs[1].data||[]);
- rows.sort(function(a,b){return Date.parse(b.created_at)-Date.parse(a.created_at);});
- var more=rows.length>=PAGE;
- rows=rows.slice(0,PAGE).reverse().filter(function(m){return !zcBotHidden(m);});
- return {rows:rows,more:more};
-}
+async function fetchThread(){return {rows:[],more:false};}
 
 async function loadOlderGlobal(){if(!gList.items.length||gList.loading)return;gList.loading=true;try{var g=await fetchGlobal(gList.items[0].created_at);gList.merge(g.rows);gList.more=g.more;gList.render(false,true);}catch(e){flash(friendly(e));}gList.loading=false;}
 async function loadOlderThread(){if(!S.peer||!pList.items.length||pList.loading)return;pList.loading=true;var peer=S.peer;try{var t=await fetchThread(peer,pList.items[0].created_at);if(S.peer===peer){pList.merge(t.rows);pList.more=t.more;pList.render(false,true);}}catch(e){flash(friendly(e));}pList.loading=false;}
 async function resync(){if(!S.ready||Date.now()-S.resyncAt<3000)return;S.resyncAt=Date.now();try{var g=await fetchGlobal(null,PAGE);if(gList.items.length&&g.rows.length>=PAGE&&!g.rows.some(function(r){return gList.ids[r.id];})){gList.reset();gList.more=true;}var _pr=gList.prune(g.rows);if(gList.merge(g.rows)||_pr)gList.render(false);await loadConvs();if(S.peer){var peer=S.peer,t=await fetchThread(peer,null);if(S.peer===peer&&pList.merge(t.rows))pList.render(false);}}catch(e){console.warn('[zc-chat] resync',e);}}
 
 
-async function markDelivered(m){if(!m||!S.me||m.receiver_id!==S.me.id||m.delivered_at)return;try{var r=await S.sb.from('private_messages').update({delivered_at:new Date().toISOString()}).eq('id',m.id).eq('receiver_id',S.me.id).is('delivered_at',null).select('*').maybeSingle();if(!r.error&&r.data)onPmUpdate(r.data);else if(r.error&&!/delivered_at/i.test(r.error.message||''))console.warn('[zc-chat] markDelivered:',r.error);}catch(e){}}
+async function markDelivered(){}
 function subscribeAll(){
  if(S.subscribed)return;S.subscribed=true;
  var sb=S.sb,uid=S.me.id;
  function reg(c){S.chs.push(c);return c;}
- reg(sb.channel('zc-private-'+uid)).on('postgres_changes',{event:'INSERT',schema:'public',table:'private_messages'},function(p){if(p.new.sender_id===uid||p.new.receiver_id===uid)onPmInsert(p.new);}).on('postgres_changes',{event:'UPDATE',schema:'public',table:'private_messages'},function(p){if(p.new.sender_id===uid||p.new.receiver_id===uid)onPmUpdate(p.new);}).subscribe(trackStatus('private'));
  if(!liveWanted())S.seen.global=true; /* susul pesan saat chat pertama dibuka */
   syncLive();
 }
@@ -16408,24 +16247,14 @@ function onPresenceNow(){if(!S.pres)return;var st=S.pres.presenceState(),on={};O
 function onGlobalInsert(m){try{zcXpLive(m);}catch(e){}if(!m||!m.id||gList.ids[m.id])return;if((m.grp||'community')!==zcCurGrp())return;if(m.content==null&&m.message!=null)m.content=m.message;var done=function(){if(!S.me||gList.ids[m.id])return;fillName(m);var mine=String(m.user_id)===String(S.me.id),wasView=groupViewing(),added=gList.add(m,m.user_id===S.me.id);if(added&&!mine&&!m.deleted_at&&!isPinMarker(m)&&!wasView&&onceFor(S.gCounted,m.id)){if(S.unreadRpc!==false){S.gUnreadN=(S.gUnreadN||0)+1;S.unreadMut++;scheduleUnread(1500);}renderGroupRow();renderBadges();}};ensureProfiles([m.user_id]).then(done,done);}
 function onGlobalUpdate(m){if(!m||!m.id)return;if(m.content==null){if(m.message!=null)m.content=m.message;else delete m.content;}gList.patch(m);if(m.deleted_at)scheduleUnread(600);}
 function onGlobalDelete(m){if(!m||m.id==null)return;gList.remove(m.id);scheduleUnread(600);}
-function onPmInsert(m){if(!m||!m.id||zcBotHidden(m))return;if(zcCsIn(m))return;var mine=m.sender_id===S.me.id,peer=mine?m.receiver_id:m.sender_id;if(!mine)markDelivered(m);if(!mine&&(iAmCs()||iAmOwner())&&(iAmOwner()?(zcCsMarked(m)&&!isStaffUid(peer)):zcCsConv(peer))&&!m.deleted_at&&!zcRxIs(m)&&!isPinMarker(m)){try{if(window.__zcCsNotify)window.__zcCsNotify(m);}catch(e){}}if(S.peer===peer&&pList.ids[m.id])return;var c=S.convs[peer]||(S.convs[peer]={peer_id:peer,unread:0});var _rx=zcRxIs(m);if(iAmOwner())zcCsFlag(c,m,S.me.id);if(!_rx&&(!c.last_at||Date.parse(m.created_at)>=Date.parse(c.last_at))){c.last_content=txtOf(m);c.last_at=m.created_at;c.last_sender=m.sender_id;}if(S.peer===peer)pList.add(m,mine);if(!mine){var viewing=S.peer===peer&&S.tab==='private'&&pageActive()&&!document.hidden;if(viewing)markRead(peer);else if(!_rx&&!m.deleted_at&&onceFor(S.pmCounted,m.id)){c.unread=(c.unread||0)+1;S.unreadMut++;scheduleUnread(1500);}}ensureProfiles([peer]).then(function(){renderConvs();if(S.peer===peer)renderPeerHead();});renderConvs();renderBadges();if(S.peer===peer)setComposerState();}
-function onPmUpdate(m){try{zcCsIn(m,true);}catch(e){}if(m&&S.me&&String(m.receiver_id)===String(S.me.id)&&(m.read_at!=null||m.deleted_at))scheduleUnread(400);if(m&&m.id&&S.peer&&(m.sender_id===S.me.id||m.receiver_id===S.me.id)){if(m.content==null){if(m.message!=null)m.content=m.message;else delete m.content;}pList.patch(m);}}
+function onPmInsert(){}
+function onPmUpdate(){}
 function touch(){if(!S.sb||!S.ready)return;try{S.sb.rpc('zc_touch').then(function(){},function(){});}catch(e){}}
-async function markRead(peer){
- var c=S.convs[peer];if(c)c.unread=0;renderBadges();
- if(!S.sb||!S.me||!UUID_RE.test(peer))return;
- try{
-   if(!S.noMarkPriv){var r0=await S.sb.rpc('zc_mark_private_read',{p_peer:peer});if(!r0.error){S.unreadMut++;return;}if(isMissingFn(r0.error))S.noMarkPriv=true;else console.warn('[zc-chat] zc_mark_private_read:',r0.error);}
-   var r=await S.sb.rpc('zc_mark_read',{p_peer:peer});
-   if(!r.error)return;
-   var u=await S.sb.from('private_messages').update({read_at:new Date().toISOString()}).eq('receiver_id',S.me.id).eq('sender_id',peer).is('read_at',null);
-   if(u.error)console.warn('[zc-chat] markRead:',u.error);
- }catch(e){console.warn('[zc-chat] markRead',e);}
-}
+async function markRead(){}
 var THH={};
 function paintThreadHint(){var el=$('zcThreadHint');if(el){el.textContent='';el.hidden=true;}}
 function renderPeerHead(){var p=S.profiles[S.peer]||{id:S.peer,username:'Pengguna'};setAv($('zcPeerAv'),p.id,p.username);var _pdn=zcShowFor(p.id||S.peer,'name')&&p.display_name&&String(p.display_name).trim(),_pn=$('zcPeerName');_pn.textContent=_pdn||p.username;if(_pdn||zcLookId(p))ncApply(_pn,p.id||S.peer,'');else{_pn.removeAttribute('data-zc-nc');if(window.ZUSMO_PAINT_NAME)window.ZUSMO_PAINT_NAME(_pn,'');}$('zcPeerSub').textContent=typingLabel('private',S.peer)||(S.online[S.peer]?'Online':(p.last_seen?'Terakhir aktif '+ago(p.last_seen):''));try{if(typeof zcCsRole==='function'&&(zcCsRole()==='cs'||zcCsRole()==='owner')&&zcCsConv(S.peer)){var _cs=$('zcPeerSub');if(_cs&&_cs.textContent.indexOf('Admin CS')!==0)_cs.textContent='Admin CS \u00b7 '+(_cs.textContent||'pesan dari pengguna');}}catch(e){}try{paintThreadHint();}catch(e){}try{var _bn=$('zcCsBanner'),_isCs=(typeof zcCsRole==='function'&&(zcCsRole()==='cs'||zcCsRole()==='owner')&&zcCsConv(S.peer));if(_bn){_bn.hidden=!_isCs;_bn.dataset.peer=S.peer||'';_bn.dataset.un=p.username||'';var _sp=_bn.querySelector('.zc-cs-bn-t');if(_isCs&&_sp)_sp.textContent='Chat Admin CS dengan @'+(p.username||'pengguna')+' \u00b7 bukan chat pribadi';}var _tv=$('zcThreadView');if(_tv)_tv.classList.toggle('zc-cs-thread',!!_isCs);if(_isCs&&window.__zcCsBannerUi)window.__zcCsBannerUi();}catch(e){}}
-async function openThread(peer){if(!S.ready||!UUID_RE.test(peer)||peer===S.me.id)return;var p=S.profiles[peer];if(p&&p.blacklisted){flash('Pengguna ini sedang diblacklist dan tidak dapat diajak chat.');return;}S.peer=peer;if(S.tab!=='private')setTab('private',true);pList.reset();showThreadView(true);renderPeerHead();setComposerState();Promise.all([loadRelation(peer),(S.owner&&S.owner.uid)?null:findOwnerUid().catch(function(){})]).then(function(){if(S.peer===peer)setComposerState();});try{await ensureProfiles([peer]);if(S.peer!==peer)return;if(S.profiles[peer]&&S.profiles[peer].blacklisted){S.peer=null;showThreadView(false);flash('Pengguna ini sedang diblacklist dan tidak dapat diajak chat.');return;}renderPeerHead();var t=await fetchThread(peer,null);if(S.peer!==peer)return;pList.merge(t.rows);pList.more=t.more;pList.render(true);markRead(peer);setComposerState();}catch(e){flash(friendly(e));}}
+async function openThread(){flash('Chat pribadi sudah ditiadakan. Yuk ngobrol di grup.');}
 function closeThread(){S.peer=null;showThreadView(false);try{if(window.__zcCsBack)window.__zcCsBack();}catch(e){}pList.reset();loadConvs().catch(function(){});}
 function showThreadView(on){if(on){S.tab='private';showView('thread');}else{S.tab='list';showView('list');}}
 function normalizeSend(v){return String(v||'').replace(/\r\n?/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();}
@@ -16544,42 +16373,7 @@ document.addEventListener('keydown',function(e){
 },true);
 (function(){var n=0;(function w(){try{if(zcCmdInit())return;}catch(e){}if(++n<60)setTimeout(w,500);})();})();
 
-async function sendThread(){
- var ta=$('zcThreadIn'),txt=normalizeSend(ta.value),peer=S.peer;
- if(!S.ready||!S.me||!S.me.username||S.me.blacklisted||!peer||!txt||S.sending||Date.now()-S.lastSend<SEND_GAP)return;
- var uid=String(S.me.id||'');
- if(!UUID_RE.test(uid)||!UUID_RE.test(peer)){flash('ID pengguna tidak valid untuk Live Chat.');return;}
- var pp=S.profiles[peer];if(pp&&pp.blacklisted){flash('Pengguna ini sedang diblacklist dan tidak dapat diajak chat.');return;}
- var _al=adminLimit();if(_al){flash(_al.msg);setComposerState();return;}
- if(clientBanned(txt)){var _why=banMsg();S.sending=true;S.lastSend=Date.now();try{await zcViolate('private',_why,peer);ta.value='';autosize(ta);clearThreadReply();}finally{S.sending=false;}return;}
- S.sending=true;S.lastSend=Date.now();
- try{
-   var row=null,storedContent=encodeReply(txt,S.replyTo&&S.replyTo.scope==='thread'?S.replyTo:null),rp=await S.sb.rpc('zc_send_private',{p_receiver:peer,p_content:storedContent});
-   if(!rp.error){
-     var d=one(rp.data);
-     if(d&&d.blocked){var md=d.moderation||{};if(md.blacklisted){flash(md.warning||'Kata terlarang tidak diizinkan.');S.me.blacklisted=true;setComposerState();return;}await zcViolate('private',md.warning||'',peer);ta.value='';autosize(ta);clearThreadReply();return;}
-     row=(d&&d.id)?d:null;
-   }else{
-     /* RPC lama bermasalah -> kirim langsung ke tabel dengan UUID auth */
-     console.warn('[zc-chat] zc_send_private gagal, insert langsung:',rp.error);
-     var r=await insertVariants('private_messages',[
-       {sender_id:uid,receiver_id:peer,content:txt},
-       {sender_id:uid,receiver_id:peer,message:txt}
-     ]);
-     if(r.error){flash(isAdminPeer(peer)&&/ikuti|follow|mutual|saling/i.test(String(r.error.message||''))?'Admin sedang menyambungkan chat. Coba kirim lagi sebentar lagi.':friendly(r.error));S.lastSend=0;return;}
-     row=r.data;
-   }
-   ta.value='';autosize(ta);clearThreadReply();
-   if(row){
-     if(row.content==null&&row.message!=null)row.content=row.message;
-     if(!row.sender_id)row.sender_id=uid;if(!row.receiver_id)row.receiver_id=peer;
-     if(!row.created_at)row.created_at=new Date().toISOString();
-     onPmInsert(row);
-   }else{S.resyncAt=0;resync();}
- }catch(e){
-   console.error('[zc-chat] sendThread:',e);flash(friendly(e));S.lastSend=0;
- }finally{S.sending=false;}
-}
+async function sendThread(){}
 function autosize(ta){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,110)+'px';}
 function bindComposer(ta,btn,fn){ta.addEventListener('input',function(){autosize(ta);});ta.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();fn();}});btn.addEventListener('click',fn);}
 /* ===== STIKER: 14 stiker (zusmo-asset/st1.png - st14.png). Disimpan sebagai pesan teks penanda, tanpa ubah database. ===== */
@@ -17685,157 +17479,7 @@ function zcCsIn(m,upd){
  try{if(window.__zcCsPush)window.__zcCsPush(m.content==null&&m.message!=null?Object.assign({},m,{content:m.message}):m,!!upd);}catch(e){}
  return true;
 }
-window.__zcCs={
- role:function(){return zcCsRole();},
- inboxLoad:async function(){
-  if(zcCsRole()==='user')throw new Error('Hanya akun Admin CS.');
-  await loadConvs();return Object.keys(S.convs).filter(zcCsConv).length;
- },
- markAllRead:async function(){
-  if(zcCsRole()==='user')return 0;var ids=Object.keys(S.convs||{}).filter(function(k){return zcCsConv(k)&&(S.convs[k].unread||0)>0;});
-  for(var i=0;i<ids.length;i++){try{await markRead(ids[i]);}catch(e){}if(S.convs[ids[i]])S.convs[ids[i]].unread=0;}
-  try{renderBadges();}catch(e){}return ids.length;
- },
- threadText:function(n){
-  try{var it=((typeof pList!=='undefined'&&pList&&pList.items)||[]).slice().sort(function(a,b){return Date.parse(a.created_at||0)-Date.parse(b.created_at||0);}).filter(function(m){return m&&!zcRxIs(m)&&!isPinMarker(m);}).slice(-(n||30));
-   var p=S.profiles[S.peer]||{},me=S.me&&String(S.me.id);
-   var h='Chat Admin CS dengan @'+(p.username||'pengguna')+'\n';
-   return h+it.map(function(m){var d=new Date(m.created_at||Date.now()),t=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);return '['+t+'] '+(String(m.sender_id)===me?'CS':'Pengguna')+': '+txtOf(m);}).join('\n');
-  }catch(e){return '';}
- },
- limitInfo:function(rows){var st=0,rp=false,i;rows=rows||[];for(i=rows.length-1;i>=0;i--){if(rows[i].mine)st++;else break;}for(i=0;i<rows.length;i++){if(!rows[i].mine){rp=true;break;}}return{streak:st,max:rp?ZC_ADMIN_MAX_AFTER_REPLY:ZC_ADMIN_MAX_FIRST};},
- oldestWait:function(sf){
-  var me=S.me&&S.me.id,best=null;
-  Object.keys(S.convs||{}).forEach(function(k){if(!zcCsConv(k))return;var c=S.convs[k];if(!c.last_sender||c.last_sender===me||!c.last_at)return;if(sf&&sf(k,c)==='selesai')return;
-   var t=Date.parse(c.last_at);if(!best||t<best.t){var p=S.profiles[k]||{};best={t:t,name:p.username||'pengguna'};}});
-  return best?{min:Math.max(0,Math.floor((Date.now()-best.t)/60000)),name:best.name}:null;
- },
- convOf:function(id){return (S.convs&&S.convs[id])||null;},
- inboxUnread:function(){var t=0;Object.keys(S.convs||{}).forEach(function(k){if(zcCsConv(k))t+=S.convs[k].unread||0;});return t;},
- peerInfo:function(m){
-  try{var id=String(m.sender_id||''),p=S.profiles[id]||{},t=String(txtOf(m)||'');
-   if(t.indexOf('[[ZC_')===0||rawContent(m).indexOf('[[ZC_')===0)t='Mengirim stiker, foto, atau video';
-   return{id:id,name:(p.display_name&&String(p.display_name).trim())||p.username||'Pengguna',text:t.slice(0,120)};
-  }catch(e){return{id:'',name:'Pengguna',text:''};}
- },
- inboxCounts:function(sf){var a=0,u=0,r=0,d=0;Object.keys(S.convs||{}).forEach(function(k){if(!zcCsConv(k))return;var c=S.convs[k];a++;if(sf&&sf(k,c)==='selesai')d++;if(c.unread)u++;if(c.last_sender&&S.me&&c.last_sender!==S.me.id)r++;});return{all:a,unread:u,unreplied:r,done:d};},
- inboxPaint:function(box,onPick,q,opt){
-  opt=opt||{};var f=opt.filter||'all',notes=opt.notes||{};
-  q=String(q||'').trim().toLowerCase();box.textContent='';
-  var arr=Object.keys(S.convs).filter(function(k){return zcCsConv(k);}).map(function(k){return S.convs[k];}).sort(function(a,b){return Date.parse(b.last_at||0)-Date.parse(a.last_at||0);});
-  if(f==='unread')arr=arr.filter(function(c){return c.unread>0;});
-  if(f==='done')arr=arr.filter(function(c){return opt.stat&&opt.stat(c.peer_id,c)==='selesai';});
-  if(f==='unreplied'){arr=arr.filter(function(c){return c.last_sender&&S.me&&c.last_sender!==S.me.id;}).sort(function(a,b){return Date.parse(a.last_at||0)-Date.parse(b.last_at||0);});}
-  if(opt.sort==='old'&&f!=='unreplied')arr=arr.slice().sort(function(a,b){return Date.parse(a.last_at||0)-Date.parse(b.last_at||0);});
-  if(opt.pin){var _pa=[],_pb=[];arr.forEach(function(c){(opt.pin(c.peer_id)?_pa:_pb).push(c);});arr=_pa.concat(_pb);}
-  if(q)arr=arr.filter(function(c){var p=S.profiles[c.peer_id]||{};return String(p.username||'').toLowerCase().indexOf(q)!==-1||String(p.display_name||'').toLowerCase().indexOf(q)!==-1||String(c.last_content||'').toLowerCase().indexOf(q)!==-1||String(notes[c.peer_id]||'').toLowerCase().indexOf(q)!==-1;});
-  if(!arr.length){box.appendChild(el('div','zc-empty',q?'Tidak ada pesan yang cocok.':(f==='unreplied'?'Semua chat sudah dibalas.':(f==='unread'?'Tidak ada pesan yang belum dibaca.':'Belum ada pesan masuk dari pengguna.'))));return 0;}
-  arr.forEach(function(c){
-   var p=S.profiles[c.peer_id]||{id:c.peer_id,username:'Pengguna'};
-   var row=el('button','zc-item'+(c.unread?' unread':''));row.type='button';
-   var wrap=el('span','zc-av-wrap');wrap.appendChild(avatar(p.id,p.username));if(S.online[c.peer_id])wrap.appendChild(el('span','zc-av-on'));row.appendChild(wrap);
-   var body=el('div','zc-item-body'),top=el('div','zc-item-top');
-   var dn=zcShowFor(c.peer_id,'name')&&p.display_name&&String(p.display_name).trim(),nm=el('span','zc-item-name',dn||p.username);ncApply(nm,p.id||c.peer_id,'');top.appendChild(nm);
-   top.appendChild(el('span','zc-item-time',listTime(c.last_at)));
-   var dl=el('span','zc-item-del');dl.setAttribute('role','button');dl.setAttribute('aria-label','Hapus chat');dl.innerHTML='<i class="fa-regular fa-trash-can" aria-hidden="true"></i>';
-   ['pointerdown','pointerup','click'].forEach(function(ev){dl.addEventListener(ev,function(e){e.stopPropagation();if(ev==='click')zcAskDeleteChat(c.peer_id);});});
-   top.appendChild(dl);body.appendChild(top);
-   if(c.last_sender&&S.me&&c.last_sender!==S.me.id&&c.last_at){var _w=Math.max(0,Math.floor((Date.now()-Date.parse(c.last_at))/60000)),_wt=_w<1?'baru saja':(_w<60?_w+' mnt':(_w<1440?Math.floor(_w/60)+' jam':Math.floor(_w/1440)+' hari')),_we=el('div','zc-item-wait','Belum dibalas \u00b7 menunggu '+_wt);if(_w>=30)_we.classList.add('late');body.appendChild(_we);}
-   if(opt.pin&&opt.pin(c.peer_id))body.appendChild(el('div','zc-item-pin','\ud83d\udccc Disematkan'));
-   var _st=opt.stat?opt.stat(c.peer_id,c):'';if(_st)body.appendChild(el('div','zc-item-stat st-'+_st,_st==='selesai'?'\u2714 Selesai':'\u23f3 Diproses'));
-   var bot=el('div','zc-item-bot'),sub=el('span','zc-item-sub');
-   if(c.last_sender&&S.me&&c.last_sender===S.me.id)sub.appendChild(el('i','fa-solid fa-check zc-tick'));
-   sub.appendChild(document.createTextNode(c.last_content||''));bot.appendChild(sub);
-   if(c.unread)bot.appendChild(el('span','zc-unread-badge',c.unread>99?'99+':String(c.unread)));
-   body.appendChild(bot);
-   if(notes[c.peer_id])body.appendChild(el('div','zc-item-note','Catatan: '+notes[c.peer_id]));
-   row.appendChild(body);
-   var tm=0,held=false;
-   row.addEventListener('pointerdown',function(){held=false;clearTimeout(tm);tm=setTimeout(function(){held=true;if(opt.onNote)opt.onNote(c.peer_id,p.username);},650);});
-   ['pointerup','pointerleave','pointercancel'].forEach(function(ev){row.addEventListener(ev,function(){clearTimeout(tm);});});
-   row.addEventListener('contextmenu',function(e){e.preventDefault();});
-   row.addEventListener('click',function(){if(held){held=false;return;}onPick(c.peer_id);});
-   box.appendChild(row);
-  });
-  return arr.length;
- },
- openPeer:function(id){return openThread(id);},
- askDelete:function(id){zcAskDeleteChat(id);},
- unread:function(){return S.csUnread||0;},
- admin:function(){return !!(S.me&&(iAmOwner()||S.me.is_admin));},
- online:function(){var o=zcCsPeer();return o?!!(S.online&&S.online[o]):null;},
- cv:function(m){return zcCsCv(m);},
- stk:function(){var a=[];for(var n=1;n<=ZC_STK_N;n++)a.push({n:n,src:zcStkSrc(n)});return a;},
- node:function(t){
-  var b=String(t||'').trim();if(b.charAt(0)!=='['||b.indexOf('[[ZC_')!==0)return null;
-  var sn=zcStkNum(b);
-  if(sn){var sx=el('div','zc-tx zc-stk-msg'),si=document.createElement('img');si.src=zcStkSrc(sn);si.alt='Stiker '+sn;si.loading='lazy';si.decoding='async';si.draggable=false;si.onerror=function(){sx.textContent='Stiker';sx.classList.remove('zc-stk-msg');};sx.appendChild(si);return{n:sx,c:'zc-bub-stk'};}
-  var iu=zcImgUrl(b);if(iu)return{n:zcImgNode(iu),c:'zc-bub-img'};
-  var vd=zcVdParse(b);if(vd)return{n:zcVdNode(vd),c:'zc-bub-vd'};
-  return null;
- },
- sendSticker:function(n,rows){return window.__zcCs.send(ZC_STK_PREFIX+n+']]',rows,true);},
- sendFile:async function(file,rows){
-  if(!file)return{err:''};
-  if(!S.ready||!S.me||!S.me.id||!S.me.username)return{err:'Masuk dulu untuk chat dengan admin.'};
-  if(S.me.blacklisted)return{err:'Akunmu sedang dibatasi dan tidak bisa mengirim pesan.'};
-  if(!/^image\//.test(file.type||''))return{err:'Hanya gambar yang bisa dikirim.'};
-  var uid=String(S.me.id||'');if(!UUID_RE.test(uid))return{err:'ID pengguna tidak valid. Silakan muat ulang halaman.'};
-  try{
-   var content,rnd=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
-   var p=await zcImgPrepare(file),path=uid+'/'+rnd+'.'+p.ext,st=zcStore(ZC_IMG_BUCKET);
-   var up=await st.upload(path,p.blob,{contentType:p.type,cacheControl:'31536000',upsert:false});if(up.error)throw up.error;
-   var pu=st.getPublicUrl(path),url=pu&&pu.data&&pu.data.publicUrl;
-   if(!url||url.indexOf('https://')!==0)throw new Error('Alamat gambar tidak valid.');
-   content=ZC_IMG_PREFIX+url+']]';
-   var gap=SEND_GAP-(Date.now()-S.lastSend);if(gap>0)await new Promise(function(r){setTimeout(r,gap+40);});
-   return await window.__zcCs.send(content,rows,true);
-  }catch(e){return{err:zcImgErr(e)};}
- },
- load:async function(){
-  await window.__zcCtx();
-  if(!S.me||!S.me.id)throw new Error('Masuk dulu untuk chat dengan admin.');
-  if(zcCsRole()!=='user')throw new Error('Ini akun admin.');
-  await findCsUids();
-  try{if(!(S.owner&&S.owner.uid))await findOwnerUid();}catch(e){}
-  var o=zcCsPeer();if(!o)throw new Error('Akun Admin CS belum ditemukan. Coba lagi sebentar.');
-  var t=await fetchThread(o,null),rows=t.rows.map(zcCsCv).filter(function(r){return !r.rx;});
-  t.rows.forEach(function(m){S.csSeen[m.id]=1;});
-  return{peer:String(o),rows:rows};
- },
- read:function(){var o=zcCsPeer();S.csUnread=0;zcCsSync();if(o)markRead(o);},
- send:async function(raw,rows,isMarker){
-  var txt=normalizeSend(raw),peer=zcCsPeer();
-  if(txt&&!isMarker&&peer&&isOwnerUid(peer))txt+=ZC_CS_MARK; /* tandai: chat lewat tombol Admin CS, bukan DM pribadi */
-  if(!peer||!S.ready||!S.me||!S.me.username)return{err:'Masuk dulu untuk chat dengan admin.'};
-  if(S.me.blacklisted)return{err:'Akunmu sedang dibatasi dan tidak bisa mengirim pesan.'};
-  if(!txt)return{err:''};
-  if(S.sending||Date.now()-S.lastSend<SEND_GAP)return{err:'Terlalu cepat, tunggu sebentar.'};
-  var me=String(S.me.id),streak=0,replied=false,i;
-  for(i=rows.length-1;i>=0;i--){if(rows[i].mine)streak++;else break;}
-  for(i=0;i<rows.length;i++){if(!rows[i].mine){replied=true;break;}}
-  if(streak>=(replied?ZC_ADMIN_MAX_AFTER_REPLY:ZC_ADMIN_MAX_FIRST))return{err:'Kamu sudah mengirim '+streak+' pesan. Tunggu admin membalas dulu sebelum mengirim pesan lagi.'};
-  if(!isMarker&&clientBanned(txt)){var why=banMsg();S.sending=true;S.lastSend=Date.now();try{await zcViolate('private',why,peer);}catch(e){}finally{S.sending=false;}return{err:why,clear:true};}
-  S.sending=true;S.lastSend=Date.now();
-  try{
-   var row=null,rp=await S.sb.rpc('zc_send_private',{p_receiver:peer,p_content:txt});
-   if(!rp.error){
-    var d=one(rp.data);
-    if(d&&d.blocked){var md=d.moderation||{};if(md.blacklisted){S.me.blacklisted=true;return{err:md.warning||'Kata terlarang tidak diizinkan.'};}await zcViolate('private',md.warning||'',peer);return{err:md.warning||'Pesan melanggar aturan.',clear:true};}
-    row=(d&&d.id)?d:null;
-   }else{
-    var r=await insertVariants('private_messages',[{sender_id:me,receiver_id:peer,content:txt},{sender_id:me,receiver_id:peer,message:txt}]);
-    if(r.error){S.lastSend=0;return{err:/ikuti|follow|mutual|saling/i.test(String(r.error.message||''))?'Admin sedang menyambungkan chat. Coba kirim lagi sebentar lagi.':friendly(r.error)};}
-    row=r.data;
-   }
-   if(row){if(row.content==null&&row.message!=null)row.content=row.message;if(!row.sender_id)row.sender_id=me;if(!row.receiver_id)row.receiver_id=peer;if(!row.created_at)row.created_at=new Date().toISOString();S.csSeen[row.id]=1;return{row:zcCsCv(row)};}
-   return{row:null};
-  }catch(e){S.lastSend=0;return{err:friendly(e)};}
-  finally{S.sending=false;}
- }
-};
 window.__zcOpenUser=function(uid){if(typeof showPage==='function')showPage('zcChat');setTimeout(function(){try{openProfile(uid);}catch(e){}},260);};
-window.__zcOpenChat=function(uid){if(typeof showPage==='function')showPage('zcChat');var go=function(){try{if(S.ready)openThread(uid);else start().then(function(){openThread(uid);});}catch(e){}};setTimeout(go,260);};
  window.__zcOpenGroup=function(){var __zoCur=document.querySelector('.page.active');window.__zcGroupBackTo=(__zoCur&&__zoCur.id&&__zoCur.id!=='zcChat')?__zoCur.id:null;if(typeof showPage==='function')showPage('zcChat');var go=function(){try{if(zcCurGrp()!=='community')zcGrpBackToCommunity();setTab('global');}catch(e){}};setTimeout(function(){try{if(S.ready)go();else start().then(go);}catch(e){}},260);};
 /* ===== Link pesan saluran (ala WhatsApp): ?saluran=<kunci>&pesan=<id> membuka saluran lalu melompat ke pesan ===== */
 function zcMsgLink(m,no){
@@ -19907,19 +19551,7 @@ function zstPaint(){
   .sort(function(a,b){return (zstOfficial(b.u)-zstOfficial(a.u))||(b.n-a.n)||(b.t-a.t);}).forEach(function(o){item(o.u,zstName(o.u),o.l,false);});
 }
 function zstQuoteLabel(st){var k=st&&st.kind==='video'?'Video':'Foto',t=st&&Array.isArray(st.texts)&&st.texts.length?String(st.texts[0].t||'').trim():'';return t?k+' · '+t.slice(0,60):k;}
-async function zstReply(peer,txt,story){
- txt=String(txt||'').trim();if(!txt)return false;
- if(!S.ready||!S.me){flash('Masuk dulu untuk membalas story.');return false;}
- var ta=$('zcThreadIn');if(!ta){flash('Chat pribadi belum siap.');return false;}
- var prev=S.peer,draft=ta.value,rpv=S.replyTo;
- try{
-  S.peer=peer;S.replyTo={scope:'thread',username:'Status',text:zstQuoteLabel(story),id:null,st:1};
-  try{await loadRelation(peer);}catch(e){}
-  ta.value=txt;
-  await sendThread();
-  return !ta.value;
- }finally{ta.value=draft;S.peer=prev;S.replyTo=rpv;}
-}
+async function zstReply(){flash('Balas story sudah ditiadakan.');return false;}
 function zstView(uid,list,isMe){
  if(FP.view)return;
  if(!isMe){ZST.seen[uid]=Date.parse(list[list.length-1].created)||Date.now();zstSeenSave();}
@@ -20208,13 +19840,7 @@ function zclCh(to){return new Promise(function(res,rej){
  ZCL.chOut[to]=c;c.__p.then(res,rej);});}
 function zclSend(to,ev,data){var payload=Object.assign({from:S.me.id,cid:ZCL.cid},data||{});
  return zclCh(to).then(function(c){return c.send({type:'broadcast',event:ev,payload:payload});}).catch(function(e){console.warn('[zc-call] kirim',ev,e);});}
-function zclInit(){
- if(!S.sb||!S.me)return;if(ZCL.chIn&&ZCL.uid===S.me.id)return;
- if(ZCL.chIn){try{S.sb.removeChannel(ZCL.chIn);}catch(e){}}
- Object.keys(ZCL.chOut).forEach(function(k){try{S.sb.removeChannel(ZCL.chOut[k]);}catch(e){}});ZCL.chOut={};
- ZCL.uid=S.me.id;var c=S.sb.channel('zc-call-'+S.me.id,{config:{broadcast:{self:false}}});
- ['invite','accept','reject','cancel','end','busy','offer','answer','ice'].forEach(function(ev){c.on('broadcast',{event:ev},function(m){try{zclOn(ev,(m&&m.payload)||{});}catch(e){console.warn('[zc-call]',e);}});});
- c.subscribe();ZCL.chIn=c;}
+function zclInit(){}
 function zclRing(on,out){
  if(ZCL.ring){clearInterval(ZCL.ring.t);try{ZCL.ring.ctx.close();}catch(e){}ZCL.ring=null;try{navigator.vibrate&&navigator.vibrate(0);}catch(e){}}
  if(!on)return;
@@ -20291,22 +19917,7 @@ function zclPc(){
   else if(cs==='disconnected'){clearTimeout(ZCL.disc);ZCL.disc=setTimeout(function(){if(ZCL.pc===pc&&pc.connectionState!=='connected')zclEnd(true,'Koneksi terputus.');},8000);zclSetSt('Menyambung ulang…');}};
  return pc;}
 async function zclFlush(){var pc=ZCL.pc;if(!pc||!pc.remoteDescription)return;var q=ZCL.q;ZCL.q=[];for(var i=0;i<q.length;i++){try{await pc.addIceCandidate(q[i]);}catch(e){}}}
-async function zclStart(video){
- var peer=S.peer;
- if(!S.ready||!S.me||!peer||!UUID_RE.test(peer)||peer===S.me.id){return;}
- if(typeof ZC_BOT_ID!=='undefined'&&peer===ZC_BOT_ID){flash('Bot tidak bisa ditelepon.');return;}
- if(S.me.blacklisted){flash('Kamu tidak bisa menelepon.');return;}
- var pr=S.profiles[peer];if(pr&&pr.blacklisted){flash('Pengguna ini tidak bisa dihubungi.');return;}
- if(ZCL.st!=='idle'){flash('Sedang dalam panggilan.');return;}
- if(!window.RTCPeerConnection||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){flash('Browser ini belum mendukung telepon.');return;}
- zclInit();
- ZCL.st='calling';ZCL.peer=peer;ZCL.cid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);ZCL.q=[];ZCL.vc=!!video;ZCL.facing='user';ZCL.camOff=false;
- zclUi('out',ZCL.vc?'Menyiapkan kamera…':'Menyiapkan mikrofon…');
- try{var st=await zclMedia();if(ZCL.st!=='calling'||ZCL.peer!==peer){st.getTracks().forEach(function(t){t.stop();});return;}ZCL.stream=st;}
- catch(e){zclEnd(false,'Izin mikrofon'+(ZCL.vc?'/kamera':'')+' ditolak. Aktifkan untuk menelepon.');return;}
- zclUi('out','Memanggil…');zclRing(true,true);
- zclSend(peer,'invite',{video:ZCL.vc?1:0});
- ZCL.timer=setTimeout(function(){if(ZCL.st==='calling'){zclEnd(true,'Tidak dijawab.');}},40000);}
+async function zclStart(){}
 async function zclAccept(){
  if(ZCL.st!=='ringing')return;var peer=ZCL.peer;zclRing(false);clearTimeout(ZCL.timer);ZCL.st='connecting';zclUi('act','Menghubungkan…');
  try{var st=await zclMedia();if(ZCL.st!=='connecting'||ZCL.peer!==peer){st.getTracks().forEach(function(t){t.stop();});return;}ZCL.stream=st;}
@@ -20413,7 +20024,7 @@ function watchDeveloperProfile(){
  dpObserver=new MutationObserver(sync);dpObserver.observe(node,{childList:true,characterData:true,subtree:true});
  clearInterval(S.profileTimer);S.profileTimer=setInterval(sync,1000);
 }
-function onPageToggle(){var on=pageActive();document.documentElement.classList.toggle('zc-on',on);syncLive();if(!on&&S.wasOn){S.gDivArmed=true;S.gDivId=null;}if(on&&!S.wasOn){setVh();window.scrollTo(0,0);watchDeveloperProfile();if(!S.ready){if(ZC_AUTH_REQUIRED)zauShowGate('register');else start();}else{zauHideGate();zauSetAccountButton(true);resync();refreshProfileFromDeveloper(false);refreshMyMod();setTab(S.tab);syncProfileExtras();syncNameColor();syncNote();syncStyle();refreshNameColors();syncBio();vipRoleCheck();}}if(on&&ZC_AUTH_REQUIRED)zauShowGate('register');S.wasOn=on;}
+function onPageToggle(){var on=pageActive();document.documentElement.classList.toggle('zc-on',on);syncLive();if(!on&&S.wasOn){S.gDivArmed=true;S.gDivId=null;}if(on&&!S.wasOn){setTab('global',true);setVh();window.scrollTo(0,0);watchDeveloperProfile();if(!S.ready){if(ZC_AUTH_REQUIRED)zauShowGate('register');else start();}else{zauHideGate();zauSetAccountButton(true);resync();refreshProfileFromDeveloper(false);refreshMyMod();setTab(S.tab);syncProfileExtras();syncNameColor();syncNote();syncStyle();refreshNameColors();syncBio();vipRoleCheck();}}if(on&&ZC_AUTH_REQUIRED)zauShowGate('register');S.wasOn=on;}
 new MutationObserver(onPageToggle).observe($('zcChat'),{attributes:true,attributeFilter:['class']});
 (function(){var ct=document.getElementById('communityTab');if(!ct)return;function warm(){syncLive();if(!ct.classList.contains('active')||S.ready||S.starting)return;start();}new MutationObserver(warm).observe(ct,{attributes:true,attributeFilter:['class']});warm();})();
 (function zauBootstrapWebsiteGate(){
@@ -20669,19 +20280,7 @@ renderConvs();renderBadges();renderConn();onPageToggle();
   if(retry){var rb=el('button','zca-retry','Coba lagi');rb.type='button';rb.addEventListener('click',retry);b.appendChild(rb);}
   P.body.appendChild(b);
  }
- function openPanel(cs){
-  if(!!cs!==!!P.cs)P.q='';
-  P.cs=!!cs;ensurePanel();P.ov.hidden=false;
-  requestAnimationFrame(function(){P.ov.classList.add('on');});
-  P.top.textContent='';P.foot.textContent='';P.foot.hidden=true;
-  setHead({title:panelTitle(),sub:'Memeriksa akses\u2026'});
-  if(!S.sb||!S.me){stateBox('zca-err','fa-plug-circle-xmark','Chat belum tersambung. Tutup lalu coba lagi.');return;}
-  skeleton(5);
-  rpc('zc_audit_is_admin').then(function(ok){
-   if(ok!==true){stateBox('zca-err','fa-user-lock','Server tidak mengenali akun ini sebagai admin. Pastikan kolom is_admin bernilai true di chat_profiles untuk akun yang sedang login.');return;}
-   showList();
-  }).catch(function(e){stateBox('zca-err','fa-triangle-exclamation','Gagal mengecek admin: '+errMsg(e)+' Pastikan file SQL sudah dijalankan di Supabase.',openPanel);});
- }
+ function openPanel(){}
  function showList(){
   P.pair=null;P.foot.textContent='';P.foot.hidden=true;P.top.textContent='';
   setHead({title:panelTitle(),sub:'Memuat\u2026',refresh:true});
@@ -20814,7 +20413,6 @@ renderConvs();renderBadges();renderConn();onPageToggle();
   var sh=zcSheet(true);sh.setAttribute('aria-label','Menu Admin / Developer');
   sh.appendChild(el('div','zc-ed-t','Menu Admin / Developer'));
   sh.appendChild(zcBtn('fa-regular fa-flag','Laporan pesan','',function(){zcCloseMsgMenu();zcRepOpen();}));
-  sh.appendChild(zcBtn('fa-solid fa-user-shield','Pantau chat pribadi','',function(){zcCloseMsgMenu();openPanel();}));
   sh.appendChild(zcBtn('fa-solid fa-xmark','Tutup','zc-mm-cancel',zcCloseMsgMenu));
  }
  function ensureBtn(){
@@ -20964,7 +20562,7 @@ function zcpInitUi(){
    +'<button type="button" id="zcpEnable" class="zcp-primary">Aktifkan notifikasi</button>'
    +'<div id="zcpGuide" class="zcp-guide" hidden></div>'
    +'<div id="zcpPrefs" class="zcp-prefs" hidden>'
-   +'<label class="zcp-sw"><span class="tx"><b>Pesan pribadi</b><small>Saat ada DM baru</small></span><input type="checkbox" id="zcpDm" checked><span class="tr"></span></label>'
+   +'<label class="zcp-sw" style="display:none"><span class="tx"><b>Pesan pribadi</b><small>Saat ada DM baru</small></span><input type="checkbox" id="zcpDm" checked><span class="tr"></span></label>'
    +'<label class="zcp-sw"><span class="tx"><b>ZUSMO COMMUNITY</b><small>Pesan komunitas (dibatasi agar tidak spam)</small></span><input type="checkbox" id="zcpCommunity" checked><span class="tr"></span></label>'
    +'<label class="zcp-sw"><span class="tx"><b>Sembunyikan isi pesan</b><small>Tampilkan pemberitahuan umum di layar kunci</small></span><input type="checkbox" id="zcpHide" checked><span class="tr"></span></label>'
    +'</div>'
@@ -21010,7 +20608,7 @@ async function zcpReadPrefs(sub){
 /* Setelah push aktif, ketiga pilihan (pesan pribadi, komunitas, sembunyikan isi) otomatis nyala. Sekali per akun untuk perangkat yang sudah aktif; setelah itu pilihan manual dihormati. */
 if(sub&&d.registered){var _k='zusmo_push_all_on_v1',_done='';try{_done=localStorage.getItem(_k)||'';}catch(e){}
 if(!_done||_done!==String(sub.endpoint||'').slice(-24)){
- if(!(d.dm!==false&&d.community===true&&d.hide_content===true)){try{var _up=await S.sb.rpc('zc_push_prefs_set',{p_dm:true,p_community:true,p_hide:true});if(!_up.error){d.dm=true;d.community=true;d.hide_content=true;ZCP_LAST_PREFS={dm:true,community:true,hide_content:true};}}catch(e){}}
+ if(!(d.dm!==false&&d.community===true&&d.hide_content===true)){try{var _up=await S.sb.rpc('zc_push_prefs_set',{p_dm:false,p_community:true,p_hide:true});if(!_up.error){d.dm=true;d.community=true;d.hide_content=true;ZCP_LAST_PREFS={dm:true,community:true,hide_content:true};}}catch(e){}}
  try{localStorage.setItem(_k,String(sub.endpoint||'').slice(-24));}catch(e){}}}
  var p=zcpById('zcpPrefs');if(p)p.hidden=!sub||!d.registered;
  var dis=zcpById('zcpDisable');if(dis)dis.hidden=!sub||!d.registered;
@@ -21074,7 +20672,7 @@ async function zcpSavePrefs(){
   await zcpContext();var reg=await zcpRegistration();var sub=await reg.pushManager.getSubscription();
   if(!sub)throw new Error('Aktifkan push terlebih dahulu.');
   await zcpSaveSubscription(sub);
-  var r=await S.sb.rpc('zc_push_prefs_set',{p_dm:!!zcpById('zcpDm').checked,p_community:!!zcpById('zcpCommunity').checked,p_hide:!!zcpById('zcpHide').checked});
+  var r=await S.sb.rpc('zc_push_prefs_set',{p_dm:false,p_community:!!zcpById('zcpCommunity').checked,p_hide:!!zcpById('zcpHide').checked});
   if(r.error)throw r.error;
   ZCP_LAST_PREFS={dm:!!zcpById('zcpDm').checked,community:!!zcpById('zcpCommunity').checked,hide_content:!!zcpById('zcpHide').checked};
   zcpStatus('Preferensi tersimpan');zcpMsg('Pengaturan notifikasi berhasil disimpan.');
@@ -21096,7 +20694,7 @@ function zcpOpenRoute(route){
  var p=start();Promise.resolve(p).then(function(){
   if(route==='community'){setTab('global');return;}
   var m=/^dm:([0-9a-f-]{36})$/i.exec(route);
-  if(m&&UUID_RE.test(m[1])&&m[1]!==S.me.id)openThread(m[1]);
+  if(m)setTab('global');
  }).catch(function(e){console.warn('[ZUSMO PUSH] open route failed',e);});
 }
 function zcpHandleWorkerMessage(e){
@@ -27417,11 +27015,10 @@ html.zc-on #zcChat .zc-shell{max-width:430px;border:3px solid #3a3a40!important;
 html.zc-on #zcChat::before,html.zc-on #zcChat::after{content:"";position:absolute;width:3px;border-radius:3px;background:#4a4a52}
 html.zc-on #zcChat::before{left:2px;top:20%;height:74px}
 html.zc-on #zcChat::after{right:2px;top:27%;height:52px}
-.zc-pbar{flex:none;position:relative;display:flex;justify-content:space-between;align-items:center;height:28px;padding:0 14px;font:700 11px/1 system-ui,sans-serif;color:#fff;background:#090909}
-.zc-pbar .zc-notch{position:absolute;left:50%;top:5px;width:40px;height:14px;margin-left:-24px;border-radius:12px;background:#000;border:1px solid #1d1d20}
-.zc-pbar span{display:flex;align-items:center;gap:4px}
-.zc-sig{display:flex;align-items:flex-end;gap:1.5px;height:10px}
-.zc-sig i{width:3px;background:#fff;border-radius:1px}
+.zc-pbar{flex:none;position:relative;display:flex;justify-content:space-between;align-items:center;height:34px;padding:2px 22px 0;font:700 11.5px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;background:#090909}
+.zc-pbar .zc-notch{position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 36%,#2b3550 0 14%,#050507 42%);border:1.5px solid #222228;box-sizing:border-box}
+.zc-pbar>span{display:flex;align-items:center;gap:5px}
+.zc-pbar svg{display:block;height:11px;width:auto;fill:#fff}
 .zc-phome{flex:none;height:15px;background:#090909;position:relative}
 .zc-phome::after{content:"";position:absolute;left:33%;right:33%;top:5px;height:4px;border-radius:4px;background:#d8d8dc}
 html.zc-on body #zcChat#zcChat.active{bottom:auto!important;height:calc(var(--zc-vh,100dvh) - var(--zc-nav,0px))!important;padding-bottom:4px!important}
@@ -27434,21 +27031,22 @@ html.zc-on #zcChat::after{right:calc(50% - var(--zc-w) / 2 - 3px)}
 html.zc-on #zcChat .zc-body{zoom:.8}
 html.zc-on #zcChat .zc-body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,[contenteditable=true]){font-size:20px!important}
 html.zc-on.zc-typing body #zcChat#zcChat .zc-shell{height:100%!important}
-.zc-off .zc-sig i{opacity:.25}
-.zc-batt{position:relative;width:21px;height:11px;border:1px solid #bbb;border-radius:3px;padding:1px;box-sizing:border-box}
-.zc-batt::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:4px;background:#bbb}
-.zc-batt i{display:block;height:100%;border-radius:1px;background:#fff}
+.zc-off .zc-sig{opacity:.25}
+.zc-batt{position:relative;width:27px;height:13px;margin-right:2px;border-radius:4px;background:rgba(255,255,255,.42)}
+.zc-batt::after{content:"";position:absolute;right:-2.5px;top:4.5px;width:1.5px;height:4px;border-radius:0 2px 2px 0;background:rgba(255,255,255,.5)}
+.zc-batt i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#fff}
+.zc-batt b{position:absolute;inset:0;margin:0;padding:0;text-align:center;font:800 9.5px/13px system-ui,sans-serif;letter-spacing:0;color:#000}
 </style>
 <script id="zc-phone-js">
 (function(){
  var sh=document.querySelector('#zcChat .zc-shell');if(!sh)return;
  var bar=document.createElement('div');bar.className='zc-pbar';bar.setAttribute('aria-hidden','true');
- bar.innerHTML='<b></b><div class="zc-notch"></div><span><small class="zc-net"></small><span class="zc-sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><small class="zc-pct"></small><span class="zc-batt" hidden><i></i></span></span>';
+ bar.innerHTML='<b class="zc-time"></b><div class="zc-notch"></div><span><small class="zc-net"></small><svg class="zc-wifi" viewBox="0 0 16 12" hidden><path d="M8 12 5.6 9.1a3.7 3.7 0 0 1 4.8 0zM3.8 7 2.4 5.3a8.8 8.8 0 0 1 11.2 0L12.2 7a6.6 6.6 0 0 0-8.4 0zM1.4 4.1 0 2.4a12.6 12.6 0 0 1 16 0l-1.4 1.7a10.4 10.4 0 0 0-13.2 0z"/></svg><svg class="zc-sig" viewBox="0 0 17 11"><rect y="7.5" width="3" height="3.5" rx="1"/><rect x="4.6" y="5" width="3" height="6" rx="1"/><rect x="9.2" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.8" width="3" height="11" rx="1"/></svg><span class="zc-batt" hidden><i></i><b></b></span></span>';
  var home=document.createElement('div');home.className='zc-phome';home.setAttribute('aria-hidden','true');
  sh.insertBefore(bar,sh.firstChild);sh.appendChild(home);
- var clock=bar.querySelector('b'),pct=bar.querySelector('.zc-pct'),ic=bar.querySelector('.zc-batt'),net=bar.querySelector('.zc-net');
+ var clock=bar.querySelector('.zc-time'),wifi=bar.querySelector('.zc-wifi'),ic=bar.querySelector('.zc-batt'),net=bar.querySelector('.zc-net');
  var con=navigator.connection;
- function signal(){var on=navigator.onLine;bar.classList.toggle('zc-off',!on);net.textContent=!on?'Offline':!con?'':con.type==='wifi'?'WiFi':(con.effectiveType||'').toUpperCase();}
+ function signal(){var on=navigator.onLine;bar.classList.toggle('zc-off',!on);var w=on&&!!con&&con.type==='wifi';wifi.toggleAttribute('hidden',!w);net.textContent=!on?'Offline':(!con||w)?'':(con.effectiveType||'').toUpperCase();}
  signal();addEventListener('online',signal);addEventListener('offline',signal);if(con&&con.addEventListener)con.addEventListener('change',signal);
  function tick(){var d=new Date();clock.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
  tick();setInterval(tick,10000);
@@ -27466,7 +27064,7 @@ html.zc-on.zc-typing body #zcChat#zcChat .zc-shell{height:100%!important}
  page.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(a&&page.contains(a)&&a.matches('textarea,input[type=text],[contenteditable=true]'))return;root.classList.remove('zc-typing');page.style.removeProperty('--zc-w');later();},250);});
  later();
  if(navigator.getBattery)navigator.getBattery().then(function(b){
-  function show(){var n=Math.round(b.level*100);pct.textContent=(b.charging?'\u26A1':'')+n+'%';ic.hidden=false;ic.firstChild.style.width=n+'%';ic.firstChild.style.background=b.charging?'#34c759':n<=20?'#ff3b30':'#fff';}
+  function show(){var n=Math.round(b.level*100),low=!b.charging&&n<=20,t=ic.lastChild;ic.hidden=false;t.textContent=(b.charging?'\u26A1':'')+n;t.style.color=low?'#fff':'#000';ic.firstChild.style.width=n+'%';ic.firstChild.style.background=b.charging?'#34c759':low?'#ff3b30':'#fff';}
   b.addEventListener('chargingchange',show);
   b.addEventListener('levelchange',show);show();
  },function(){});
@@ -27503,4 +27101,7 @@ html.zc-on.zc-typing body #zcChat#zcChat .zc-shell{height:100%!important}
  list.appendChild(box);
 })();
 </script>
+<style id="zc-grup-saja">/* Live Chat hanya grup: semua pintu masuk chat pribadi disembunyikan */
+#zcThreadView,#zcSheetChat,#zcFpChat,.zd-c,.zd-s,.zd-greet,#zcCsOpen,#zcCsView,#zcCsInbox,#zcQrBar,#zcAiNew,.zcai-menu [data-m="new"],#zcNcView,#zcNav [data-zctab="call"],#zcPaneCall,.zc-fps-reply,.zc-sv-rp{display:none!important}
+</style>
 </body></html>
