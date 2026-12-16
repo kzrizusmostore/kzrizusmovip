@@ -14605,6 +14605,135 @@ html.zc-on #zcChat .zc-shell{height:100%!important;max-height:100%!important;pad
 #zcChat .zc-cm-in{flex:1;min-width:0;max-height:96px;padding:10px 12px;border:1px solid rgba(255,255,255,.15);border-radius:18px;background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:14px;resize:none;outline:0}
 #zcChat .zc-cm-in:focus{border-color:rgba(255,43,43,.7)}
 </style>
+<style id="kz-media-id-css">
+.zc-pf-avwrap[data-zc-frame="on"] .zc-pf-av{transform:scale(.868)}
+.zc-pf-avwrap .zc-fr-ov{position:absolute;pointer-events:none;z-index:3;background-position:center;background-size:contain;background-repeat:no-repeat}
+/* avatar di daftar chat & gelembung: foto mengecil di dalam bingkai, bingkai boleh keluar dari lingkaran */
+.zc-av[data-zc-frame="on"]{overflow:visible!important;position:relative;box-shadow:none!important}
+.zc-av.zc-av-hasimg[data-zc-frame="on"]{background:none!important}
+.zc-av[data-zc-frame="on"] .zc-fr-ov{position:absolute;pointer-events:none;z-index:3;background-position:center;background-size:contain;background-repeat:no-repeat}
+#zcChat .zc-av.zc-av[data-zc-frame="on"] img{transform:scale(.868)!important;transform-origin:center}
+#zcChat .zc-av.zc-av[data-zc-frame="on"].zc-av-zoom img{transform:scale(.912)!important}
+.zc-pf-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 2px}
+.zc-bd{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:12px;font-weight:700;color:#fff;line-height:1.4}
+.zc-bd img{width:18px;height:18px;object-fit:contain}
+/* profil penuh punya tampilannya sendiri: bingkai kartu ini tidak dipakai di sana */
+#zcFullProfile .zc-av[data-zc-frame="on"]{overflow:hidden!important}
+#zcFullProfile .zc-av .zc-fr-ov,#zcFullProfile .zc-av .kz-fx{display:none!important}
+</style><script id="kz-media-id">
+/* ===== KATALOG ID MEDIA (sumber tunggal) =====
+   Supabase HANYA menyimpan ID teks (mis. bn5, lg12, phoenix, t_neon). Gambar/video/bingkai tetap berasal dari file aplikasi
+   (zusmo-asset/ dan variabel CSS --bingkai-*) dan dicari lewat ID ini di perangkat masing-masing.
+   Katalog dibaca dari daftar yang sudah ada (tidak disalin), jadi item baru otomatis ikut terdaftar. */
+(function(){
+ if(window.ZUSMO_MEDIA)return;
+ var KINDS=['avatar','banner','frame','namestyle','prime','streak'];
+ function ls(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
+ var LISTERS={
+  avatar:function(){
+   var c=window.zsCollLogo,out=[],seen={};
+   function add(id,name,src){if(!id||seen[id]||!src)return;seen[id]=1;out.push({id:id,name:name||id,src:src,type:'image'});}
+   add('default','Default',c&&c.src?c.src('default'):'');
+   (window.__zusmoLogos||[]).forEach(function(x){if(x&&x.id&&x.img)add(x.id,x.name,x.img);});
+   return out;
+  },
+  banner:function(){
+   return (window.__zusmoBanners||[]).filter(function(x){return x&&x.id&&x.video;}).map(function(x){return {id:x.id,name:x.name||x.id,src:x.video,type:'video'};});
+  },
+  frame:function(){
+   return (window.ZUSMO_FRAMES||[]).map(function(f){return {id:f[0],name:f[1],src:'css:--bingkai-'+f[0],type:'frame',w:f[2],x:f[3],y:f[4]};});
+  },
+  namestyle:function(){
+   var T=(window.kzLook&&window.kzLook.TEXT)||[];
+   return T.map(function(t){return {id:t[0],name:t[1],src:'',type:'text'};});
+  },
+  streak:function(){
+   if(!window.kzsStreakShop)return [];
+   return [0,1,7,14,30,60,100].map(function(n,i){var t=streakTier(n);return {id:'s'+i,name:t.name,src:'',type:'icon',color:t.color,min:n};});
+  },
+  prime:function(){
+   var P=[];try{if(typeof primeLevels!=='undefined')P=primeLevels;}catch(e){}
+   return P.map(function(p,i){return {id:'p'+(i+1),name:p.name,src:p.img,type:'image'};});
+  }
+ };
+ var cache={};
+ function list(kind){
+  var f=LISTERS[kind];if(!f)return [];
+  var l=f(),sig=l.length;
+  if(cache[kind]&&cache[kind].n===sig)return cache[kind].l;
+  var m={};l.forEach(function(x){m[x.id]=x;});
+  cache[kind]={n:sig,l:l,m:m};return l;
+ }
+ function get(kind,id){id=String(id||'');if(!id)return null;list(kind);var c=cache[kind];return (c&&c.m[id])||null;}
+ function src(kind,id){var o=get(kind,id);return o&&o.src&&o.src.indexOf('css:')!==0?o.src:'';}
+ /* ID milik sendiri, dibaca dari pilihan di perangkat */
+ function ownBanner(){
+  try{var kn=parseInt(ls('kzBnKoleksiN'),10);if(kn>=1&&kn<=20&&get('banner','bn'+kn))return 'bn'+kn;}catch(e){}
+  var id=ls('zusmo_settings_banner');
+  if(!id&&window.__zusmoDefBannerId){try{id=window.__zusmoDefBannerId();}catch(e){}}
+  return get('banner',id)?id:'';
+ }
+ function ownFrame(){
+  var k=ls('dpAvatarFrame');
+  if(k==='none')return '';
+  if(!k&&ls('role').toUpperCase()==='MAX'&&window.kzLook&&window.kzLook.has('frame','max'))k='max';
+  if(!k||!get('frame',k))return '';
+  if(window.kzLook&&!window.kzLook.has('frame',k))return '';
+  return k;
+ }
+ var ruled={};
+ function ensureRule(id){
+  if(ruled[id])return;ruled[id]=1;
+  var st=document.getElementById('kz-fr-rules');
+  if(!st){st=document.createElement('style');st.id='kz-fr-rules';document.head.appendChild(st);}
+  st.appendChild(document.createTextNode('.zc-fr-ov[data-fr="'+id+'"]{background-image:var(--bingkai-'+id+')}'));
+ }
+ /* Pasang bingkai (dari ID) di sekitar avatar. host = pembungkus avatar (position:relative). id kosong = lepas bingkai. */
+ function paintFrame(host,av,id){
+  if(!host)return;
+  var f=id&&id!=='none'?get('frame',id):null,ov=host.querySelector(':scope > .zc-fr-ov'),fx=host.querySelector(':scope > .kz-fx');
+  if(!f){if(ov)ov.remove();if(fx)fx.remove();host.removeAttribute('data-zc-frame');return;}
+  if(!ov){ov=document.createElement('span');ov.className='zc-fr-ov';ov.setAttribute('aria-hidden','true');host.appendChild(ov);}
+  ov.setAttribute('data-fr',f.id);ensureRule(f.id);
+  ov.style.left='calc(50% + '+(f.x*100)+'%)';ov.style.top='calc(50% + '+(f.y*100)+'%)';
+  ov.style.width=ov.style.height=(f.w*100)+'%';ov.style.translate='-50% -50%';
+  var kd='';try{kd=window.ZUSMO_FXKIDS?window.ZUSMO_FXKIDS(f.id):'';}catch(e){}
+  if(kd){if(!fx){fx=document.createElement('span');fx.className='kz-fx';fx.setAttribute('aria-hidden','true');host.appendChild(fx);}fx.setAttribute('data-fx',f.id);fx.innerHTML=kd;}
+  else if(fx)fx.remove();
+  host.setAttribute('data-zc-frame','on');
+ }
+ function manifest(){
+  var m={};KINDS.forEach(function(k){var l=list(k);m[k]={count:l.length,ids:l.map(function(x){return x.id;})};});
+  return m;
+ }
+  /* Prime: level dihitung dari total Diamond di perangkat; Streak: jumlah hari dari modul streak (kzs-js). -1 = belum diketahui. */
+ function ownPrimeLevel(){try{if(typeof prmCalcLevel==='function'&&typeof prmGetPoints==='function'){var l=prmCalcLevel(prmGetPoints())|0;return l<0?0:l>8?8:l;}}catch(e){}return -1;}
+ function ownStreak(){
+  try{var k=window.kzsStreakShop;if(k){var i=k.info();if(i&&i.ready)return Math.max(0,Math.min(9999,i.total|0));}}catch(e){}
+  try{var t=JSON.parse(ls('kzs_top_v1')||'null');if(t&&ls('kzs_uid')&&String(t.u)===ls('kzs_uid'))return Math.max(0,Math.min(9999,t.n|0));}catch(e){}
+  return -1;
+ }
+ function streakTier(n){try{if(window.kzsStreakShop)return window.kzsStreakShop.tier(n);}catch(e){}return {name:'',color:'#ff8a00'};}
+ /* Lencana publik di kartu profil: ikon Prime + api Streak (warna mengikuti tier streak) */
+ function badges(primeId,streak){
+  var box=document.createElement('div');box.className='zc-pf-badges';
+  var pl=get('prime',primeId);
+  if(pl){
+   var c=document.createElement('span');c.className='zc-bd';
+   var im=document.createElement('img');im.src=pl.src;im.alt='';im.onerror=function(){im.remove();};
+   c.appendChild(im);c.appendChild(document.createTextNode(pl.name));box.appendChild(c);
+  }
+  streak=streak|0;
+  if(streak>0){
+   var t=streakTier(streak),d=document.createElement('span');d.className='zc-bd';
+   var ic=document.createElement('i');ic.className='fa-solid fa-fire';ic.setAttribute('aria-hidden','true');ic.style.color=t.color||'#ff8a00';
+   d.appendChild(ic);d.appendChild(document.createTextNode(streak+' hari'));if(t.name)d.title='Streak '+t.name;box.appendChild(d);
+  }
+  return box;
+ }
+ window.ZUSMO_MEDIA={ownPrimeLevel:ownPrimeLevel,ownStreak:ownStreak,badges:badges,kinds:KINDS,list:list,get:get,src:src,has:function(k,id){return !!get(k,id);},ownBanner:ownBanner,ownFrame:ownFrame,paintFrame:paintFrame,manifest:manifest};
+})();
+</script>
 <script id="zc-chat-script">/* ATURAN WAJIB: baca komentar paling atas file. Ganti = hapus yang lama; jangan sisakan kode mati atau false. */
 /* ===== ZUSMO LIVE CHAT — Supabase Publishable/Anon key only. Secret key is NEVER shipped to client. ===== */
 (function(){
@@ -14802,10 +14931,10 @@ function ownBannerVideo(){
  try{var id=localStorage.getItem('zusmo_settings_banner')||window.__zusmoDefBannerId(),l=(window.__zusmoBanners||[]).filter(function(x){return x&&x.video;}),d=l.filter(function(x){return x.id===id;})[0]||l[0];return d?d.video:'';}catch(e){return '';}
 }
 var ZC_BN_RE=/^zusmo-asset\/[\w.\-]+\.(?:mp4|webm)$/;
-function bannerVideoFor(uid){if(S.me&&uid===S.me.id)return ownBannerVideo();var q=S.profiles&&S.profiles[uid],bv=q&&q.banner_video;return ZC_BN_RE.test(String(bv||''))?bv:collBanner(uid);}
+function bannerVideoFor(uid){if(S.me&&uid===S.me.id)return ownBannerVideo();var q=S.profiles&&S.profiles[uid],bi=window.ZUSMO_MEDIA&&window.ZUSMO_MEDIA.src('banner',q&&q.banner_id);if(bi)return bi;var bv=q&&q.banner_video;return ZC_BN_RE.test(String(bv||''))?bv:collBanner(uid);}
 function collAvatar(uid){try{var l=collPick((window.__zusmoLogos||[]).filter(function(x){return x&&x.img&&x.id!=='lg0';}),uid,'av');return l?l.img:'';}catch(e){return '';}}
 /* ===== Aturan avatar tunggal: foto galeri (Supabase Storage, chat_profiles.avatar_url) > logo koleksi (avatar_logo) > pilihan acak lama > inisial ===== */
-var ZC_AVURL_RE=/^https:\/\/[^\s"'<>()]{4,300}\/storage\/v1\/object\/public\/chat-media\/[0-9a-f-]{36}\/avatar-[a-z0-9]+\.(?:jpg|png|webp)(?:\?[^\s"'<>()]{0,80})?$/i,AVURL_OFF=false;
+var ZC_AVURL_RE=/^https:\/\/[^\s"'<>()]{4,300}\/storage\/v1\/object\/public\/chat-media\/[0-9a-f-]{36}\/avatar-[a-z0-9]+\.(?:jpg|png|webp)(?:\?[^\s"'<>()]{0,80})?$/i,AVURL_OFF=true;
 /* hanya URL Storage proyek ini DAN di folder milik uid itu sendiri; URL luar / foto milik orang lain ditolak */
 /* ===== Media di Cloudflare R2. Isi R2_BASE dengan URL Worker; kosong = tetap Supabase Storage. ===== */
 var R2_BASE='';
@@ -14839,25 +14968,14 @@ function avatarPref(saved){
  return ((S.media&&S.media.remote)||(saved&&saved.a))?'photo':'logo';
 }
 window.__zcAvatarPref=function(){try{return avatarPref();}catch(e){return 'logo';}};
-function photoUrlOf(uid){
- try{
-  if(S.me&&uid===S.me.id){
-   /* milik sendiri: foto di perangkat (pratinjau instan) -> URL server yang terkonfirmasi (perangkat lain tanpa foto lokal) */
-   if(avatarPref()!=='photo')return '';
-   return localPhoto()||validPhoto(uid,S.media&&S.media.remote)||'';
-  }
-  var c=LOGO_CACHE[uid];if(c&&c.url)return c.url;
-  var p=S.profiles&&S.profiles[uid];return validPhoto(uid,p&&p.avatar_url);
- }catch(e){}
- return '';
-}
-function applyRemoteAvatar(uid,url,logo){
- var u=validPhoto(uid,url),l=LOGO_RE.test(String(logo||''))?String(logo):'';
- LOGO_CACHE[uid]={id:l,url:u,t:Date.now()};
- var p=S.profiles&&S.profiles[uid];if(p&&!(S.me&&uid===S.me.id)){p.avatar_url=u||null;p.avatar_logo=l;}
+function photoUrlOf(uid){return '';} /* avatar publik = ID logo koleksi saja; tidak ada URL foto dari Supabase Storage */
+function applyRemoteAvatar(uid,url,logo,fr){
+ var u=validPhoto(uid,url),l=LOGO_RE.test(String(logo||''))?String(logo):'',f=FRID_RE.test(String(fr||''))?String(fr):'';
+ LOGO_CACHE[uid]={id:l,url:u,fr:f,t:Date.now()};
+ var p=S.profiles&&S.profiles[uid];if(p&&!(S.me&&uid===S.me.id)){p.avatar_url=u||null;p.avatar_logo=l;if(!FRID_OFF)p.frame_id=f;}
 }
 /* Logo koleksi per pengguna: milik sendiri dari perangkat, pengguna lain dari chat_profiles.avatar_logo (zusmo-chat-avatar.sql). */
-var LOGO_RE=/^(?:default|lg\d{1,4})$/,LOGO_CACHE={},LOGO_Q={},LOGO_TMR=null,LOGO_OFF=false,LOGO_FAIL=0,LOGO_SENT='',LOGO_WARNED=false;
+var LOGO_RE=/^(?:default|lg\d{1,4})$/,LOGO_CACHE={},LOGO_Q={},LOGO_TMR=null,LOGO_OFF=false,LOGO_FAIL=0,LOGO_SENT='',LOGO_WARNED=false,FRID_OFF=false,FRID_RE=/^[a-z0-9]{2,16}$/;
 function logoIdOf(uid){
  try{
   if(S.me&&uid===S.me.id){var m=hasLogo()?zsc().get():'';if(m)return m;}
@@ -14885,15 +15003,15 @@ async function flushLogos(){
  for(var i=0;i<ids.length;i+=80){
   var chunk=ids.slice(i,i+80);
   try{
-   var r=await S.sb.from('chat_profiles').select(AVURL_OFF?'user_id,avatar_logo':'user_id,avatar_logo,avatar_url').in('user_id',chunk);
-   if(r.error&&!AVURL_OFF&&isColErr(r.error)){AVURL_OFF=true;r=await S.sb.from('chat_profiles').select('user_id,avatar_logo').in('user_id',chunk);}
+   var FRC=FRID_OFF?'':',frame_id',r=await S.sb.from('chat_profiles').select('user_id,avatar_logo'+FRC).in('user_id',chunk);
+   if(r.error&&FRC&&isColErr(r.error)){FRID_OFF=true;r=await S.sb.from('chat_profiles').select('user_id,avatar_logo').in('user_id',chunk);}
    if(r.error){
     if(isColErr(r.error)||missingBackend(r.error)){LOGO_OFF=true;logoNote('Kolom avatar_logo belum ada. Jalankan zusmo-chat-avatar.sql di Supabase.');}
     else{LOGO_FAIL=Date.now();console.warn('[zc-chat] baca logo:',r.error);}
     break;
    }
    var seen={};
-   (r.data||[]).forEach(function(p){seen[p.user_id]=1;applyRemoteAvatar(p.user_id,p.avatar_url,p.avatar_logo);});
+   (r.data||[]).forEach(function(p){seen[p.user_id]=1;applyRemoteAvatar(p.user_id,null,p.avatar_logo,p.frame_id);});
    chunk.forEach(function(u){if(!seen[u])LOGO_CACHE[u]={id:'',url:'',t:Date.now()};});
    got=true;
   }catch(e){LOGO_FAIL=Date.now();break;}
@@ -14949,8 +15067,12 @@ window.zcAvatarSrc=function(uid){try{wantLogo(uid);return logoSrcFor(uid);}catch
 /* Logo koleksi punya garis putih tipis di tepinya -> diperbesar 5% (kelas zc-av-zoom). Pengecualian: Default (id 'default') dan Default 2 (lg0), serta foto galeri. */
 var ZC_ZOOM_MAP=null,ZC_ZOOM_N=-1;
 function zcCollZoom(src){try{var l=window.__zusmoLogos||[];if(!ZC_ZOOM_MAP||ZC_ZOOM_N!==l.length){ZC_ZOOM_MAP={};l.forEach(function(x){if(x&&x.img&&x.id!=='lg0')ZC_ZOOM_MAP[x.img]=1;});ZC_ZOOM_N=l.length;}return !!ZC_ZOOM_MAP[String(src||'')];}catch(e){return false;}}
-function avatar(id,name,small){var a=el('span','zc-av'+(small?' sm':''),(name||'?').charAt(0));a.style.background='hsl('+hue(id)+',58%,40%)';a.setAttribute('data-zc-uid',id);a.setAttribute('data-zc-name',name||'?');var src=logoSrcFor(id);if(src&&/^https?:|^data:image\/|^zusmo-asset\//i.test(src)){var im=document.createElement('img');im.src=src;im.alt='';im.loading='lazy';im.onerror=function(){im.remove();a.textContent=(name||'?').charAt(0);a.classList.remove('zc-av-hasimg');};a.textContent='';a.appendChild(im);a.classList.add('zc-av-hasimg');a.classList.toggle('zc-av-zoom',zcCollZoom(src));}wantLogo(id);return a;}
-function setAv(node,id,name){node.textContent=(name||'?').charAt(0);node.style.background='hsl('+hue(id)+',58%,40%)';node.setAttribute('data-zc-uid',id);node.setAttribute('data-zc-name',name||'?');var src=logoSrcFor(id);if(src&&/^https?:|^data:image\/|^zusmo-asset\//i.test(src)){var im=document.createElement('img');im.src=src;im.alt='';im.onerror=function(){im.remove();node.textContent=(name||'?').charAt(0);node.classList.remove('zc-av-hasimg');};node.textContent='';node.appendChild(im);node.classList.add('zc-av-hasimg');node.classList.toggle('zc-av-zoom',zcCollZoom(src));}else{node.classList.remove('zc-av-hasimg');node.classList.remove('zc-av-zoom');}wantLogo(id);}
+function frameIdOf(uid){try{var M=window.ZUSMO_MEDIA;if(!M)return '';if(S.me&&uid===S.me.id)return M.ownFrame();var p=S.profiles&&S.profiles[uid],c=LOGO_CACHE[uid];return String((p&&p.frame_id)||(c&&c.fr)||'');}catch(e){return '';}}
+/* bingkai avatar (dari ID) di daftar chat & gelembung; kartu profil (#zcSheetAv) punya jalur sendiri */
+function zcAvFrame(node,uid){try{var M=window.ZUSMO_MEDIA;if(!M||!node||node.id==='zcSheetAv')return;var id=(node.classList.contains('zc-av-hasimg')&&zcShowFor(uid,'banner'))?frameIdOf(uid):'';M.paintFrame(node,null,id);}catch(e){}}
+window.addEventListener('zusmo:avatar-frame',function(){try{repaintAvatars();}catch(e){}});
+function avatar(id,name,small){var a=el('span','zc-av'+(small?' sm':''),(name||'?').charAt(0));a.style.background='hsl('+hue(id)+',58%,40%)';a.setAttribute('data-zc-uid',id);a.setAttribute('data-zc-name',name||'?');var src=logoSrcFor(id);if(src&&/^https?:|^data:image\/|^zusmo-asset\//i.test(src)){var im=document.createElement('img');im.src=src;im.alt='';im.loading='lazy';im.onerror=function(){im.remove();a.textContent=(name||'?').charAt(0);a.classList.remove('zc-av-hasimg');};a.textContent='';a.appendChild(im);a.classList.add('zc-av-hasimg');a.classList.toggle('zc-av-zoom',zcCollZoom(src));}zcAvFrame(a,id);wantLogo(id);return a;}
+function setAv(node,id,name){node.textContent=(name||'?').charAt(0);node.style.background='hsl('+hue(id)+',58%,40%)';node.setAttribute('data-zc-uid',id);node.setAttribute('data-zc-name',name||'?');var src=logoSrcFor(id);if(src&&/^https?:|^data:image\/|^zusmo-asset\//i.test(src)){var im=document.createElement('img');im.src=src;im.alt='';im.onerror=function(){im.remove();node.textContent=(name||'?').charAt(0);node.classList.remove('zc-av-hasimg');};node.textContent='';node.appendChild(im);node.classList.add('zc-av-hasimg');node.classList.toggle('zc-av-zoom',zcCollZoom(src));}else{node.classList.remove('zc-av-hasimg');node.classList.remove('zc-av-zoom');}zcAvFrame(node,id);wantLogo(id);}
 
 /* ===== Tampilan ala WhatsApp: grup tersemat + chat pribadi ===== */
 var ZC_GRPS={community:{name:'𝗭𝗨𝗦𝗠𝗢 𝗖𝗢𝗠𝗠𝗨𝗡𝗜𝗧𝗬'},official:{name:'𝗧𝗨𝗔𝗡 𝗞𝗭𝗥𝗜𝗭𝗨𝗦𝗠𝗢',key:'tuan kzrizusmo saluran official',channel:true}};
@@ -16205,7 +16327,7 @@ function attachSwipeReply(bub,m,o){
 }
 
 /* Kolom profil yang dipakai daftar/pool (hemat egress). Jika ada kolom yang belum ada di DB, query diulang dengan '*'. */
-var ZC_PROF_COLS='user_id,username,last_seen,created_at,role_label,avatar_url,display_name,titles,bio,link_url,name_color,role_variant,role_icon,banner_video';
+var ZC_PROF_COLS='user_id,username,last_seen,created_at,role_label,display_name,titles,bio,link_url,name_color,role_variant,role_icon,banner_video,banner_id,frame_id,prime_level,streak_n';
 function isColErr(e){var c=(e&&e.code)||'',m=(e&&e.message)||'';return c==='PGRST204'||c==='42703'||(/column/i.test(m)&&/(schema cache|does not exist)/i.test(m));}
 function one(d){return Array.isArray(d)?d[0]:d;}
 async function insertVariants(table,variants){
@@ -17976,7 +18098,7 @@ async function syncProfileMedia(force){
       keep = perangkat tanpa foto lokal & tanpa riwayat unggah -> avatar server TIDAK disentuh (aman untuk perangkat lain) */
    var pref=avatarPref(saved),explicit='';try{explicit=localStorage.getItem('dpAvatarPublic')||'';}catch(e){}
    /* foto diunggah (publik) HANYA jika dipilih tampil di Live Chat; dipilih Koleksi -> foto di server dihapus (tidak tersisa publik) */
-   var mode=(cav&&pref==='photo')?'set':(((saved&&saved.a)||(explicit==='logo'&&S.media.remote))?'clear':'keep');
+   var mode=((saved&&saved.a)||S.media.remote)?'clear':'keep'; /* foto asli TIDAK diunggah lagi (hemat Supabase): avatar publik = ID logo koleksi; sisa foto lama dibersihkan */
    var sig=['v4',mode,hashStr(cav||'-'),hashStr(bio),hashStr(lnk)].join('|');
    if(!force&&sig===S.media.sig)return S.media;
    if(!force&&S.media.failAt&&Date.now()-S.media.failAt<30000)return S.media;
@@ -18118,6 +18240,8 @@ async function refreshNameColors(){
 function nameNote(t){if(S.me&&S.me.is_admin)zcSyncNote(t);else console.warn('[zc-chat] '+t);}
 /* Gaya lencana role (variasi + ikon) dan banner pilihan sendiri: disimpan di chat_profiles supaya tampil di profil publik */
 async function syncStyle(){
+ try{syncLook();}catch(e){}
+ try{syncBadges();}catch(e){}
  if(!S.sb||!S.me||!S.me.id||S.styleOff||S.styleBusy)return;
  var rs=null;try{rs=window.ZUSMO_ROLE_ME&&window.ZUSMO_ROLE_ME();}catch(e){}
  var v=rs&&rs.v>=0&&rs.v<3?rs.v:0,ic=rs&&rs.i==='user'?'user':'crown',bn='';
@@ -18135,6 +18259,64 @@ async function syncStyle(){
    S.profiles[S.me.id]=Object.assign(S.profiles[S.me.id]||{id:S.me.id,user_id:S.me.id},{role_variant:v,role_icon:ic,banner_video:bn});
  }catch(e){console.warn('[zc-chat] sinkron gaya:',e);}
  finally{S.styleBusy=false;}
+}
+/* ID banner & bingkai avatar pilihan sendiri: yang dikirim ke Supabase hanya teks ID (zusmo-media-id.sql), bukan gambar/video */
+async function syncLook(){
+ if(!S.sb||!S.me||!S.me.id||S.lookOff||S.lookBusy||!window.ZUSMO_MEDIA)return;
+ var bn=window.ZUSMO_MEDIA.ownBanner(),fr=window.ZUSMO_MEDIA.ownFrame(),sig=bn+'|'+fr;
+ if(sig===S.lookSig)return;
+ S.lookBusy=true;
+ try{
+   var r=await S.sb.rpc('zc_set_look',{p_banner_id:bn||null,p_frame_id:fr||null});
+   if(r.error){
+     if(missingBackend(r.error)||isColErr(r.error)){S.lookOff=true;nameNote('ID banner & bingkai belum aktif di server. Jalankan zusmo-media-id.sql di Supabase.');}
+     else console.warn('[zc-chat] sinkron ID banner/bingkai:',r.error);
+     return;
+   }
+   if(r.data&&typeof r.data==='object'&&r.data.updated===0)return;
+   S.lookSig=sig;
+   S.profiles[S.me.id]=Object.assign(S.profiles[S.me.id]||{id:S.me.id,user_id:S.me.id},{banner_id:bn,frame_id:fr});
+ }catch(e){console.warn('[zc-chat] sinkron ID banner/bingkai:',e);}
+ finally{S.lookBusy=false;}
+}
+['zusmo:profile-saved','zusmo:avatar-frame','zusmo:role-change'].forEach(function(n){window.addEventListener(n,function(){setTimeout(function(){try{syncLook();}catch(e){}},400);});});
+/* Bingkai di kartu profil (milik sendiri atau orang lain), mengikuti pengaturan tampil banner */
+function zcFramePaint(uid,mine){
+ var M=window.ZUSMO_MEDIA,a=$('zcSheetAv'),h=a&&a.parentNode;if(!M||!h)return;
+ var id='';
+ if(zcShowFor(uid,'banner'))id=mine?M.ownFrame():String((S.profiles[uid]||{}).frame_id||'');
+ M.paintFrame(h,a,id);
+}
+/* Prime & Streak: hanya angka (level 0-8, jumlah hari) yang dikirim; ikon dan warna dicari dari katalog di perangkat penonton */
+async function syncBadges(){
+ if(!S.sb||!S.me||!S.me.id||S.bdgOff||S.bdgBusy||!window.ZUSMO_MEDIA)return;
+ var M=window.ZUSMO_MEDIA,pl=M.ownPrimeLevel(),st=M.ownStreak(),sig=pl+'|'+st;
+ if(sig===S.bdgSig||(pl<0&&st<0)||Date.now()-(S.bdgAt||0)<30000)return;
+ S.bdgBusy=true;S.bdgAt=Date.now();
+ try{
+   var r=await S.sb.rpc('zc_set_badges',{p_prime:pl<0?null:pl,p_streak:st<0?null:st});
+   if(r.error){
+     if(missingBackend(r.error)||isColErr(r.error)){S.bdgOff=true;nameNote('Lencana Prime & Streak belum aktif di server. Jalankan zusmo-media-id.sql di Supabase.');}
+     else console.warn('[zc-chat] sinkron lencana:',r.error);
+     return;
+   }
+   if(r.data&&typeof r.data==='object'&&r.data.updated===0)return;
+   S.bdgSig=sig;
+   S.profiles[S.me.id]=Object.assign(S.profiles[S.me.id]||{id:S.me.id,user_id:S.me.id},{prime_level:pl<0?0:pl,streak_n:st<0?0:st});
+ }catch(e){console.warn('[zc-chat] sinkron lencana:',e);}
+ finally{S.bdgBusy=false;}
+}
+/* Lencana di kartu profil (milik sendiri dari perangkat, orang lain dari profil). Mengikuti pengaturan tampil "titles". */
+function zcBadgesPaint(uid,mine){
+ var M=window.ZUSMO_MEDIA,r=$('zcSheetRole'),old=$('zcSheetBadges');
+ if(old)old.remove();
+ if(!M||!r||!zcShowFor(uid,'titles'))return;
+ var pid='',st=0;
+ if(mine){var l=M.ownPrimeLevel();pid=l>0?'p'+l:'';st=Math.max(M.ownStreak(),0);}
+ else{var p=S.profiles[uid]||{},l2=+p.prime_level||0;pid=l2>0&&l2<=8?'p'+l2:'';st=Math.max(0,Math.min(9999,+p.streak_n||0));}
+ var box=M.badges(pid,st);
+ if(!box.childNodes.length)return;
+ box.id='zcSheetBadges';r.parentNode.insertBefore(box,r.nextSibling);
 }
 /* Catatan profil (gelembung catatan): disimpan di chat_profiles.note_text/note_emoji/note_color supaya tampil di profil publik */
 var ZC_NOTE_CLR=/^(#[0-9a-fA-F]{6}|g\d{1,2})$/;
@@ -18227,20 +18409,20 @@ function zcPaintBotCard(){
  ['zcSheetFollow','zcSheetView','zcSheetFull','zcSheetMod'].forEach(function(i){var b=$(i);if(b)b.hidden=true;});
  }
 function paintProfile(uid,loading){
- try{var _b=String(uid)===ZC_BOT_ID,_h=$('zcProfileSheet'),_n0=$('zcSheetName');if(_h)_h.classList.toggle('zc-bot',_b);if(_n0)_n0.classList.remove('zusmo-bot-shine');if(_b){zcPaintBotCard();return;}}catch(e){}
+ try{var _b=String(uid)===ZC_BOT_ID,_h=$('zcProfileSheet'),_n0=$('zcSheetName');if(_h)_h.classList.toggle('zc-bot',_b);if(_n0)_n0.classList.remove('zusmo-bot-shine');if(_b){try{var _bx=$('zcSheetBadges');if(_bx)_bx.remove();}catch(e){}try{window.ZUSMO_MEDIA.paintFrame($('zcSheetAv').parentNode,$('zcSheetAv'),'');}catch(e){}zcPaintBotCard();return;}}catch(e){}
  var p=S.profiles[uid]||{id:uid,username:'Pengguna'},mine=!!(S.me&&uid===S.me.id),uname=p.username||'Pengguna';
  var dn=p.display_name&&String(p.display_name).trim();if(!zcShowFor(uid,'name'))dn='';
  try{zcNoteShow(uid,p,mine);}catch(e){}
  if(!dn&&mine){try{var _n=$('dpName'),_t=String((_n&&_n.textContent)||'').trim();if(_t&&_t!=='Guest')dn=_t;}catch(e){}}
  $('zcSheetName').textContent=dn||uname;try{var _nid=mine?(window.ZUSMO_NAME_LOOK_ME&&window.ZUSMO_NAME_LOOK_ME()):zcLookId(p);if(window.ZUSMO_PAINT_NAME)window.ZUSMO_PAINT_NAME($('zcSheetName'),dn?nameColorId(_nid):'');}catch(e){}
  var _un=$('zcSheetUser');_un.textContent='@'+uname;if(zcIsOwnerUser(p.username)||(S.owner&&S.owner.uid&&String(p.id||uid)===String(S.owner.uid)))_un.appendChild(verifiedBadge('1.3em'));
- setAv($('zcSheetAv'),p.id||uid,dn||uname);
+ setAv($('zcSheetAv'),p.id||uid,dn||uname);try{zcFramePaint(p.id||uid,mine);}catch(e){}
  var ps=$('zcSheetAv').closest('.zc-psheet');if(ps)ps.style.setProperty('--pf-h',hue(p.id||uid));
  paintBanner($('zcProfileSheet'),document.querySelector('#zcProfileSheet .zc-pf-cover-vid'),zcShowFor(uid,'banner')?bannerVideoFor(p.id||uid):'');
  var _fb=$('zcSheetFull');if(_fb)_fb.hidden=!mine;var _vb=$('zcSheetView');if(_vb)_vb.hidden=mine;var _mb=$('zcSheetMod');if(_mb)_mb.hidden=!(S.me&&S.me.is_admin&&!mine);
  var isOn=!mine&&!!S.online[uid];$('zcSheetDot').dataset.on=isOn?'1':'0';
  $('zcSheetStatus').textContent=mine?'':(S.online[uid]?'Online':(p.last_seen?'Terakhir aktif '+ago(p.last_seen):'Offline'));
- renderRoleInto($('zcSheetRole'),p);renderTitlesInto($('zcSheetTitles'),zcShowFor(uid,'titles')?p.titles:[]);
+ renderRoleInto($('zcSheetRole'),p);renderTitlesInto($('zcSheetTitles'),zcShowFor(uid,'titles')?p.titles:[]);try{zcBadgesPaint(p.id||uid,mine);}catch(e){}
   var _bv=zcShowFor(uid,'bio')?p.bio:'';if(!_bv&&mine){try{_bv=localStorage.getItem('dpBio');}catch(e){}}
   var _bt=String(_bv||'').replace(/\r/g,'').split('\n').map(function(l){return l.replace(/\s+/g,' ').trim();}).filter(Boolean).join('\n').slice(0,160),_bn=$('zcSheetBio');if(_bn){_bn.textContent=_bt;_bn.title=_bt;_bn.hidden=!_bt;_bn.classList.remove('open');_bn.onclick=function(){this.classList.toggle('open');};}
  var jd=p.joined_at?new Date(p.joined_at):null,jr=$('zcPfJoinRow');
