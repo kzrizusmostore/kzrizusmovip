@@ -5441,20 +5441,23 @@ function chatPvRender(){
   var box=old;
   if(!box){box=document.createElement('section');box.id='zcChatPv';box.setAttribute('aria-label','Preview chat');host.parentNode.insertBefore(box,host.parentNode.firstChild)}
   box.className='zcpv'+(tab==='wall'?' zcpv-wall':'');
-  var list=document.createElement('div');list.className='zcpv-list';
-  if(tab==='wall'){
-    var sel=wallSel(),W=WALLS.filter(function(x){return x[0]===sel})[0],src=sel==='custom'?wallCustom():(W?W[2]:'');
-    if(src){list.style.backgroundImage='linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url("'+src+'")';list.style.backgroundSize='cover';list.style.backgroundPosition='center'}
+  var wall=tab==='wall',bg='';
+  if(wall){var sel=wallSel(),W=WALLS.filter(function(x){return x[0]===sel})[0];bg=sel==='custom'?wallCustom():(W?W[2]:'');}
+  var jam=new Date().toTimeString().slice(0,5);
+  function phone(rows,label){
+    var f=document.createElement('figure');
+    f.innerHTML='<div class="zcpv-phone"><div class="zcpv-st"><span>'+jam+'</span><i class="zcpv-cam"></i><span><i class="fa-solid fa-signal"></i> <i class="fa-solid fa-battery-three-quarters"></i></span></div>'
+      +'<div class="zcpv-hd"><i class="fa-solid fa-arrow-left"></i><span class="zcpv-gav"><i class="fa-solid fa-users"></i></span><span><b>Zusmo Community</b><small>online</small></span></div>'
+      +'<div class="zcpv-list"></div><div class="zcpv-in"><span>Ketik pesan</span><i class="fa-solid fa-paper-plane"></i></div><div class="zcpv-home"></div></div><figcaption>'+label+'</figcaption>';
+    var list=f.querySelector('.zcpv-list');
+    if(bg){list.style.backgroundImage='linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),url("'+bg+'")';list.style.backgroundSize='cover';list.style.backgroundPosition='center';}
+    rows.forEach(function(r){list.appendChild(r)});
+    return f;
   }
-  function cap(t){var c=document.createElement('small');c.className='zcpv-cap';c.textContent=t;return c}
-  list.appendChild(cap('Di layar kamu'));list.appendChild(R.mine);
-  list.appendChild(cap('Dilihat orang lain'));list.appendChild(R.other);
-  var phone=document.createElement('div');phone.className='zcpv-phone';
-  phone.innerHTML='<div class="zcpv-st"><span>'+hhmm(new Date())+'</span><i class="zcpv-cam"></i><span><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-signal"></i> <i class="fa-solid fa-battery-three-quarters"></i></span></div>'
-    +'<div class="zcpv-hd"><i class="fa-solid fa-arrow-left"></i><span class="zcpv-gav"><i class="fa-solid fa-users"></i></span><span><b>Zusmo Community</b><small>online</small></span><i class="fa-solid fa-ellipsis-vertical"></i></div>'
-    +'<div class="zcpv-in"><span><i class="fa-regular fa-face-smile"></i> Ketik pesan</span><i class="fa-solid fa-paper-plane"></i></div><div class="zcpv-home"></div>';
-  phone.insertBefore(list,phone.querySelector('.zcpv-in'));
-  box.textContent='';box.appendChild(phone);ov.classList.add('zs-chat');
+  box.textContent='';
+  if(wall)box.appendChild(phone([R.other,R.mine],'Wallpaper di layar kamu'));
+  else{box.appendChild(phone([R.mine],'Di layar kamu'));box.appendChild(phone([R.other],'Dilihat orang lain'));}
+  ov.classList.add('zs-chat');
 }
 function useBubble(id){
   var B=BUBS.filter(function(x){return x[0]===id})[0];if(!B)return;
@@ -27320,27 +27323,26 @@ html.zc-on #zcChat .zc-shell>#zcShopOv{position:absolute;left:0;right:0;top:34px
 #zcChat #zcShopOv #zcProfileSheet.zs-pv .zc-psheet{margin:0 auto;max-height:none;transform:none;opacity:1}
 #zcShopOv #zcProfileSheet.zs-pv,#zcShopOv #zcProfileSheet.zs-pv *{pointer-events:none!important}
 #zcShopOv #zcProfileSheet.zs-pv .zc-pf-x,#zcShopOv #zcProfileSheet.zs-pv #zcSheetMod{display:none!important}
-#zcChatPv{display:flex;justify-content:center;zoom:1.25;padding:10px 0 12px}
-#zcChatPv .zcpv-phone{display:flex;flex-direction:column;width:min(270px,100%);height:420px;box-sizing:border-box;overflow:hidden;background:#111214;border:7px solid #34343a;border-radius:36px;box-shadow:0 0 0 1px #55555e,0 14px 30px rgba(0,0,0,.6)}
-#zcChatPv .zcpv-st{display:flex;justify-content:space-between;align-items:center;padding:6px 16px 3px;font-size:10px;font-weight:700}
-#zcChatPv .zcpv-cam{width:10px;height:10px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #222}
-#zcChatPv .zcpv-hd{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.08)}
-#zcChatPv .zcpv-hd b,#zcChatPv .zcpv-hd small{display:block}#zcChatPv .zcpv-hd small{font-size:9.5px;color:#8696a0}
-#zcChatPv .zcpv-hd>i:last-child{margin-left:auto}
-#zcChatPv .zcpv-gav{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#8e1224;font-size:11px}
-#zcChatPv .zcpv-list{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:3px;background-color:#090909;background-image:radial-gradient(rgba(255,255,255,.035) 1.2px,transparent 1.4px);background-size:26px 26px}
-#zcChatPv .zcpv-cap{align-self:center;margin:6px 0 2px;padding:2px 10px;border-radius:99px;background:rgba(0,0,0,.6);color:#cfd6da;font-size:10px}
-#zcChatPv .zcpv-in{display:flex;align-items:center;gap:8px;padding:8px 10px 4px;font-size:11.5px}
+#zcChatPv{display:flex;justify-content:center;align-items:flex-start;gap:8px;zoom:1.25;padding:10px 0 8px}
+#zcChatPv figure{margin:0;text-align:center}
+#zcChatPv figcaption{margin-top:6px;font-size:11px;color:#aeb6bd}
+#zcChatPv .zcpv-phone{zoom:.68;position:relative;display:flex;flex-direction:column;width:204px;height:424px;box-sizing:border-box;text-align:left;background:#0b0b0d;border:5px solid #3a3a42;border-radius:34px;box-shadow:0 0 0 1px #6a6a74}
+#zcChatPv.zcpv-wall .zcpv-phone{zoom:.85}
+#zcChatPv .zcpv-phone::before,#zcChatPv .zcpv-phone::after{content:"";position:absolute;width:3px;background:#55555e}
+#zcChatPv .zcpv-phone::before{left:-8px;top:86px;height:64px;border-radius:3px 0 0 3px}
+#zcChatPv .zcpv-phone::after{right:-8px;top:112px;height:48px;border-radius:0 3px 3px 0}
+#zcChatPv .zcpv-st{display:flex;justify-content:space-between;align-items:center;padding:8px 18px 4px;font-size:10px;font-weight:700}
+#zcChatPv .zcpv-cam{width:52px;height:15px;border-radius:99px;background:#000;box-shadow:0 0 0 1px #222}
+#zcChatPv .zcpv-hd{display:flex;align-items:center;gap:7px;padding:6px 10px;font-size:11.5px;border-bottom:1px solid rgba(255,255,255,.08)}
+#zcChatPv .zcpv-hd b,#zcChatPv .zcpv-hd small{display:block;white-space:nowrap}#zcChatPv .zcpv-hd small{font-size:9px;color:#8696a0}
+#zcChatPv .zcpv-gav{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#8e1224;font-size:10px}
+#zcChatPv .zcpv-list{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:10px;background-color:#090909;background-image:radial-gradient(rgba(255,255,255,.04) 1.2px,transparent 1.4px);background-size:24px 24px}
+#zcChatPv .zc-row{padding:1px 6px}
+#zcChatPv .zcpv-in{display:flex;align-items:center;gap:6px;padding:7px 8px 3px;font-size:11px}
 #zcChatPv .zcpv-in span{flex:1;padding:8px 12px;border-radius:99px;background:#222428;color:#8696a0}
-#zcChatPv .zcpv-in>i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#d42436}
-#zcChatPv .zcpv-home{width:90px;height:4px;margin:3px auto 7px;border-radius:9px;background:#ddd}
-/* Gelembung & Wallpaper: tanpa kartu profil */
+#zcChatPv .zcpv-in>i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#d42436}
+#zcChatPv .zcpv-home{width:72px;height:4px;margin:3px auto 6px;border-radius:9px;background:#ddd}
 #zcChat #zcShopOv.zs-chat #zcProfileSheet.zs-pv{display:none}
-/* Banner, Bingkai, Nama: kartu profil di dalam bingkai HP */
-#zcChat #zcShopOv #zcProfileSheet.zs-pv{position:relative;box-sizing:border-box;max-width:380px;margin:12px auto;padding:34px 6px 24px;background:#000;border:9px solid #34343a;border-radius:46px;box-shadow:0 0 0 1px #55555e,0 16px 34px rgba(0,0,0,.6)}
-#zcShopOv #zcProfileSheet.zs-pv::before{content:"";position:absolute;top:9px;left:50%;width:84px;height:18px;margin-left:-42px;border-radius:99px;background:#1c1c20}
-#zcShopOv #zcProfileSheet.zs-pv::after{content:"";position:absolute;bottom:9px;left:50%;width:110px;height:5px;margin-left:-55px;border-radius:99px;background:#ddd}
-/* Pilihan wallpaper digeser ke samping supaya preview HP tetap terlihat */
 #zcShopOv .zw-grid{display:flex;overflow-x:auto;gap:10px;padding-bottom:8px}
 #zcShopOv .zw-grid .zw-card{flex:0 0 112px}
 #zcChatPv .zc-row,#zcChatPv .zc-row *{pointer-events:none}
