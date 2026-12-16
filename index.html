@@ -565,7 +565,7 @@ D. CHECKLIST SEBELUM MENGIRIM HASIL
 ##########################################################################
 -->
 <html lang="id"><head>
-<meta name="kz-build" content="jastip-v4-20261216-bar-tetap">
+<meta name="kz-build" content="jastip-v4-20261216-kartu-link-musik">
 <style id="kz-enter-css">#zauGate.zau-leaving{opacity:0!important;transform:scale(1.03);pointer-events:none;transition:opacity .32s ease,transform .32s ease}@keyframes kzEnterRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}html.kz-enter #home>.hdp,html.kz-enter #home>.hm-section-lbl,html.kz-enter #home>.hm-spot,html.kz-enter #home>.hmg,html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu,html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation:kzEnterRise .46s var(--ease-out) both}html.kz-enter #home>.hm-section-lbl{animation-delay:.06s}html.kz-enter #home>.hm-spot{animation-delay:.1s}html.kz-enter #home>.hmg{animation-delay:.16s}html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu{animation-delay:.22s}html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation-delay:.28s}@media (prefers-reduced-motion:reduce){.page.active,.page.active:has(>.zo-fab)>*:not(.zo-fab){animation:none!important}#zauGate.zau-leaving{transition:none}html.kz-enter #home>*{animation:none!important}}</style>
 <script id="kz-sb-pause">
 /* ===== MODE TAMU OTOMATIS SUPABASE (cek kesehatan) =====
@@ -957,24 +957,83 @@ html.kz-lowfx .zx-nl-flow,html.kz-lowfx .zx-nl-rise,html.kz-lowfx .zx-nl-neon,ht
   var PREMIUM=['phoenix','pegasus','naga','angin','kucing','beruang','lotus','harimau'];
   /* gaya nama: [id, nama, kelas harga, harga (permanen), background, animasi, background-size, glow] */
   var TEXT=[
+    ['t_s_red','Merah','Bawaan',200,'linear-gradient(#ef4444,#ef4444)','','100% 100%',''],
+    ['t_s_blue','Biru','Bawaan',200,'linear-gradient(#3b82f6,#3b82f6)','','100% 100%',''],
+    ['t_s_green','Hijau','Bawaan',200,'linear-gradient(#22c55e,#22c55e)','','100% 100%',''],
+    ['t_s_yellow','Kuning','Bawaan',200,'linear-gradient(#facc15,#facc15)','','100% 100%',''],
+    ['t_s_orange','Oranye','Bawaan',200,'linear-gradient(#f97316,#f97316)','','100% 100%',''],
+    ['t_s_purple','Ungu','Bawaan',200,'linear-gradient(#a855f7,#a855f7)','','100% 100%',''],
+    ['t_s_pink','Pink','Bawaan',200,'linear-gradient(#ec4899,#ec4899)','','100% 100%',''],
+    ['t_s_teal','Toska','Bawaan',200,'linear-gradient(#14b8a6,#14b8a6)','','100% 100%',''],
+    ['t_g_dawn','Fajar','Bawaan',300,'linear-gradient(90deg,#fde047,#f97316)','','100% 100%',''],
+    ['t_g_dusk','Lembayu','Bawaan',300,'linear-gradient(90deg,#60a5fa,#a855f7)','','100% 100%',''],
+    ['t_g_forest','Hutan','Bawaan',300,'linear-gradient(90deg,#4ade80,#0ea5e9)','','100% 100%',''],
+    ['t_g_sakura','Sakura','Bawaan',300,'linear-gradient(90deg,#f9a8d4,#c084fc)','','100% 100%',''],
+    ['t_g_tropic','Tropis','Bawaan',300,'linear-gradient(90deg,#facc15,#22c55e)','','100% 100%',''],
+    ['t_g_wine','Marun','Bawaan',300,'linear-gradient(90deg,#fb7185,#9f1239)','','100% 100%',''],
+    ['t_s_white','Putih','Bawaan',200,'linear-gradient(#f8fafc,#f8fafc)','','100% 100%',''],
+    ['t_s_gray','Abu','Bawaan',200,'linear-gradient(#94a3b8,#94a3b8)','','100% 100%',''],
+    ['t_s_sky','Biru Langit','Bawaan',200,'linear-gradient(#38bdf8,#38bdf8)','','100% 100%',''],
+    ['t_s_lime','Lime','Bawaan',200,'linear-gradient(#84cc16,#84cc16)','','100% 100%',''],
+    ['t_s_indigo','Nila','Bawaan',200,'linear-gradient(#6366f1,#6366f1)','','100% 100%',''],
+    ['t_s_brown','Cokelat','Bawaan',200,'linear-gradient(#b45309,#b45309)','','100% 100%',''],
+    ['t_s_magenta','Magenta','Bawaan',200,'linear-gradient(#d946ef,#d946ef)','','100% 100%',''],
+    ['t_s_crimson','Merah Tua','Bawaan',200,'linear-gradient(#b91c1c,#b91c1c)','','100% 100%',''],
+    ['t_g_coast','Pesisir','Bawaan',300,'linear-gradient(90deg,#22d3ee,#4ade80)','','100% 100%',''],
+    ['t_g_sun','Mentari','Bawaan',300,'linear-gradient(90deg,#fef08a,#fb923c)','','100% 100%',''],
+    ['t_g_lavender','Lavender','Bawaan',300,'linear-gradient(90deg,#c4b5fd,#f9a8d4)','','100% 100%',''],
+    ['t_g_sea','Laut','Bawaan',300,'linear-gradient(90deg,#0ea5e9,#1e3a8a)','','100% 100%',''],
+    ['t_g_mango','Mangga','Bawaan',300,'linear-gradient(90deg,#facc15,#fb7185)','','100% 100%',''],
+    ['t_g_coffee','Kopi Susu','Bawaan',300,'linear-gradient(90deg,#e7c9a0,#78350f)','','100% 100%',''],
     ['t_red','Rubi','Biasa',600,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#ffe4e6 0%,#fb7185 32%,#be123c 54%,#f43f5e 76%,#fecdd3)','flow','200% 100%,100% 100%',''],
     ['t_sky','Safir','Biasa',600,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#e0f2fe 0%,#38bdf8 32%,#1d4ed8 54%,#3b82f6 76%,#bae6fd)','flow','200% 100%,100% 100%',''],
     ['t_emerald','Zamrud','Biasa',600,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#d1fae5 0%,#34d399 32%,#047857 54%,#10b981 76%,#a7f3d0)','flow','200% 100%,100% 100%',''],
+    ['t_topaz','Topaz','Biasa',600,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#fef3c7 0%,#fbbf24 32%,#b45309 54%,#f59e0b 76%,#fde68a)','flow','200% 100%,100% 100%',''],
+    ['t_quartz','Kuarsa','Biasa',600,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#fdf2f8 0%,#f9a8d4 32%,#be185d 54%,#ec4899 76%,#fbcfe8)','flow','200% 100%,100% 100%',''],
+    ['t_jade','Giok','Biasa',600,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#ecfccb 0%,#86efac 32%,#15803d 54%,#4ade80 76%,#dcfce7)','flow','200% 100%,100% 100%',''],
+    ['t_pearl','Mutiara','Biasa',600,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#ffffff 0%,#fce7f3 30%,#c7d2fe 54%,#fbcfe8 74%,#ffffff)','flow','200% 100%,100% 100%',''],
     ['t_sunset','Senja','Langka',2000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#fde047,#fb923c,#f43f5e,#a855f7,#f43f5e,#fb923c,#fde047)','flow','200% 100%,200% 100%',''],
     ['t_ocean','Samudra','Langka',2000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#99f6e4,#22d3ee,#3b82f6,#4f46e5,#3b82f6,#22d3ee,#99f6e4)','flow','200% 100%,200% 100%',''],
     ['t_candy','Permen','Langka',2400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#f9a8d4,#fde68a,#a7f3d0,#93c5fd,#c4b5fd,#f9a8d4)','flow','200% 100%,200% 100%',''],
     ['t_rose','Rose Gold','Langka',2400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#fff1ec 0%,#f7b9a6 34%,#a8655a 54%,#e9a48f 74%,#ffe4dc)','flow','200% 100%,100% 100%',''],
     ['t_chrome','Chrome','Langka',2400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#ffffff 0%,#cbd5e1 38%,#475569 52%,#94a3b8 68%,#f8fafc)','flow','200% 100%,100% 100%',''],
+    ['t_rosepetal','Kelopak Mawar','Langka',2400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#fbcfe8,#f472b6,#ec4899,#f472b6,#fbcfe8)','flow','200% 100%,200% 100%',''],
+    ['t_rain','Hutan Hujan','Langka',2400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#bbf7d0,#4ade80,#0f766e,#4ade80,#bbf7d0)','flow','200% 100%,200% 100%',''],
+    ['t_matcha','Matcha','Langka',2000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#ecfccb,#a3e635,#4d7c0f,#a3e635,#ecfccb)','flow','200% 100%,200% 100%',''],
+    ['t_morning','Mentari Pagi','Langka',2000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#fef9c3,#fde047,#fb923c,#fda4af,#fb923c,#fde047,#fef9c3)','flow','200% 100%,200% 100%',''],
+    ['t_sand','Pasir Emas','Langka',2400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#fffbeb 0%,#fde68a 34%,#b45309 54%,#d97706 74%,#fef3c7)','flow','200% 100%,100% 100%',''],
+    ['t_moon','Batu Bulan','Langka',2400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#f8fafc 0%,#bfdbfe 32%,#64748b 54%,#93c5fd 74%,#f1f5f9)','flow','200% 100%,100% 100%',''],
+    ['t_gayo','Kopi Gayo','Langka',2400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#fef3c7 0%,#d6a77a 32%,#451a03 54%,#92400e 76%,#fde7c3)','flow','200% 100%,100% 100%',''],
     ['t_shine','Kilau Emas','Epik',6000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#fffbe0 0%,#fcd34d 34%,#a16207 53%,#eab308 72%,#fef9c3)','flow','200% 100%,100% 100%',''],
     ['t_aurora','Aurora','Epik',6400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#34d399,#22d3ee,#818cf8,#e879f9,#818cf8,#22d3ee,#34d399)','flow','200% 100%,200% 100%',''],
     ['t_fire','Bara Api','Epik',7200,'linear-gradient(180deg,#fef08a 0%,#fb923c 17%,#dc2626 33%,#fb923c 50%,#fef08a 62%,#f97316 76%,#ef4444 88%,#fef08a)','rise','100% 300%',''],
     ['t_neon','Neon Pulse','Epik',8000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#67e8f9,#ffffff,#f0abfc,#ffffff,#67e8f9)','neon','200% 100%,200% 100%',''],
     ['t_ice','Kristal Es','Epik',8000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(135deg,#ffffff 0%,#bae6fd 18%,#38bdf8 30%,#e0f2fe 42%,#7dd3fc 55%,#ffffff 66%,#60a5fa 80%,#dbeafe)','flow','200% 100%,100% 100%',''],
+    ['t_plat','Platinum','Epik',6000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#ffffff 0%,#e2e8f0 30%,#94a3b8 52%,#cbd5e1 72%,#ffffff)','flow','200% 100%,100% 100%',''],
+    ['t_copper','Tembaga','Epik',6000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#ffedd5 0%,#fdba74 32%,#9a3412 54%,#ea580c 76%,#fed7aa)','flow','200% 100%,100% 100%',''],
+    ['t_amethyst','Kecubung','Epik',6400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#f3e8ff 0%,#c084fc 32%,#6b21a8 54%,#a855f7 76%,#e9d5ff)','flow','200% 100%,100% 100%',''],
+    ['t_sunrise','Fajar Menyingsing','Epik',7200,'linear-gradient(180deg,#fef08a 0%,#fb923c 17%,#ec4899 33%,#fb923c 50%,#fef08a 62%,#f472b6 76%,#f97316 88%,#fef08a)','rise','100% 300%',''],
+    ['t_bolt','Petir','Epik',8000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#fef08a,#ffffff,#60a5fa,#ffffff,#fef08a)','neon','200% 100%,200% 100%',''],
+    ['t_bronze','Perunggu','Epik',6000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#ffedd5 0%,#d6a373 32%,#78350f 54%,#b45309 76%,#fde0bf)','flow','200% 100%,100% 100%',''],
+    ['t_nightemerald','Zamrud Malam','Epik',6400,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#d1fae5 0%,#34d399 30%,#064e3b 54%,#059669 76%,#a7f3d0)','flow','200% 100%,100% 100%',''],
+    ['t_nirvana','Nirwana','Epik',7200,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#a5f3fc,#818cf8,#e879f9,#fda4af,#e879f9,#818cf8,#a5f3fc)','flow','200% 100%,200% 100%',''],
+    ['t_typhoon','Taufan','Epik',8000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#86efac,#ffffff,#67e8f9,#ffffff,#86efac)','neon','200% 100%,200% 100%',''],
     ['t_wave','Ombak','Legenda',10000,'linear-gradient(180deg,#e0f2fe 0%,#38bdf8 17%,#4338ca 33%,#38bdf8 50%,#e0f2fe 62%,#22d3ee 76%,#2563eb 88%,#e0f2fe)','rise','100% 300%',''],
     ['t_lava','Magma','Legenda',11200,'radial-gradient(circle at 30% 40%,#fff7ae 0 1px,transparent 1.6px),radial-gradient(circle at 70% 65%,#fde047 0 1px,transparent 1.6px),linear-gradient(90deg,#7f1d1d,#ef4444,#fbbf24,#ef4444,#7f1d1d,#dc2626,#f97316,#7f1d1d)','stars','13px 7px,19px 9px,200% 100%',''],
+    ['t_lava2','Magma Polos','Legenda',11200,'linear-gradient(90deg,#7f1d1d,#ef4444,#fbbf24,#ef4444,#7f1d1d,#dc2626,#f97316,#7f1d1d)','flow','200% 100%',''],
     ['t_glitch','Cyber Glitch','Legenda',11200,'repeating-linear-gradient(180deg,transparent 0 2px,rgba(0,0,0,.38) 2px 3px),linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#ffffff,#a5f3fc,#ffffff,#f5d0fe,#ffffff)','glitch','100% 100%,200% 100%,200% 100%',''],
+    ['t_toxic','Toksik','Legenda',12000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#ecfccb,#a3e635,#22c55e,#065f46,#22c55e,#a3e635,#ecfccb)','flow','200% 100%,200% 100%',''],
+    ['t_void','Void','Legenda',12000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#22d3ee,#6366f1,#4c1d95,#a855f7,#6366f1,#22d3ee)','flow','200% 100%,200% 100%',''],
     ['t_galaxy','Galaksi','Legenda',14000,'radial-gradient(circle at 25% 30%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 70% 75%,#fde68a 0 1px,transparent 1.6px),linear-gradient(90deg,#6366f1,#a855f7,#ec4899,#8b5cf6,#3b82f6,#6366f1)','stars','13px 7px,19px 9px,200% 100%',''],
-    ['t_rgb','Pelangi RGB','Legenda',14000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#f43f5e,#f59e0b,#eab308,#22c55e,#06b6d4,#6366f1,#d946ef,#f43f5e)','flow','200% 100%,200% 100%','']
+    ['t_rgb','Pelangi RGB','Legenda',14000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#f43f5e,#f59e0b,#eab308,#22c55e,#06b6d4,#6366f1,#d946ef,#f43f5e)','flow','200% 100%,200% 100%',''],
+    ['t_nebula','Nebula','Legenda',14000,'radial-gradient(circle at 30% 40%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 70% 65%,#a5f3fc 0 1px,transparent 1.6px),linear-gradient(90deg,#ec4899,#8b5cf6,#22d3ee,#6366f1,#ec4899)','stars','13px 7px,19px 9px,200% 100%',''],
+    ['t_const','Konstelasi','Legenda',14000,'radial-gradient(circle at 30% 40%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 70% 65%,#fde047 0 1px,transparent 1.6px),linear-gradient(90deg,#1e3a8a,#3b82f6,#fde68a,#3b82f6,#1e3a8a)','stars','13px 7px,19px 9px,200% 100%',''],
+    ['t_dragon','Naga Api','Legenda',11200,'linear-gradient(180deg,#fecaca 0%,#ef4444 17%,#7f1d1d 33%,#ef4444 50%,#fecaca 62%,#f97316 76%,#b91c1c 88%,#fecaca)','rise','100% 300%',''],
+    ['t_deepsea','Samudra Dalam','Legenda',10000,'linear-gradient(180deg,#a5f3fc 0%,#22d3ee 17%,#0c4a6e 33%,#22d3ee 50%,#a5f3fc 62%,#2563eb 76%,#0e7490 88%,#a5f3fc)','rise','100% 300%',''],
+    ['t_sun2','Surya','Legenda',12000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#fffbeb,#fde047,#f97316,#dc2626,#f97316,#fde047,#fffbeb)','flow','200% 100%,200% 100%',''],
+    ['t_bloodmoon','Rembulan Darah','Legenda',12000,'linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(90deg,#fecdd3,#e11d48,#7e22ce,#e11d48,#fecdd3)','flow','200% 100%,200% 100%',''],
+    ['t_supernova','Supernova','Legenda',14000,'radial-gradient(circle at 30% 40%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 70% 65%,#a5f3fc 0 1px,transparent 1.6px),linear-gradient(90deg,#fde047,#ffffff,#f472b6,#a855f7,#22d3ee,#ffffff,#fde047)','stars','13px 7px,19px 9px,200% 100%',''],
+    ['t_plasma','Plasma','Legenda',14000,'radial-gradient(circle at 30% 40%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 70% 65%,#f0abfc 0 1px,transparent 1.6px),linear-gradient(90deg,#22d3ee,#ec4899,#8b5cf6,#22d3ee,#ec4899)','stars','13px 7px,19px 9px,200% 100%','']
   ];
   function ls(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
   function read(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.banner)return d}catch(e){}return null}
@@ -4361,21 +4420,23 @@ AccessTokenDua
       <div class="zc-pf-role" id="zcSheetRole"></div>
       <small class="zc-pf-status" id="zcSheetStatus">…</small>
       <p class="zc-pf-bio" id="zcSheetBio" hidden></p>
+      <div class="zc-pf-links" id="zcPfLinks">
+        <a class="zc-pf-link" id="zcSheetLink" target="_blank" rel="noopener noreferrer nofollow" hidden></a>
+        <div class="zc-pf-music" id="zcSheetMusic"></div>
+      </div>
+      <div class="zc-pf-actions" id="zcPfActions" role="group" aria-label="Aksi profil">
+        <button type="button" class="zc-pf-follow" id="zcSheetFollow" data-state="follow"><i class="fa-solid fa-user-plus"></i> Ikuti</button>
+        <button type="button" class="zc-sheet-chat" id="zcSheetChat"><i class="fa-solid fa-message"></i> Chat Pribadi</button>
+      </div>
+      <div class="zc-pf-hint" id="zcSheetHint" role="status" aria-live="polite"></div>
       <div class="zc-pf-stats" id="zcPfStats">
         <div><b id="zcPfFollowing">0</b><span>Mengikuti</span></div>
         <div><b id="zcPfFollowers">0</b><span>Pengikut</span></div>
         <button type="button" class="zc-pf-like" id="zcPfLike" aria-pressed="false" aria-label="Beri suka"><b id="zcPfLikes"><i class="fa-regular fa-heart" aria-hidden="true"></i> 0</b><span>Suka</span></button>
       </div>
       <div class="zc-pf-join" id="zcPfJoinRow" hidden><span><i class="fa-regular fa-calendar" aria-hidden="true"></i>Gabung Sejak</span><b id="zcPfJoin"></b></div>
-      <div class="zc-pf-actions" id="zcPfActions" role="group" aria-label="Aksi profil">
-        <button type="button" class="zc-pf-follow" id="zcSheetFollow" data-state="follow"><i class="fa-solid fa-user-plus"></i> Ikuti</button>
-        <button type="button" class="zc-sheet-chat" id="zcSheetChat"><i class="fa-solid fa-message"></i> Chat Pribadi</button>
-        <button type="button" class="zc-pf-full" id="zcSheetView" aria-label="Lihat profil lengkap" title="Lihat profil lengkap" hidden><i class="fa-solid fa-id-card" aria-hidden="true"></i></button>
-      </div>
-      <div class="zc-pf-hint" id="zcSheetHint" role="status" aria-live="polite"></div>
       <div class="zc-pf-titles" id="zcSheetTitles"></div>
       <button type="button" class="zc-pf-full zc-pf-mod" id="zcSheetMod" hidden><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Moderasi pengguna</button>
-      <button type="button" class="zc-pf-full" id="zcSheetFull" hidden><i class="fa-solid fa-user-pen" aria-hidden="true"></i> Buka profil saya</button>
     </div>
   </div>
   <style id="zc-fp-css">
@@ -14616,9 +14677,10 @@ html.zc-on #zcChat .zc-shell{height:100%!important;max-height:100%!important;pad
 .zc-av[data-zc-frame="on"] .zc-fr-ov{position:absolute;pointer-events:none;z-index:3;background-position:center;background-size:contain;background-repeat:no-repeat}
 #zcChat .zc-av.zc-av[data-zc-frame="on"] img{transform:scale(.868)!important;transform-origin:center}
 #zcChat .zc-av.zc-av[data-zc-frame="on"].zc-av-zoom img{transform:scale(.912)!important}
-.zc-pf-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 2px}
-.zc-bd{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:12px;font-weight:700;color:#fff;line-height:1.4}
+.zc-bd{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:24px;box-sizing:border-box;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:12px;font-weight:700;color:#fff;line-height:1}
 .zc-bd img{width:18px;height:18px;object-fit:contain}
+.zc-bd.zc-bd-ic{width:30px;height:30px;padding:0;border:0;background:none}
+.zc-bd.zc-bd-ic img{width:30px;height:30px}
 /* profil penuh punya tampilannya sendiri: bingkai kartu ini tidak dipakai di sana */
 #zcFullProfile .zc-av[data-zc-frame="on"]{overflow:hidden!important}
 #zcFullProfile .zc-av .zc-fr-ov,#zcFullProfile .zc-av .kz-fx{display:none!important}
@@ -14716,14 +14778,14 @@ html.zc-on #zcChat .zc-shell{height:100%!important;max-height:100%!important;pad
   return -1;
  }
  function streakTier(n){try{if(window.kzsStreakShop)return window.kzsStreakShop.tier(n);}catch(e){}return {name:'',color:'#ff8a00'};}
- /* Lencana publik di kartu profil: ikon Prime + api Streak (warna mengikuti tier streak) */
+ /* Lencana publik di kartu profil: ikon Prime (tanpa teks) + api Streak (warna mengikuti tier streak) */
  function badges(primeId,streak){
-  var box=document.createElement('div');box.className='zc-pf-badges';
+  var box=document.createElement('div');
   var pl=get('prime',primeId);
   if(pl){
-   var c=document.createElement('span');c.className='zc-bd';
+   var c=document.createElement('span');c.className='zc-bd zc-bd-ic';c.title=pl.name;c.setAttribute('role','img');c.setAttribute('aria-label',pl.name);
    var im=document.createElement('img');im.src=pl.src;im.alt='';im.onerror=function(){im.remove();};
-   c.appendChild(im);c.appendChild(document.createTextNode(pl.name));box.appendChild(c);
+   c.appendChild(im);box.appendChild(c);
   }
   streak=streak|0;
   if(streak>0){
@@ -15650,7 +15712,7 @@ function zcLcvOpen(){
   cb.addEventListener('change',function(){S.myVis[k[0]]=cb.checked;zcLcvPvRender();zcLcvSave().then(function(ok){if(ok)flash(k[1]+(cb.checked?' tampil.':' disembunyikan.'));});});
   list.appendChild(row);
  });
- ov.classList.add('on');ov.setAttribute('aria-hidden','false');
+ zcDock(ov);ov.classList.add('on');ov.setAttribute('aria-hidden','false');
 }
 window.ZUSMO_LCVIS_OPEN=zcLcvOpen;
 /* ===== BOT SAPA OTOMATIS =====
@@ -15969,7 +16031,7 @@ function openMsgMenu(m,o){
   });}
  add('fa-solid fa-xmark','Batal','zc-mm-cancel',zcCloseMsgMenu);
  ov.appendChild(sh);ov.addEventListener('click',function(e){if(e.target===ov)zcCloseMsgMenu();});
- var zc=document.getElementById('zcChat')||document.body;zc.appendChild(ov);
+ zstHost().appendChild(ov);
 }
 document.addEventListener('keydown',function(e){if(e.key==='Escape')zcCloseMsgMenu();});
 function attachMsgMenu(bub,m,o){
@@ -16206,7 +16268,7 @@ function pickPinDuration(cb){
      if(e.target===ov||(e.target.closest&&e.target.closest('.zc-pindur-cancel'))){ov.hidden=true;ov._cb=null;}
    });
  }
- ov._cb=cb;ov.hidden=false;
+ ov._cb=cb;zcDock(ov);ov.hidden=false;
 }
 async function adminPin(){
  var m=S.adminTarget;
@@ -16850,7 +16912,7 @@ function zcImgUrl(b){var m=/^\[\[ZC_IMG_V1:(https:\/\/[^\s\]]+)\]\]$/.exec(Strin
 function zcCanSendImage(){return !!(S&&S.me&&S.me.id);}
 function zcImgSenderOk(m){if(!m)return false;return true;var sid=m.user_id||m.sender_id,p=sid&&S.profiles&&S.profiles[sid];if(p&&(p.is_admin||zcIsOwnerUser(p.username)))return true;if(sid&&typeof isOwnerUid==='function'&&isOwnerUid(sid))return true;return !!(!p&&m.is_admin);}
 function zcImgClose(){var o=document.getElementById('zcImgLb');if(o&&o.parentNode)o.parentNode.removeChild(o);}
-function zcImgOpen(url){zcImgClose();var ov=document.createElement('div');ov.className='zc-img-lb';ov.id='zcImgLb';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Pratinjau gambar');var im=document.createElement('img');im.alt='Gambar';im.src=url;var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Tutup');x.innerHTML='<i class="fa-solid fa-xmark" aria-hidden="true"></i>';var sv=document.createElement('button');sv.type='button';sv.className='zc-lb-save';sv.setAttribute('aria-label','Simpan gambar');sv.innerHTML='<i class="fa-solid fa-download" aria-hidden="true"></i>';sv.addEventListener('click',function(e){e.stopPropagation();zcImgSave(url);});ov.appendChild(im);ov.appendChild(x);ov.appendChild(sv);ov.addEventListener('click',zcImgClose);document.body.appendChild(ov);}
+function zcImgOpen(url){zcImgClose();var ov=document.createElement('div');ov.className='zc-img-lb';ov.id='zcImgLb';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Pratinjau gambar');var im=document.createElement('img');im.alt='Gambar';im.src=url;var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Tutup');x.innerHTML='<i class="fa-solid fa-xmark" aria-hidden="true"></i>';var sv=document.createElement('button');sv.type='button';sv.className='zc-lb-save';sv.setAttribute('aria-label','Simpan gambar');sv.innerHTML='<i class="fa-solid fa-download" aria-hidden="true"></i>';sv.addEventListener('click',function(e){e.stopPropagation();zcImgSave(url);});ov.appendChild(im);ov.appendChild(x);ov.appendChild(sv);ov.addEventListener('click',zcImgClose);zstHost().appendChild(ov);}
 function zcImgSave(url){fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){var ext=(b.type.split('/')[1]||'jpg').replace('jpeg','jpg').replace(/[^a-z0-9]/gi,''),a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='zusmo-'+Date.now()+'.'+ext;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u);},1500);}).catch(function(){window.open(url,'_blank','noopener');});}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')zcImgClose();});
 function zcImgNode(url){
@@ -18314,15 +18376,14 @@ async function syncBadges(){
 }
 /* Lencana di kartu profil (milik sendiri dari perangkat, orang lain dari profil). Mengikuti pengaturan tampil "titles". */
 function zcBadgesPaint(uid,mine){
- var M=window.ZUSMO_MEDIA,r=$('zcSheetRole'),old=$('zcSheetBadges');
- if(old)old.remove();
+ var M=window.ZUSMO_MEDIA,r=$('zcSheetRole');
+ if(r)Array.prototype.forEach.call(r.querySelectorAll('.zc-bd'),function(n){n.remove();});
  if(!M||!r||!zcShowFor(uid,'titles'))return;
  var pid='',st=0;
  if(mine){var l=M.ownPrimeLevel();pid=l>0?'p'+l:'';st=Math.max(M.ownStreak(),0);}
  else{var p=S.profiles[uid]||{},l2=+p.prime_level||0;pid=l2>0&&l2<=8?'p'+l2:'';st=Math.max(0,Math.min(9999,+p.streak_n||0));}
  var box=M.badges(pid,st);
- if(!box.childNodes.length)return;
- box.id='zcSheetBadges';r.parentNode.insertBefore(box,r.nextSibling);
+ Array.prototype.slice.call(box.childNodes).forEach(function(n){r.appendChild(n);});
 }
 /* Catatan profil (gelembung catatan): disimpan di chat_profiles.note_text/note_emoji/note_color supaya tampil di profil publik */
 var ZC_NOTE_CLR=/^(#[0-9a-fA-F]{6}|g\d{1,2})$/;
@@ -18377,9 +18438,14 @@ async function syncNameColor(){
  try{
    var r=await S.sb.rpc('zc_set_name_color',{p_color:id||null});
    if(r.error){
-     if(!missingBackend(r.error)&&!isColErr(r.error)){console.warn('[zc-chat] sinkron warna nama:',r.error);return;}
+     console.warn('[zc-chat] sinkron warna nama (rpc):',r.error);
      var u=await S.sb.from('chat_profiles').update({name_color:id||null}).eq('user_id',S.me.id).select('user_id');
-     if(u.error||!u.data||!u.data.length){S.nameOff=true;nameNote('Warna nama belum aktif di Live Chat. Jalankan zusmo-chat-name-color.sql di Supabase.');return;}
+     if(u.error||!u.data||!u.data.length){
+       var fe=u.error||r.error;
+       if(missingBackend(r.error)||isColErr(fe)){S.nameOff=true;nameNote('Warna nama belum aktif di Live Chat. Jalankan zusmo-chat-name-color.sql di Supabase.');}
+       else if(!S.nameWarned){S.nameWarned=1;nameNote('Gaya nama belum tersimpan ke server (akun lain masih melihat yang lama): '+String(fe.message||fe.code||'').slice(0,90));}
+       return;
+     }
    }else if(r.data&&typeof r.data==='object'&&r.data.updated===0){nameNote('Warna nama: baris profil chat sesi ini tidak ditemukan.');return;}
    S.nameSig=sig;
    S.profiles[S.me.id]=Object.assign(S.profiles[S.me.id]||{id:S.me.id,user_id:S.me.id},{name_color:nameColorId(id)});
@@ -18412,10 +18478,10 @@ function zcPaintBotCard(){
  var ch=$('zcSheetChat'),ac=$('zcPfActions');
  if(ch){ch.hidden=false;ch.disabled=false;ch.innerHTML='<i class="fa-solid fa-message"></i> Pesan';}
  if(ac)ac.hidden=false;
- ['zcSheetFollow','zcSheetView','zcSheetFull','zcSheetMod'].forEach(function(i){var b=$(i);if(b)b.hidden=true;});
+ ['zcSheetFollow','zcSheetMod'].forEach(function(i){var b=$(i);if(b)b.hidden=true;});
  }
 function paintProfile(uid,loading){
- try{var _b=String(uid)===ZC_BOT_ID,_h=$('zcProfileSheet'),_n0=$('zcSheetName');if(_h)_h.classList.toggle('zc-bot',_b);if(_n0)_n0.classList.remove('zusmo-bot-shine');if(_b){try{var _bx=$('zcSheetBadges');if(_bx)_bx.remove();}catch(e){}try{window.ZUSMO_MEDIA.paintFrame($('zcSheetAv').parentNode,$('zcSheetAv'),'');}catch(e){}zcPaintBotCard();return;}}catch(e){}
+ try{var _b=String(uid)===ZC_BOT_ID,_h=$('zcProfileSheet'),_n0=$('zcSheetName');if(_h)_h.classList.toggle('zc-bot',_b);if(_n0)_n0.classList.remove('zusmo-bot-shine');if(_b){try{window.ZUSMO_MEDIA.paintFrame($('zcSheetAv').parentNode,$('zcSheetAv'),'');}catch(e){}zcPaintBotCard();return;}}catch(e){}
  var p=S.profiles[uid]||{id:uid,username:'Pengguna'},mine=!!(S.me&&uid===S.me.id),uname=p.username||'Pengguna';
  var dn=p.display_name&&String(p.display_name).trim();if(!zcShowFor(uid,'name'))dn='';
  try{zcNoteShow(uid,p,mine);}catch(e){}
@@ -18425,12 +18491,22 @@ function paintProfile(uid,loading){
  setAv($('zcSheetAv'),p.id||uid,dn||uname);try{zcFramePaint(p.id||uid,mine);}catch(e){}
  var ps=$('zcSheetAv').closest('.zc-psheet');if(ps)ps.style.setProperty('--pf-h',hue(p.id||uid));
  paintBanner($('zcProfileSheet'),document.querySelector('#zcProfileSheet .zc-pf-cover-vid'),zcShowFor(uid,'banner')?bannerVideoFor(p.id||uid):'');
- var _fb=$('zcSheetFull');if(_fb)_fb.hidden=!mine;var _vb=$('zcSheetView');if(_vb)_vb.hidden=mine;var _mb=$('zcSheetMod');if(_mb)_mb.hidden=!(S.me&&S.me.is_admin&&!mine);
+ var _mb=$('zcSheetMod');if(_mb)_mb.hidden=!(S.me&&S.me.is_admin&&!mine);
  var isOn=!mine&&!!S.online[uid];$('zcSheetDot').dataset.on=isOn?'1':'0';
  $('zcSheetStatus').textContent=mine?'':(S.online[uid]?'Online':(p.last_seen?'Terakhir aktif '+ago(p.last_seen):'Offline'));
  renderRoleInto($('zcSheetRole'),p);renderTitlesInto($('zcSheetTitles'),zcShowFor(uid,'titles')?p.titles:[]);try{zcBadgesPaint(p.id||uid,mine);}catch(e){}
   var _bv=zcShowFor(uid,'bio')?p.bio:'';if(!_bv&&mine){try{_bv=localStorage.getItem('dpBio');}catch(e){}}
   var _bt=String(_bv||'').replace(/\r/g,'').split('\n').map(function(l){return l.replace(/\s+/g,' ').trim();}).filter(Boolean).join('\n').slice(0,160),_bn=$('zcSheetBio');if(_bn){_bn.textContent=_bt;_bn.title=_bt;_bn.hidden=!_bt;_bn.classList.remove('open');_bn.onclick=function(){this.classList.toggle('open');};}
+ try{
+  var _lk=zcShowFor(uid,'link')?cleanLink(p.link_url):'';
+  if(!_lk&&zcShowFor(uid,'link')){
+    if(mine){var _dl=$('dpLink');_lk=cleanLink(_dl&&_dl.getAttribute('href'));}
+    if(!_lk&&fpIsOwner(uid))_lk=cleanLink(window.KZRIZUSMO_OFFICIAL_SITE||'https://www.kzrizusmostore.com');
+  }
+  var _la=$('zcSheetLink');
+  if(_la){if(_lk){_la.href=_lk;_la.textContent=linkHost(_lk);_la.hidden=false;}else{_la.hidden=true;_la.removeAttribute('href');_la.textContent='';}}
+  if(window.kzDevCard)window.kzDevCard($('zcSheetMusic'),p.pub_music||'',mine);
+ }catch(e){}
  var jd=p.joined_at?new Date(p.joined_at):null,jr=$('zcPfJoinRow');
  if(jr){if(jd&&!isNaN(jd.getTime())){jr.hidden=false;$('zcPfJoin').textContent=('0'+jd.getDate()).slice(-2)+'-'+('0'+(jd.getMonth()+1)).slice(-2)+'-'+jd.getFullYear();}else jr.hidden=true;}
  var cn=S.cnt[uid]||{following:0,followers:0,likes:0,i_liked:false};
@@ -18462,6 +18538,7 @@ async function openProfile(uid){
  paintProfile(uid,true);openSheet('zcProfileSheet');
  try{await ensureProfiles([uid]);}catch(e){}
  try{await refreshProfileMedia(uid);}catch(e){}
+ try{var _pr=await window.kzPrefLoad(uid);S.profiles[uid]=Object.assign(S.profiles[uid]||{id:uid,user_id:uid},{pub_music:(_pr&&_pr.music)||''});}catch(e){}
  if(pfUid!==uid)return;
  paintProfile(uid,true);
  try{await loadCard(uid);}catch(e){console.warn('[zc-chat] kartu profil:',e);S.rel[uid]={error:true};}
@@ -19614,10 +19691,6 @@ $('zcRetry').addEventListener('click',function(){S.starting=null;start();});
 $('zcBack').addEventListener('click',closeThread);
  $('zcDelChat').addEventListener('click',function(){if(S.peer)zcAskDeleteChat(S.peer);});
 $('zcSheetClose').addEventListener('click',function(){closeSheet('zcProfileSheet');});
-$('zcSheetFull').addEventListener('click',function(){
- var uid=pfUid;if(!uid||!S.me||uid!==S.me.id)return;
- closeSheet('zcProfileSheet');if(typeof showPage==='function')showPage('developerTab');setTimeout(function(){var t=document.getElementById('dpTabPribadi');if(t&&t.click)t.click();},120);
-});
 /* Foto/bio/tautan di profil berubah -> sinkron otomatis (tanpa perlu buka ulang chat). Banner video dibaca langsung saat kartu dibuka. */
 (function(){var t=null;function kick(){clearTimeout(t);t=setTimeout(function(){syncProfileMedia();},1200);}
  function hook(id,o){var n=document.getElementById(id);if(!n)return;try{new MutationObserver(kick).observe(n,o);}catch(e){}}
@@ -20457,7 +20530,8 @@ async function zclOn(ev,p){
  setInterval(function(){if(S.ready&&S.me&&ZCL.uid!==S.me.id)zclInit();},3000);
  window.addEventListener('pagehide',function(){if(ZCL.st!=='idle')zclEnd(true);});})();
 
-function zstHost(){var c=document.getElementById('zcChat');if(c&&c.getClientRects().length)return c;var h=document.getElementById('zcStHost');if(!h){h=document.createElement('div');h.id='zcStHost';document.body.appendChild(h);}return h;}
+function zcDock(o){try{var h=zstHost();if(o&&h&&o.parentNode!==h)h.appendChild(o);}catch(e){}return o;}
+function zstHost(){var c=document.getElementById('zcChat');if(c&&c.getClientRects().length)return c.querySelector('.zc-shell')||c;var h=document.getElementById('zcStHost');if(!h){h=document.createElement('div');h.id='zcStHost';document.body.appendChild(h);}return h;}
 /* ----- API story untuk halaman Home (lingkaran story di bawah pengikut/suka); data sama dengan Status Live Chat ----- */
 (function(){var _zp=zstPaint;zstPaint=function(){_zp.apply(this,arguments);try{window.dispatchEvent(new Event('zc:status'));}catch(e){}};})();
 window.__zcStatus={
@@ -20476,7 +20550,6 @@ setTimeout(function tryFirst(){if(S.ready&&S.me)zstLoad();else setTimeout(tryFir
 /* paintProfile ikut menyegarkan halaman profil lengkap bila sedang terbuka */
 (function(){var orig=paintProfile;paintProfile=function(uid,loading){orig(uid,loading);try{if(FP.uid===uid)fpPaint();}catch(e){}};})();
 (function(){var o=zcNoteRender;zcNoteRender=function(uid){o.apply(this,arguments);try{if(FP.uid===uid)fpPaintNote();}catch(e){}};})();
-$('zcSheetView').addEventListener('click',function(){if(!pfUid)return;var u=pfUid;closeSheet('zcProfileSheet');fpOpen(u);});
 $('zcFpBack').addEventListener('click',fpClose);
 window.zcOpenFullProfile=fpOpen;
 $('zcFpTabP').addEventListener('click',function(){FP.tab='p';fpTabs();fpBody();});
@@ -20495,7 +20568,7 @@ window.addEventListener('zusmo:titles-change',function(){S.extraSig='';syncProfi
 window.addEventListener('zusmo:role-change',function(){S.extraSig='';syncProfileExtras();S.nameSig='';syncNameColor();S.noteSig='';syncNote();S.styleSig='';syncStyle();});
 window.addEventListener('zusmo:note-change',function(){S.noteSig='';syncNote();});
 window.addEventListener('zusmo:name-look',function(){S.nameSig='';syncNameColor();});
-setInterval(function(){if(!document.hidden&&document.documentElement.classList.contains('zc-on')){refreshNameColors();syncStyle();}},60000);setTimeout(function(){refreshNameColors();},3000);
+setInterval(function(){if(!document.hidden&&document.documentElement.classList.contains('zc-on')){refreshNameColors();syncStyle();syncNameColor();}},60000);setTimeout(function(){refreshNameColors();},3000);
 /* Nama tampilan diperbarui otomatis tiap kali nama di profil berubah (tanpa perlu buka ulang chat) */
 (function(){var t=null;function kick(){clearTimeout(t);t=setTimeout(function(){S.extraSig='';syncProfileExtras();},700);}
  function hook(){var n=document.getElementById('dpName');if(!n)return;try{new MutationObserver(kick).observe(n,{childList:true,characterData:true,subtree:true});}catch(e){}}
@@ -21088,7 +21161,7 @@ function zcpInitUi(){
 }
 async function zcpOpen(tab){
  zcpInitUi();var ov=zcpById('zcPushOverlay');if(!ov)return;
- ov.classList.add('open');ov.setAttribute('aria-hidden','false');zcpSetBusy(false);zcpMsg('');
+ zcDock(ov);ov.classList.add('open');ov.setAttribute('aria-hidden','false');zcpSetBusy(false);zcpMsg('');
  zcbSyncAdminTab();
  zcpTab(typeof tab==='string'?tab:'settings');
  await zcpRefresh();
@@ -21458,7 +21531,7 @@ function zcnClose(){var ov=zcpById('zcnOverlay');if(ov){ov.classList.remove('ope
 
 function zcnOpen(kind){
  zcnBuild();
- var ov=zcpById('zcnOverlay'),T=zcpById('zcnTtl'),Sb=zcpById('zcnSub'),B=zcpById('zcnBody'),G=zcpById('zcnGo'),L=zcpById('zcnLater');
+ var ov=zcDock(zcpById('zcnOverlay')),T=zcpById('zcnTtl'),Sb=zcpById('zcnSub'),B=zcpById('zcnBody'),G=zcpById('zcnGo'),L=zcpById('zcnLater');
  B.textContent='';L.classList.remove('show');
  var go;
  if(kind==='ios'||kind==='denied'){
@@ -23194,6 +23267,7 @@ body.kz-fp-open .fd-layer{z-index:1000200}
     var b=document.querySelector('.kzdm-pill[data-k="'+curKey+'"]');
     if(!b||!b.getClientRects().length)return false;
     if(curKey==='fp'){var o=$('zcFullProfile');return !!(o&&o.classList.contains('on'));}
+    if(curKey==='pc'){var sh=$('zcProfileSheet');return !!(sh&&sh.classList.contains('on'));}
     if(curKey==='dv'){var t=$('developerTab'),p=$('dpPanelDev');return !!(t&&t.classList.contains('active')&&p&&!p.classList.contains('dp-off'));}
     return true;
   }
@@ -23311,6 +23385,17 @@ body.kz-fp-open .fd-layer{z-index:1000200}
     box.hidden=!showPill&&!(hls&&hls.length);
   };
 
+  /* kartu profil Live Chat: musik profil (publik, dibaca dari server untuk orang lain) */
+  var CARD={mid:'',mine:false};
+  window.kzDevCard=function(host,mid,mine){
+    if(!host)return;
+    CARD.mid=mine?(lsGet('dpProfileMusic')||''):(mid||'');CARD.mine=!!mine;
+    var w=host.querySelector('.kzdm');
+    if(!w){w=mkPill('pc',function(){return CARD.mid?pickFor(CARD.mid):(CARD.mine?pick():null);});host.appendChild(w);}
+    refreshPill(w);
+    if(w.hidden&&curKey==='pc')stop();
+  };
+
   function tick(){
     try{ensureCheck();buildDev();}catch(e){}
     Array.prototype.forEach.call(document.querySelectorAll('.kzdm'),refreshPill);
@@ -23343,28 +23428,17 @@ body.kz-fp-open .fd-layer{z-index:1000200}
 </style>
 
 <style id="kz-sheet-actions-css">
-/* kartu profil: Ikuti · Chat · Profil lengkap sebagai tiga tombol simbol */
-#zcChat #zcProfileSheet .zc-pf-actions{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:16px;grid-template-columns:none}
+/* kartu profil orang lain: tombol Ikuti persegi panjang tepat di bawah bio */
+#zcChat #zcProfileSheet .zc-pf-actions{display:block;width:100%;margin:12px 0 0}
 #zcChat #zcProfileSheet .zc-pf-actions[hidden]{display:none}
-#zcChat #zcProfileSheet .zc-pf-actions>button{position:relative;box-sizing:border-box;width:48px;height:48px;min-width:48px;min-height:48px;margin:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0;line-height:0;color:#fff;cursor:pointer;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 45%,rgba(255,255,255,.14) 100%);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -2px 4px rgba(255,255,255,.08),inset 0 0 10px rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.35);transition:transform .15s ease,background .15s ease;-webkit-tap-highlight-color:transparent}
+#zcChat #zcProfileSheet .zc-pf-actions>button{box-sizing:border-box;width:100%;height:44px;min-height:44px;margin:0;padding:0 14px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:.9rem;font-weight:700;line-height:1;white-space:nowrap;color:#fff;background:#e03636;border:0;box-shadow:none;cursor:pointer;transition:transform .15s ease,background .15s ease;-webkit-tap-highlight-color:transparent}
 #zcChat #zcProfileSheet .zc-pf-actions>button[hidden]{display:none}
-#zcChat #zcProfileSheet .zc-pf-actions>button::before{content:"";position:absolute;left:12%;right:12%;top:5%;height:42%;border-radius:50%;background:linear-gradient(to bottom,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
-#zcChat #zcProfileSheet .zc-pf-actions>button i{position:relative;display:block;flex:none;width:auto;height:auto;margin:0;padding:0;font-size:17px;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);transform:none}
-#zcChat #zcProfileSheet .zc-pf-actions>button:active:not(:disabled){transform:scale(.92);background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.14))}
-#zcChat #zcProfileSheet .zc-pf-actions>button:disabled{opacity:.5;cursor:not-allowed}
-#zcChat #zcProfileSheet .zc-pf-actions .zc-pf-follow:disabled{opacity:.85;cursor:default}
-#zcChat #zcProfileSheet .zc-pf-actions .zc-pf-follow[data-state="following"]{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04))}
-#zcChat #zcProfileSheet .zc-pf-actions .zc-pf-follow[data-state="confirm"]{border-color:rgba(255,255,255,.7)}
-#zcChat #zcProfileSheet .zc-pf-actions .zc-pf-follow[data-state="confirm"]::after{content:"\f503";font-family:"Font Awesome 6 Free","Font Awesome 5 Free",FontAwesome;font-weight:900;font-size:17px;line-height:1;color:#fff;position:relative}
-#zcChat #zcProfileSheet .zc-pf-hint{margin-top:10px}
+#zcChat #zcProfileSheet .zc-pf-actions>button i{font-size:14px;line-height:1;color:#fff}
+#zcChat #zcProfileSheet .zc-pf-actions>button:active:not(:disabled){transform:scale(.98)}
+#zcChat #zcProfileSheet .zc-pf-actions>button:disabled{opacity:.6;cursor:default}
+#zcChat #zcProfileSheet .zc-pf-actions .zc-pf-follow[data-state="following"]{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+#zcChat #zcProfileSheet .zc-pf-hint{margin-top:8px}
 #zcChat #zcProfileSheet .zc-pf-hint:empty{display:none}
-</style>
-<style id="kz-card-actions-corner">
-/* kartu profil: tiga tombol lingkaran (Ikuti, Chat, Profil) di banner, pojok kiri atas */
-#zcChat #zcProfileSheet .zc-psheet .zc-pf-actions{position:absolute;top:12px;left:12px;right:auto;width:auto;margin:0;gap:10px;z-index:3;justify-content:flex-start}
-#zcChat #zcProfileSheet .zc-psheet .zc-pf-actions>button{width:36px;height:36px;min-width:36px;min-height:36px;gap:0;padding:0}
-#zcChat #zcProfileSheet .zc-psheet .zc-pf-actions>button i{font-size:14px}
-#zcChat #zcProfileSheet .zc-psheet .zc-pf-actions .zc-pf-follow[data-state="confirm"]::after{font-size:14px}
 </style>
 <style id="zc-bot-card-style">
 /* Kartu bot: banner ungu senada logo, nama gradasi mengkilap, hanya tombol pesan */
@@ -23379,7 +23453,7 @@ body.kz-fp-open .fd-layer{z-index:1000200}
 #zcChat #zcProfileSheet.zc-bot .zc-psheet .zc-pf-avwrap .zc-pf-av{box-shadow:none;filter:none}
 #zcChat #zcProfileSheet.zc-bot .zc-pf-avwrap::before,#zcChat #zcProfileSheet.zc-bot .zc-pf-avwrap::after,#zcChat #zcProfileSheet.zc-bot .zc-pf-av::before,#zcChat #zcProfileSheet.zc-bot .zc-pf-av::after{display:none!important;box-shadow:none!important;animation:none!important}
 #zcChat #zcProfileSheet.zc-bot .zc-pf-dot[data-on="1"]{background:#34d399}
-#zcChat #zcProfileSheet.zc-bot :is(.zc-pf-status,.zc-pf-stats,.zc-pf-join,.zc-pf-hint,.zc-pf-titles,#zcSheetFollow,#zcSheetView,#zcSheetMod,#zcSheetFull){display:none!important}
+#zcChat #zcProfileSheet.zc-bot :is(.zc-pf-status,.zc-pf-links,.zc-pf-stats,.zc-pf-join,.zc-pf-hint,.zc-pf-titles,#zcSheetFollow,#zcSheetMod){display:none!important}
 #zcChat #zcProfileSheet.zc-bot .zc-pf-role{margin-top:12px}
 #zcChat #zcProfileSheet.zc-bot .zc-pf-bio{display:block;white-space:normal;overflow:visible;text-align:center}
 #zcChat #zcProfileSheet.zc-bot .zc-psheet .zc-pf-actions{position:static;order:9;width:100%;margin:16px 0 0;justify-content:center}
@@ -26897,6 +26971,17 @@ html.zc-on #zcChat .zc-body :is(input:not([type=checkbox]):not([type=radio]):not
 .zc-batt::after{content:"";position:absolute;right:-2.5px;top:4.5px;width:1.5px;height:4px;border-radius:0 2px 2px 0;background:rgba(255,255,255,.5)}
 .zc-batt i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#fff}
 .zc-batt b{position:absolute;inset:0;margin:0;padding:0;text-align:center;font:800 9.5px/13px system-ui,sans-serif;letter-spacing:0;color:#000}
+
+/* ===== Semua popup/sheet Community berada DI DALAM layar HP ===== */
+html.zc-on #zcChat .zc-shell{position:relative}
+html.zc-on #zcChat .zc-shell>.zc-mm-ov,
+html.zc-on #zcChat .zc-shell>#zcLcvOv,
+html.zc-on #zcChat .zc-shell>.zc-pindur,
+html.zc-on #zcChat .zc-shell>.zcp-overlay,
+html.zc-on #zcChat .zc-shell>.zc-img-lb,
+html.zc-on #zcChat .zc-shell>.zca-ov{position:absolute;inset:0;z-index:100030}
+html.zc-on #zcChat .zc-shell>.zc-mm-ov .zc-mm-sheet{zoom:.8;padding-bottom:14px}
+html.zc-on #zcChat .zc-shell>#zcLcvOv .lv-sh,html.zc-on #zcChat .zc-shell>.zcp-overlay .zcp-sheet{max-height:88%}
 </style>
 <script id="zc-phone-js">
 (function(){
@@ -27021,14 +27106,8 @@ html.zc-on #zcChat .zc-body :is(input:not([type=checkbox]):not([type=radio]):not
 .zkb{--zk-gap:1.7cqw;--zk-h:clamp(38px,11cqw,49px);flex:0 0 auto;height:0;overflow:hidden;position:relative;z-index:100020;container-type:inline-size;background:linear-gradient(180deg,#17171a 0%,#0f0f11 100%);border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -14px 30px rgba(0,0,0,.45);transition:height .36s cubic-bezier(.22,.9,.28,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:"Inter","Outfit",system-ui,sans-serif}
 .zkb[hidden]{display:none}
 .zkb.open{overflow:visible}
-.zkb-in{padding:0 1.7cqw calc(2.2cqw + env(safe-area-inset-bottom,0px));transform:translateY(34px);opacity:0;transition:transform .38s cubic-bezier(.22,.9,.28,1),opacity .24s ease}
+.zkb-in{padding:2.2cqw 1.7cqw calc(2.2cqw + env(safe-area-inset-bottom,0px));transform:translateY(34px);opacity:0;transition:transform .38s cubic-bezier(.22,.9,.28,1),opacity .24s ease}
 .zkb.on .zkb-in{transform:none;opacity:1}
-.zkb-bar{display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 2px 0 6px}
-.zkb-brand{font-size:10px;letter-spacing:.2em;font-weight:800;color:#6b6b73;display:flex;align-items:center;gap:7px}
-.zkb-brand::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff2b2b;box-shadow:0 0 8px #ff2b2b}
-.zkb-x{width:38px;height:26px;border:0;border-radius:9px;background:transparent;color:#a3a3ab;display:grid;place-items:center;padding:0;cursor:pointer;transition:background .15s,transform .15s}
-.zkb-x:active{background:rgba(255,255,255,.1);transform:scale(.9)}
-.zkb-x svg{width:20px;height:20px}
 .zkb svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .zk-row{display:flex;gap:var(--zk-gap);margin-bottom:2.5cqw}
 .zk-row:last-child{margin-bottom:0}
@@ -27070,11 +27149,18 @@ html.zc-on #zcChat .zc-body :is(input:not([type=checkbox]):not([type=radio]):not
 #zcChat #zcProfileSheet .zc-pf-dot{width:18px;height:18px;border-width:3px;right:2px;bottom:2px}
 #zcChat #zcProfileSheet .zc-pf-name{margin-top:10px;font-size:1.08rem}
 #zcChat #zcProfileSheet .zc-pf-user{margin-top:1px;font-size:.74rem}
-#zcChat #zcProfileSheet .zc-pf-role{margin-top:8px}
-#zcChat #zcProfileSheet .zc-pf-role .zc-role-badge{padding:3px 10px;font-size:11px;gap:5px}
+#zcChat #zcProfileSheet .zc-pf-role{margin-top:8px;align-items:center;flex-wrap:wrap;gap:8px}
+#zcChat #zcProfileSheet .zc-pf-role .zc-role-badge{height:24px;box-sizing:border-box;padding:0 11px;font-size:11px;gap:5px}
 #zcChat #zcProfileSheet .zc-pf-role .zc-role-badge i{font-size:10px}
 #zcChat #zcProfileSheet .zc-pf-status{margin-top:6px;font-size:.64rem}
 #zcChat #zcProfileSheet .zc-pf-bio{margin-top:8px;font-size:.72rem}
+#zcChat #zcProfileSheet .zc-pf-links{width:100%;display:flex;flex-direction:column;align-items:center}
+#zcChat #zcProfileSheet .zc-pf-link{display:inline-flex;align-items:center;gap:7px;max-width:100%;margin-top:8px;font-size:.76rem;font-weight:600;color:#60a5fa;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#zcChat #zcProfileSheet .zc-pf-link[hidden]{display:none}
+#zcChat #zcProfileSheet .zc-pf-link::before{content:"\f0c1";font-family:"Font Awesome 6 Free","Font Awesome 5 Free",FontAwesome;font-weight:900;font-style:normal;font-size:11px;line-height:1;flex:none;-webkit-font-smoothing:antialiased}
+#zcChat #zcProfileSheet .zc-pf-music .kzdm{margin-top:8px;max-width:100%}
+#zcChat #zcProfileSheet .zc-pf-music .kzdm-pill{height:30px;font-size:12px}
+#zcChat #zcProfileSheet .zc-pf-music .kzdm-name{max-width:200px}
 #zcChat #zcProfileSheet .zc-pf-stats{margin-top:12px}
 #zcChat #zcProfileSheet .zc-pf-stats>div,#zcChat #zcProfileSheet .zc-pf-like{padding:9px 2px 8px;gap:3px}
 #zcChat #zcProfileSheet .zc-pf-stats b{font-size:1rem;white-space:nowrap}
@@ -27083,9 +27169,6 @@ html.zc-on #zcChat .zc-body :is(input:not([type=checkbox]):not([type=radio]):not
 #zcChat #zcProfileSheet .zc-pf-join{margin-top:10px;font-size:.72rem}
 #zcChat #zcProfileSheet .zc-pf-titles{margin-top:10px;padding-top:8px}
 #zcChat #zcProfileSheet .zc-pf-titles .dpt{font-size:.6rem;padding:3px 8px}
-#zcChat #zcProfileSheet .zc-psheet .zc-pf-actions{top:10px;left:10px;gap:8px}
-#zcChat #zcProfileSheet .zc-psheet .zc-pf-actions>button{width:32px;height:32px;min-width:32px;min-height:32px}
-#zcChat #zcProfileSheet .zc-psheet .zc-pf-actions>button i{font-size:12px}
 #zcChat #zcProfileSheet .zc-pf-full{min-height:40px;margin-top:8px;font-size:.8rem;border-radius:13px}
 </style>
 <style id="kz-group-compact">
@@ -27152,7 +27235,7 @@ html.zc-on #zcChat .zc-body :is(input:not([type=checkbox]):not([type=radio]):not
  };
  var kb=document.createElement('div');
  kb.id='zkb';kb.className='zkb';kb.hidden=true;kb.setAttribute('role','group');kb.setAttribute('aria-label','Keyboard Zusmo');
- kb.innerHTML='<div class="zkb-in"><div class="zkb-bar"><span class="zkb-brand">ZUSMO KEYBOARD</span><button type="button" class="zkb-x" aria-label="Tutup keyboard" tabindex="-1">'+ICO.down+'</button></div><div class="zkb-keys"></div></div><div class="zk-pop" aria-hidden="true"></div>';
+ kb.innerHTML='<div class="zkb-in"><div class="zkb-keys"></div></div><div class="zk-pop" aria-hidden="true"></div>';
  var phome=shell.querySelector('.zc-phome');
  if(phome)shell.insertBefore(kb,phome);else shell.appendChild(kb);
  var inner=kb.querySelector('.zkb-in'),keys=kb.querySelector('.zkb-keys'),pop=kb.querySelector('.zk-pop');
@@ -27265,8 +27348,7 @@ html.zc-on #zcChat .zc-body :is(input:not([type=checkbox]):not([type=radio]):not
  /* jaga fokus kolom ketik (tanpa menutup keyboard bawaan/ganti fokus) */
  ['mousedown','touchstart'].forEach(function(t){kb.addEventListener(t,function(e){if(e.cancelable)e.preventDefault();},{passive:false});});
  kb.addEventListener('contextmenu',function(e){e.preventDefault();});
- kb.querySelector('.zkb-x').addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();if(host)host.blur();hide();});
-
+ 
  /* ---- tampil / sembunyi ---- */
  function follow(ms){
   var list=shell.querySelector('.zc-view.active .zc-list');cancelAnimationFrame(followRaf);if(!list)return;
