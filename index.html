@@ -41,6 +41,7 @@ B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
    kecuali pemilik meminta secara eksplisit)
 
  * Shop gelembung chat (16 Des 2026, permintaan pemilik: hanya di Shop Live Chat, tidak di Shop bar atas). DITAMBAH: tab Gelembung (dipasang zcShopOpen, dicabut zcShopClose), bubbleHtml(), useBubble(), zcBubbleMine, event zusmo:bubble, data-bubble pada .zc-bub, kolom chat_profiles.bubble_id + rpc zc_set_bubble (zusmo-chat-gelembung.sql). DIHAPUS: tidak ada. kz-build: jastip-v4-20261216-cm-gelembung.
+ * Kartu Saya: preview = kartu profil (16 Des 2026, permintaan pemilik). DIUBAH: preview di Kartu Saya memakai #zcProfileSheet yang sama (dipinjam), digambar seperti dilihat orang lain (zcPvPaint). DIHAPUS di Kartu Saya saja: tab Diamond dan Streak (Shop bar atas tetap). kz-build: jastip-v4-20261216-cm-preview-kartu.
  * Kartu Saya di dalam bingkai HP (16 Des 2026, permintaan pemilik). DITAMBAH: #zcShopBtn, #zcShopOv, zcShopOpen(), zcShopClose(); #shopTab yang sama dipinjam ke .zc-shell (jangan buat Shop kedua). DIUBAH: ketuk avatar/nama sendiri di chat membuka Kartu Saya (MsgList.profileClick). Pengaturan tampil tetap #zcLcvOv. DIHAPUS: tidak ada. kz-build: jastip-v4-20261216-cm-kartu-saya.
  * Community: cahaya bingkai HP dihapus, bar atas dikembalikan (16 Des 2026, permintaan pemilik). DIHAPUS: aturan penyembunyi .topbar-pro saat Live Chat (style zc-chat-fullscreen-swipe-reply), pendar merah box-shadow .zc-shell dan latar radial merah #zcChat (style zc-phone-frame). DIUBAH: bingkai HP mulai di bawah #topbarPro (--zc-top diukur fit() di zc-phone-js). kz-build: jastip-v4-20261216-cm-bar-atas.
  * Community: bar bawah tetap muncul dan bingkai HP terkunci saat keyboard muncul (16 Des 2026, permintaan pemilik: saat kolom ketik diketuk dan Keyboard Zusmo muncul, bar bawah Home/Progress/Community jangan hilang; bingkai HP harus diam di tempatnya, tidak membesar atau ter-zoom). Penyebab: script zc-phone-js memasang kelas zc-typing di <html> setiap kolom teks fokus (peninggalan era keyboard bawaan HP); kelas itu menyembunyikan .app-bottombar dan membesarkan .zc-shell menjadi 100% tinggi layar. Sejak keyboard Zusmo (#zkb) berada DI DALAM bingkai, mekanisme itu tidak dipakai lagi. DIHAPUS: kelas zc-typing beserta dua aturan CSS-nya di style zc-phone-frame (html.zc-on.zc-typing .app-bottombar dan html.zc-on.zc-typing ... .zc-shell), pendengar focusin dan focusout pada #zcChat di script zc-phone-js, dan pembekuan --zc-w lewat style inline #zcChat saat mengetik. DIUBAH: fit() di zc-phone-js tidak lagi mengecek zc-typing (--zc-nav selalu diukur dari bar bawah). Ukuran bingkai kini hanya dari satu sumber: --zc-w di style zc-phone-frame. kz-build: jastip-v4-20261216-bar-tetap. Jangan dibuat ulang.
@@ -568,7 +569,7 @@ D. CHECKLIST SEBELUM MENGIRIM HASIL
 ##########################################################################
 -->
 <html lang="id"><head>
-<meta name="kz-build" content="jastip-v4-20261216-cm-gelembung">
+<meta name="kz-build" content="jastip-v4-20261216-cm-preview-kartu">
 <style id="kz-enter-css">#zauGate.zau-leaving{opacity:0!important;transform:scale(1.03);pointer-events:none;transition:opacity .32s ease,transform .32s ease}@keyframes kzEnterRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}html.kz-enter #home>.hdp,html.kz-enter #home>.hm-section-lbl,html.kz-enter #home>.hm-spot,html.kz-enter #home>.hmg,html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu,html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation:kzEnterRise .46s var(--ease-out) both}html.kz-enter #home>.hm-section-lbl{animation-delay:.06s}html.kz-enter #home>.hm-spot{animation-delay:.1s}html.kz-enter #home>.hmg{animation-delay:.16s}html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu{animation-delay:.22s}html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation-delay:.28s}@media (prefers-reduced-motion:reduce){.page.active,.page.active:has(>.zo-fab)>*:not(.zo-fab){animation:none!important}#zauGate.zau-leaving{transition:none}html.kz-enter #home>*{animation:none!important}}</style>
 <script id="kz-sb-pause">
 /* ===== MODE TAMU OTOMATIS SUPABASE (cek kesehatan) =====
@@ -5497,6 +5498,7 @@ function pvRender(){
   var user=((u&&u.textContent)||'').trim()||'@user';
   box.lastChild.innerHTML='<div class="shp-pv-id"><div class="shp-pv-name" data-look="'+esc(look)+'">'+esc(myName())+'</div><div class="shp-pv-user"><span>'+esc(user)+'</span></div></div><div class="shp-pv-av">'+frameThumb(F)+'</div>';
   paintLooks(box);
+  window.dispatchEvent(new CustomEvent('zusmo:shoppv',{detail:{vid:pvBan?vid:'',img:pvBan?img:'',frame:pvFrame,look:tryLook}}));
 }
 window.addEventListener('zusmo:promo',function(){try{if(tab==='diamond')render()}catch(e){}});/* tahap promo berganti: harga paket diamond ikut diperbarui */
 function render(){
@@ -5554,7 +5556,7 @@ function buySheet(title,sub,price,run,okText){
   openSheet({
     html:'<h2 id="shpSheetTitle">'+esc(title)+'</h2><p class="sub">'+esc(sub)+'</p>'+lines([['Harga',fmt(price)+' Diamond'],['Saldo kamu',fmt(b)+' Diamond',!ok]]),
     ok:ok?okText:'Beli Diamond',
-    run:ok?run:function(){closeSheet();tab='diamond';render()}
+    run:ok?run:function(){closeSheet();var x=document.querySelector('#zcShopOv [data-zs="x"]');if(x){x.click();window.openShopDiamond();return}tab='diamond';render()}
   });
 }
 
@@ -15677,6 +15679,7 @@ function zcLcvGo(t){
  }catch(x){}
 }
 function zcShowFor(uid,k){
+ if(S.asOther)return !(S.myVis&&S.myVis[k]===false);
  try{
   if(!uid||!S.me||String(uid)===String(S.me.id)||S.me.is_admin)return true;
   var q=S.profiles[uid],v=q&&q.lc_visibility;
@@ -15714,13 +15717,52 @@ function zcShopOpen(){
  tab.querySelector('.shp-tabs').insertAdjacentHTML('beforeend','<button type="button" role="tab" class="shp-tab" data-shp="bubble" aria-selected="false"><i class="fa-regular fa-comment" aria-hidden="true"></i><span>Gelembung</span></button>');
  tab.parentNode.insertBefore(zcShopHome,tab);
  ov.lastChild.appendChild(tab);sh.appendChild(ov);tab.classList.add('active');
+ var pf=document.getElementById('zcProfileSheet'),me=S.me&&S.me.id;
+ closeSheet('zcProfileSheet');zcPvTry={};
+ pf.parentNode.insertBefore(zcPfHome,pf);ov.lastChild.insertBefore(pf,tab);pf.classList.add('zs-pv');
  if(window.renderShop)window.renderShop();
+ var cur=tab.querySelector('.shp-tab[aria-selected="true"]');
+ if(cur&&/^(diamond|streak)$/.test(cur.dataset.shp))tab.querySelector('[data-shp="banner"]').click();
+ zcPvPaint();zcPvLoad(me);
 }
+var zcPfHome=document.createComment('zcProfileSheet'),zcPvTry={};
+/* Preview = kartu profil asli, digambar seperti yang dilihat orang lain */
+function zcPvPaint(){
+ var pf=document.getElementById('zcProfileSheet'),me=S.me&&S.me.id;
+ if(!me||!pf.classList.contains('zs-pv'))return;
+ var t=zcPvTry,cover=pf.querySelector('.zc-pf-cover');
+ S.asOther=true;
+ try{
+  cover.style.backgroundImage='';
+  paintProfile(me);
+  if(t.vid)paintBanner(pf,pf.querySelector('.zc-pf-cover-vid'),t.vid);
+  else if(t.img){stopBanner(pf,pf.querySelector('.zc-pf-cover-vid'));cover.style.backgroundImage='url("'+String(t.img).replace(/"/g,'%22')+'")';cover.style.backgroundSize='cover';cover.style.backgroundPosition='center';}
+  if(t.frame&&window.ZUSMO_MEDIA){var a=$('zcSheetAv');window.ZUSMO_MEDIA.paintFrame(a.parentNode,a,t.frame==='none'?'':t.frame);}
+  if(t.look&&window.ZUSMO_PAINT_NAME)window.ZUSMO_PAINT_NAME($('zcSheetName'),t.look);
+  var f=$('zcSheetFollow'),lk=$('zcPfLike');
+  $('zcPfActions').hidden=false;f.hidden=false;f.disabled=false;f.dataset.state='follow';f.dataset.mutual='';f.textContent='Ikuti';
+  lk.disabled=false;$('zcSheetChat').hidden=false;$('zcSheetHint').textContent='';
+  $('zcSheetStatus').textContent='Online';$('zcSheetDot').dataset.on='1';
+ }catch(e){console.warn('[zc-chat] preview kartu:',e);}
+ S.asOther=false;
+}
+async function zcPvLoad(me){
+ if(!me||!UUID_RE.test(String(me))||!S.sb)return;
+ try{await ensureProfiles([me]);await refreshProfileMedia(me);}catch(e){}
+ try{var pr=await window.kzPrefLoad(me);S.profiles[me]=Object.assign(S.profiles[me]||{id:me,user_id:me},{pub_music:(pr&&pr.music)||''});}catch(e){}
+ zcPvPaint();
+ try{await loadCard(me);}catch(e){}
+ zcPvPaint();
+}
+window.addEventListener('zusmo:shoppv',function(e){zcPvTry=e.detail||{};zcPvPaint();});
 function zcShopClose(){
  var ov=document.getElementById('zcShopOv');if(!ov)return;
  var tab=document.getElementById('shopTab'),bb=tab.querySelector('[data-shp="bubble"]');
  if(bb.getAttribute('aria-selected')==='true')tab.querySelector('[data-shp="banner"]').click();
  bb.remove();
+ var pf=document.getElementById('zcProfileSheet');
+ pf.classList.remove('zs-pv');pf.querySelector('.zc-pf-cover').style.backgroundImage='';closeSheet('zcProfileSheet');
+ zcPfHome.parentNode.replaceChild(pf,zcPfHome);
  if(document.getElementById('zcChat').classList.contains('active'))tab.classList.remove('active');
  zcShopHome.parentNode.replaceChild(tab,zcShopHome);ov.remove();
 }
@@ -18574,6 +18616,7 @@ function zcPaintBotCard(){
  ['zcSheetFollow','zcSheetMod'].forEach(function(i){var b=$(i);if(b)b.hidden=true;});
  }
 function paintProfile(uid,loading){
+ if(!S.asOther&&$('zcProfileSheet').classList.contains('zs-pv'))return;
  try{var _b=String(uid)===ZC_BOT_ID,_h=$('zcProfileSheet'),_n0=$('zcSheetName');if(_h)_h.classList.toggle('zc-bot',_b);if(_n0)_n0.classList.remove('zusmo-bot-shine');if(_b){try{window.ZUSMO_MEDIA.paintFrame($('zcSheetAv').parentNode,$('zcSheetAv'),'');}catch(e){}zcPaintBotCard();return;}}catch(e){}
  var p=S.profiles[uid]||{id:uid,username:'Pengguna'},mine=!!(S.me&&uid===S.me.id),uname=p.username||'Pengguna';
  var dn=p.display_name&&String(p.display_name).trim();if(!zcShowFor(uid,'name'))dn='';
@@ -18625,6 +18668,7 @@ function paintProfile(uid,loading){
  hint.textContent='';
 }
 async function openProfile(uid){
+ zcShopClose();
  if(String(uid)===ZC_AI_ID){flash('Zusmo AI: asisten AI grup. Tulis @zusmo_ai lalu pertanyaanmu, atau balas pesannya.');return;}
  if(!UUID_RE.test(uid)||!S.sb)return;
  pfUid=uid;clearTimeout(pfTimer);
@@ -27138,7 +27182,12 @@ html.zc-on #zcChat .zc-shell>#zcShopOv{position:absolute;left:0;right:0;top:34px
 #zcChat .zc-row .zc-bub[data-bubble="senja"]{background:linear-gradient(135deg,#b4532a,#7c2746)}
 #zcChat .zc-row .zc-bub[data-bubble="anggur"]{background:linear-gradient(135deg,#6b3fa0,#402368)}
 #zcChat .zc-row .zc-bub[data-bubble="emas"]{background:linear-gradient(135deg,#8a6a1f,#4f3b0e)}
-#zcShopOv .shp-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+#zcShopOv .shp-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+#zcShopOv .shp-tab[data-shp="diamond"],#zcShopOv .shp-tab[data-shp="streak"],#zcShopOv .shp-pv{display:none}
+#zcChat #zcShopOv #zcProfileSheet.zs-pv{position:static;inset:auto;display:block;opacity:1;visibility:visible;background:none;padding:12px 0;backdrop-filter:none;-webkit-backdrop-filter:none}
+#zcChat #zcShopOv #zcProfileSheet.zs-pv .zc-psheet{margin:0 auto;max-height:none;transform:none}
+#zcShopOv #zcProfileSheet.zs-pv,#zcShopOv #zcProfileSheet.zs-pv *{pointer-events:none!important}
+#zcShopOv #zcProfileSheet.zs-pv .zc-pf-x,#zcShopOv #zcProfileSheet.zs-pv #zcSheetMod{display:none!important}
 .zb-pv{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;background:#111}
 .zb-pv small{color:#8696a0;font-size:11px}
 #zcChat .zb-pv .zc-row{display:flex;justify-content:flex-start;margin:0}
