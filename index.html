@@ -14753,7 +14753,7 @@ html.zc-on #zcChat .zc-shell{height:100%!important;max-height:100%!important;pad
   if(ruled[id])return;ruled[id]=1;
   var st=document.getElementById('kz-fr-rules');
   if(!st){st=document.createElement('style');st.id='kz-fr-rules';document.head.appendChild(st);}
-  st.appendChild(document.createTextNode('.zc-fr-ov[data-fr="'+id+'"]{background-image:var(--bingkai-'+id+')}'));
+  st.appendChild(document.createTextNode('.zc-fr-ov[data-fr="'+id+'"]{background-image:var(--bingkai-'+id+')}.zc-pf-avwrap .zc-fr-ov[data-fr="'+id+'"]::after{-webkit-mask-image:var(--bingkai-'+id+');mask-image:var(--bingkai-'+id+')}'));
  }
  /* Pasang bingkai (dari ID) di sekitar avatar. host = pembungkus avatar (position:relative). id kosong = lepas bingkai. */
  function paintFrame(host,av,id){
@@ -14765,7 +14765,7 @@ html.zc-on #zcChat .zc-shell{height:100%!important;max-height:100%!important;pad
   ov.style.left='calc(50% + '+(f.x*100)+'%)';ov.style.top='calc(50% + '+(f.y*100)+'%)';
   ov.style.width=ov.style.height=(f.w*100)+'%';ov.style.translate='-50% -50%';
   var kd='';try{kd=window.ZUSMO_FXKIDS?window.ZUSMO_FXKIDS(f.id):'';}catch(e){}
-  if(kd){if(!fx){fx=document.createElement('span');fx.className='kz-fx';fx.setAttribute('aria-hidden','true');host.appendChild(fx);}fx.setAttribute('data-fx',f.id);fx.innerHTML=kd;}
+  if(kd||host.classList.contains('zc-pf-avwrap')){if(!fx){fx=document.createElement('span');fx.className='kz-fx';fx.setAttribute('aria-hidden','true');host.appendChild(fx);}fx.setAttribute('data-fx',f.id);fx.innerHTML=kd;}
   else if(fx)fx.remove();
   host.setAttribute('data-zc-frame','on');
  }
@@ -18521,14 +18521,16 @@ function paintProfile(uid,loading){
  f.hidden=mine;ch.hidden=mine;$('zcPfActions').hidden=mine;
  if(mine){lk.disabled=true;hint.textContent='';return;}
  var off=S.social.ok===false,rel=S.rel[uid],FOLLOW='<i class="fa-solid fa-user-plus"></i> Ikuti';
- f.dataset.state='follow';f.innerHTML=FOLLOW;ch.innerHTML='<i class="fa-solid fa-message"></i> Chat Pribadi';
+ f.dataset.state='follow';f.dataset.mutual='';f.innerHTML=FOLLOW;ch.innerHTML='<i class="fa-solid fa-message"></i> Chat Pribadi';
  if(off){f.disabled=true;lk.disabled=true;ch.disabled=false;ch.innerHTML='<i class="fa-solid fa-message"></i> Chat Pribadi';hint.textContent='Fitur ikuti belum aktif di server.';return;}
  if(loading||!rel){f.disabled=true;ch.disabled=false;lk.disabled=true;hint.textContent='Memuat…';return;}
  if(rel.error){f.disabled=true;ch.disabled=false;lk.disabled=true;hint.textContent='Gagal memuat profil. Tutup lalu buka lagi.';return;}
  var mutual=!!(rel.i_follow&&rel.follows_me);
  f.disabled=!!S.social.busy[uid];lk.disabled=!!cn.i_liked||!!S.social.busy['l'+uid]||((+cn.my_points||0)>=((+cn.limit)||200));
- if(rel.i_follow){f.dataset.state='following';f.innerHTML='<i class="fa-solid fa-user-minus"></i> Berhenti Ikuti';}
- else if(rel.follows_me){f.dataset.state='followback';f.innerHTML='<i class="fa-solid fa-user-plus"></i> Ikuti Balik';}
+ if(rel.i_follow){f.dataset.mutual=mutual?'1':'';
+   if(pfAsk===uid){f.dataset.state='confirm';f.innerHTML='Berhenti ikuti?';}
+   else{f.dataset.state='following';f.innerHTML=mutual?'<i class="fa-solid fa-user-group"></i> Berteman':'<i class="fa-solid fa-user-check"></i> Diikuti';}}
+ else if(rel.follows_me){f.dataset.state='followback';f.innerHTML='<i class="fa-solid fa-user-plus"></i> Jadi Teman';}
  if(rel.i_follow&&ZC_LOCK_ADMIN_UNFOLLOW&&isAdminPeer(uid))f.disabled=true;
  ch.disabled=false;
  ch.innerHTML='<i class="fa-solid fa-message"></i> Chat Pribadi';
@@ -18537,7 +18539,7 @@ function paintProfile(uid,loading){
 async function openProfile(uid){
  if(String(uid)===ZC_AI_ID){flash('Zusmo AI: asisten AI grup. Tulis @zusmo_ai lalu pertanyaanmu, atau balas pesannya.');return;}
  if(!UUID_RE.test(uid)||!S.sb)return;
- pfUid=uid;clearTimeout(pfTimer);
+ pfUid=uid;pfAsk='';clearTimeout(pfTimer);
  if(String(uid)===ZC_BOT_ID){paintProfile(uid);openSheet('zcProfileSheet');return;}
  paintProfile(uid,true);openSheet('zcProfileSheet');
  try{await ensureProfiles([uid]);}catch(e){}
@@ -18550,6 +18552,7 @@ async function openProfile(uid){
 }
 /* Prompt 5: TIDAK ada update optimistis. Angka & tombol berubah hanya setelah server menjawab (loadCard = sumber kebenaran).
    S.social.busy mengunci klik berulang selama permintaan berjalan. Unfollow = satu klik, tanpa konfirmasi. */
+var pfAsk=''; /* uid yang menunggu ketukan kedua untuk berhenti mengikuti */
 var ZC_LOCK_ADMIN_UNFOLLOW=false; /* true = kembalikan aturan lama "admin tidak bisa di-unfollow" (hanya di UI; server tidak melarang) */
 function zcLikeNote(cn){
  var m=(cn&&+cn.my_points)||0,lim=(cn&&+cn.limit)||200;
@@ -18561,6 +18564,13 @@ async function togglePfFollow(){
  var rel=S.rel[uid],cn=S.cnt[uid],f=$('zcSheetFollow');if(!rel||!cn||rel.error)return;
  if(rel.i_follow&&ZC_LOCK_ADMIN_UNFOLLOW&&isAdminPeer(uid)){flash('Admin tidak bisa di-unfollow.');return;}
  clearTimeout(pfTimer);
+ /* berhenti mengikuti butuh ketuk 2x supaya status Diikuti/Berteman tidak lepas tanpa sengaja */
+ if(rel.i_follow&&pfAsk!==uid){
+   pfAsk=uid;paintProfile(uid);
+   pfTimer=setTimeout(function(){pfAsk='';if(pfUid===uid)paintProfile(uid);try{fpPaint();}catch(e){}},3000);
+   return;
+ }
+ pfAsk='';
  var want=!rel.i_follow,before=+cn.my_points||0,ok=false;
  S.social.busy[uid]=1;
  f.disabled=true;f.textContent='Memproses…';
@@ -19840,7 +19850,7 @@ function fpPaint(){
  $('zcFpFollowers').textContent=fmtN(cn.followers);$('zcFpFollowing').textContent=fmtN(cn.following);$('zcFpLikes').textContent=fmtN(likeShown(cn.likes));
  var sf=$('zcSheetFollow'),sc=$('zcSheetChat'),f=$('zcFpFollow'),c=$('zcFpChat');
  var fLbl=(sf.textContent||'').trim(),cLbl=(sc.textContent||'').trim(),fI=sf.querySelector('i'),cI=sc.querySelector('i');
- f.innerHTML=fI?fI.outerHTML:'<i class="fa-solid fa-user-plus"></i>';f.disabled=sf.disabled;f.dataset.state=sf.dataset.state||'follow';
+ f.innerHTML=fI?fI.outerHTML:'<i class="fa-solid fa-user-plus"></i>';f.disabled=sf.disabled;f.dataset.state=sf.dataset.state||'follow';f.dataset.mutual=sf.dataset.mutual||'';
  c.innerHTML=cI?cI.outerHTML:'<i class="fa-solid fa-message"></i>';c.disabled=sc.disabled;
  $('zcFpHint').textContent='';$('zcFpActions').hidden=mine;
  if(f.dataset.state==='confirm'){f.innerHTML='<i class="fa-solid fa-user-minus"></i>';f.setAttribute('aria-label','Tap lagi untuk berhenti mengikuti');}
@@ -27370,6 +27380,27 @@ html.zc-on #zcChat .zc-shell>#zcLcvOv .lv-sh,html.zc-on #zcChat .zc-shell>.zcp-o
  sync();
 })();
 </script>
+<style id="kz-pf-friend">
+/* Suka yang sudah diberikan tidak pudar, angkanya putih */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-like:disabled,
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-likebtn.on:disabled{opacity:1!important;filter:none!important;cursor:default!important}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-like.on b{color:#fff}
+/* Ikuti / Diikuti / Berteman */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions .zc-pf-follow i{display:inline-block;margin-right:7px}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions .zc-pf-follow[data-state="following"],
+#zcChat #zcFullProfile .zc-fp-quick .zc-pf-follow[data-state="following"]{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions .zc-pf-follow[data-state="following"][data-mutual="1"],
+#zcChat #zcFullProfile .zc-fp-quick .zc-pf-follow[data-state="following"][data-mutual="1"]{background:linear-gradient(135deg,#10b981,#0e8f9f);border:1px solid rgba(167,243,208,.45);color:#fff}
+</style>
+<style id="kz-pf-frame-fx">
+/* bingkai di kartu profil: tanpa cincin hitam, ada kilau berjalan dan cahaya berdenyut */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet .zc-pf-avwrap[data-zc-frame="on"] .zc-pf-av{box-shadow:none!important;border:0!important;background-color:transparent}
+#zcProfileSheet .zc-pf-avwrap .zc-fr-ov{animation:kzPfGlow 2s ease-in-out infinite}
+#zcProfileSheet .zc-pf-avwrap .zc-fr-ov::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) 100% 0/300% 100% no-repeat;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:kzPfShine 2.8s ease-in-out infinite}
+@keyframes kzPfGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,120,40,.35)) brightness(1)}50%{filter:drop-shadow(0 0 7px rgba(255,150,50,.85)) brightness(1.15)}}
+@keyframes kzPfShine{0%{background-position:100% 0}65%,100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){#zcProfileSheet .zc-pf-avwrap .zc-fr-ov,#zcProfileSheet .zc-pf-avwrap .zc-fr-ov::after{animation:none}}
+</style>
 <style id="kz-group-compact">
 /* Info grup & Aturan grup: ukuran lebih ringkas (16 Des 2026) */
 #zcGroupMembersModal .zc-gm-top{gap:4px;padding:calc(env(safe-area-inset-top,0px) + 4px) 6px 4px}
