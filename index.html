@@ -40,6 +40,7 @@ A. ATURAN WAJIB (MANDATORY RULES)
 B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
    kecuali pemilik meminta secara eksplisit)
 
+ * Scroll daftar produk: Banner ikut, dan berlaku juga di Shop bar atas (16 Des 2026, permintaan pemilik: di Banner, Bingkai, Nama menggulung dari bawah bar tab hanya menggeser daftar, bar dan preview diam; dari atas bar semuanya ikut bergulir; Wallpaper tidak disentuh). Penyebab Banner gagal di Kartu Saya: kartu banner ada di #shpBan (saudara #shpPanel), sedangkan scroll hanya dipasang di #shpPanel. DITAMBAH: satu mesin di skrip Shop (shop-js): fit, fitRun(), fitSched(), fitPad(); kelas .shp-fit pada #shpBan/#shpPanel (daftar aktif) dan #shopTab; variabel --shp-pad; aturan CSS #shopTab .shp-fit, #shopTab .shp-fit::after, #shopTab.shp-fit di style shop-style. DIUBAH: render() memanggil fitSched(); daftar aktif = #shpBan di tab Banner, #shpPanel di Bingkai/Nama/Gelembung; konteks otomatis (jendela di halaman Shop, .zs-bd di Kartu Saya); zcShopOpen() dan zcShopClose() tidak lagi memanggil mesin lama. DIHAPUS: zcShopFit(), zcShopPad(), zcShopFitStart(), zcShopFitStop(), var zcShopFx, aturan CSS #zcShopOv #shpPanel.zs-lscroll dan ::after (variabel --zs-pad). Jangan dibuat ulang. kz-build: jastip-v4-20261216-shop-scroll-banner
  * Hapus total pengaturan "Dilihat orang lain" / tampilan publik (16 Des 2026, permintaan pemilik: semua pengguna dipaksa tampil publik; tombol di Kartu Saya diganti pengaturan profil yang tampil di publik: musik, tautan, bio). DITAMBAH: zcPfSetOpen() dan lembar #zcPfSetOv (style zcPfSetCss) berisi Musik, Tautan, Bio; zcPfGo() (jalan pintas ke editor profil, baris #kzPmRow / data-f=bio / data-f=link); var ZC_PFSET; tombol data-zs="set" (Atur profil) di header Kartu Saya. DIUBAH: tombol #zcPushOpenBtn di daftar chat kini langsung membuka zcpOpen() (Pengaturan notifikasi, ikon lonceng); semua tempat yang tadinya memeriksa zcShowFor() sekarang selalu menampilkan banner, bingkai, nama tampilan, gelar, catatan, bio, tautan, dan story. DIHAPUS: tombol data-zs="vis" (Dilihat orang lain) di Kartu Saya, tombol #dpLcVisBtn (ikon mata) di halaman profil, menu data-m="prof" (Tampilan profil di Live Chat) di Zusmo AI, lembar #zcLcvOv beserta style zcLcvCss, zcLcvOpen(), zcLcvPvRender(), zcLcvGo(), zcLcvLoad(), zcLcvSave(), zcShowFor(), zcAutoGreetSoon(), var ZC_LCV, window.ZUSMO_LCVIS_OPEN, S.myVis, localStorage zusmoLcVis, field lc_visibility (chat_profiles) dan rpc zc_set_visibility di sisi klien. Jangan dikembalikan. kz-build: jastip-v4-20261216-cm-publik-total.
  * Kartu Saya: daftar produk punya scroll sendiri (16 Des 2026, permintaan pemilik: di Banner, Bingkai, Nama, dan Gelembung, menggulung dari bawah bar tab hanya menggeser daftar produk, bar dan preview diam; menggulung dari atas bar menggeser seluruh halaman; Wallpaper tidak disentuh). DITAMBAH: zcShopFit(), zcShopPad(), zcShopFitStart(), zcShopFitStop(), var zcShopFx (di script zc-chat-script, dekat zcPfHome), aturan CSS #zcShopOv #shpPanel.zs-lscroll dan #zcShopOv #shpPanel.zs-lscroll::after (variabel --zs-pad). DIUBAH: zcShopOpen() memanggil zcShopFitStart(), zcShopClose() memanggil zcShopFitStop() dan mengembalikan #shpPanel ke keadaan semula. DIHAPUS: tidak ada. kz-build: jastip-v4-20261216-cm-scroll-daftar.
  * Preview Gelembung: ikon, ukuran gelembung, nama, dan wallpaper (16 Des 2026, permintaan pemilik: (1) ikon saya dan lawan di gelembung memakai Koleksi 231; (2) gelembung di layar saya dan layar orang lain harus sama besar; (3) nama saya di layar orang lain polos, bukan gaya nama yang dipakai; (4) wallpaper tanpa teks "Wallpaper di layar kamu"). DITAMBAH: pvAvatar() di window.zcPreviewRows (avatar preview diganti logo bernama Koleksi 231), aturan #zcChat .zc-row .zc-bub[data-bubble]:not([data-bubble=""]) (border dan bayangan gelembung berwarna sama untuk saya dan lawan), aturan #zcChatPv .zc-name-line dan #zcChatPv .zc-name-line .zc-nm (nama satu baris, tidak melebarkan gelembung). DIUBAH: phone() di chatPvRender() hanya membuat figcaption bila ada label. DIHAPUS: teks figcaption "Wallpaper di layar kamu", pemanggilan ncApply() pada nama preview di window.zcPreviewRows. Jangan dikembalikan. kz-build: jastip-v4-20261216-cm-preview-koleksi231.
@@ -575,7 +576,7 @@ D. CHECKLIST SEBELUM MENGIRIM HASIL
 ##########################################################################
 -->
 <html lang="id"><head>
-<meta name="kz-build" content="jastip-v4-20261216-cm-wallpaper-galeri">
+<meta name="kz-build" content="jastip-v4-20261216-shop-scroll-banner">
 <style id="kz-enter-css">#zauGate.zau-leaving{opacity:0!important;transform:scale(1.03);pointer-events:none;transition:opacity .32s ease,transform .32s ease}@keyframes kzEnterRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}html.kz-enter #home>.hdp,html.kz-enter #home>.hm-section-lbl,html.kz-enter #home>.hm-spot,html.kz-enter #home>.hmg,html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu,html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation:kzEnterRise .46s var(--ease-out) both}html.kz-enter #home>.hm-section-lbl{animation-delay:.06s}html.kz-enter #home>.hm-spot{animation-delay:.1s}html.kz-enter #home>.hmg{animation-delay:.16s}html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu{animation-delay:.22s}html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation-delay:.28s}@media (prefers-reduced-motion:reduce){.page.active,.page.active:has(>.zo-fab)>*:not(.zo-fab){animation:none!important}#zauGate.zau-leaving{transition:none}html.kz-enter #home>*{animation:none!important}}</style>
 <script id="kz-sb-pause">
 /* ===== MODE TAMU OTOMATIS SUPABASE (cek kesehatan) =====
@@ -2606,6 +2607,9 @@ arm();if(document.readyState==='loading')document.addEventListener('DOMContentLo
 #shopTab .shp-note{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(124,255,160,.06);border:1px solid rgba(124,255,160,.18);font-size:11px;line-height:1.5;color:#b9e8c6}
 #shopTab .shp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #shopTab .shp-grid.shp-behind{height:0;overflow:hidden;visibility:hidden}
+#shopTab.shp-fit{padding-bottom:16px;margin-bottom:calc(-1*var(--shp-gap,0px))}
+#shopTab .shp-fit{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-content:start;grid-auto-rows:max-content;padding:2px}
+#shopTab .shp-fit::after{content:"";display:block;grid-column:1/-1;height:var(--shp-pad,0px)}
 #shopTab .shp-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:14px;background:#121114;border:1px solid rgba(255,255,255,.09)}
 #shopTab .shp-card.on{border-color:#ff3b3b;box-shadow:0 0 0 1px #ff3b3b}
 #shopTab .shp-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#171214}
@@ -5225,6 +5229,7 @@ function diaEff(p){return typeof window.getDiamondPackPrice==='function'?window.
 function diaPay(p){return p.lk||diaEff(p)}
 var WA='6283800287738',ICON='zusmo-asset/onzrii.png';
 var tab='banner',onOk=null,io=null,tryLook='';
+var fit={raf:0,pr:0,k:0,L:null,bd:null,ro:null,set:[]};
 var $=function(i){return document.getElementById(i)};
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function fmt(n){return (+n||0).toLocaleString('id-ID')}
@@ -5628,6 +5633,7 @@ function render(){
   if(tab==='wall')wallMark();
   pvRender();
   chatPvRender();
+  fitSched();
 }
 /* Kartu banner dibuat sekali lalu dipertahankan: ganti tab tidak memuat ulang gambar. Yang diperbarui hanya status Pakai/Dipakai. */
 var banSig='';
@@ -5797,6 +5803,61 @@ document.addEventListener('click',function(e){
   else if(a==='streak-reload'&&window.kzsStreakShop)window.kzsStreakShop.refresh().then(render);
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('shpSheet')&&$('shpSheet').classList.contains('open'))closeSheet()});
+
+/* Daftar produk punya scroll sendiri di bawah bar tab: Banner (#shpBan), Bingkai dan Nama (#shpPanel); di Kartu Saya juga Gelembung. Menggulung dari bawah bar tab hanya menggeser daftar, preview dan bar diam. Menggulung dari atas bar menggeser seluruh halaman (jendela di halaman Shop, .zs-bd di Kartu Saya). Wallpaper, Diamond, Streak tidak diubah.
+   SATU mesin untuk dua tempat. Tinggi daftar = ruang tampak dikurangi bar, dihitung untuk posisi gulir paling bawah (bar tab menempel di tepi atas area tampak). Ruang kosong di bawah halaman (padding .container dan body untuk bar bawah, bar bawah tidak tampil di Shop) ditutup margin negatif #shopTab (--shp-gap) supaya daftar sampai ke tepi layar. Ruang kosong di ujung daftar (--shp-pad) menyusut sesuai bagian daftar yang masih di bawah tepi layar. Ukuran dari getBoundingClientRect, k = rasio px tampilan per px CSS (zoom .8 di Kartu Saya). */
+function fitPad(){
+  var L=fit.L;if(!L||!fit.k)return;
+  var bottom=fit.bd?fit.bd.getBoundingClientRect().bottom:window.innerHeight;
+  L.style.setProperty('--shp-pad',(Math.max(0,L.getBoundingClientRect().bottom-bottom)/fit.k)+'px');
+}
+function fitSched(){if(fit.raf)return;fit.raf=requestAnimationFrame(function(){fit.raf=0;fitRun()})}
+function fitRun(){
+  var T=$('shopTab'),P=$('shpPanel'),B=$('shpBan'),bar=T&&T.querySelector('.shp-tabs');
+  if(!T||!P||!B||!bar)return;
+  var ov=T.closest('#zcShopOv'),bd=ov?ov.querySelector('.zs-bd'):null;
+  if(bd!==fit.bd){
+    if(fit.bd)fit.bd.removeEventListener('scroll',fitPad);
+    fit.bd=bd;if(bd)bd.addEventListener('scroll',fitPad,{passive:true});
+  }
+  if(!T.getClientRects().length)return;
+  var se=document.scrollingElement||document.documentElement,sc=bd||se,st=sc.scrollTop;
+  T.style.removeProperty('--shp-gap');
+  var on=tab==='banner'||tab==='frame'||tab==='name'||tab==='bubble';
+  var L=tab==='banner'?B:P,O=L===B?P:B;
+  O.classList.remove('shp-fit');O.style.height='';O.style.removeProperty('--shp-pad');
+  fit.k=0;fit.L=null;
+  if(T.classList.contains('shp-fit')!==on)T.classList.toggle('shp-fit',on);
+  if(L.classList.contains('shp-fit')!==on)L.classList.toggle('shp-fit',on);
+  L.style.removeProperty('--shp-pad');
+  if(!on){L.style.height='';return}
+  L.style.height='100px';
+  var r=L.getBoundingClientRect(),k=r.height/100;
+  if(!(k>0)){L.style.height='';return}
+  var tr=T.getBoundingClientRect(),cs=getComputedStyle(T),padT=(parseFloat(cs.paddingTop)||0)*k,padB=(parseFloat(cs.paddingBottom)||0)*k;
+  var above=r.top-bar.getBoundingClientRect().top,after=Math.max(0,tr.bottom-padB-r.bottom),vt,vb,gap=0;
+  if(bd){var br=bd.getBoundingClientRect();vt=br.top;vb=br.bottom}
+  else{
+    var tb=$('topbarPro');vt=tb?tb.getBoundingClientRect().bottom:0;vb=window.innerHeight;
+    L.style.height='4000px';
+    gap=Math.max(0,se.scrollHeight-(se.scrollTop+T.getBoundingClientRect().bottom));
+    T.style.setProperty('--shp-gap',(gap/k)+'px');
+  }
+  L.style.height=(Math.max((vb-padB-after)-(vt+padT+above),120*k)/k)+'px';
+  fit.k=k;fit.L=L;
+  if(sc.scrollTop!==st)sc.scrollTop=st;
+  fitPad();
+  if(window.ResizeObserver){
+    var els=(bd?[bd,bar,$('zcProfileSheet'),$('zcChatPv')]:[bar,$('shpPv')]).filter(Boolean);
+    if(els.length!==fit.set.length||els.some(function(e,i){return e!==fit.set[i]})){
+      if(!fit.ro)fit.ro=new ResizeObserver(fitSched);
+      fit.ro.disconnect();els.forEach(function(e){fit.ro.observe(e)});fit.set=els;
+    }
+  }
+}
+window.addEventListener('resize',fitSched);
+window.addEventListener('scroll',function(){if(fit.pr||!fit.L||fit.bd)return;fit.pr=requestAnimationFrame(function(){fit.pr=0;fitPad()})},{passive:true});
+document.addEventListener('animationend',function(e){if(e.target&&e.target.id==='shopTab')fitSched()});
 
 window.renderShop=function(){window.kzLook.expire();tryLook='';pvBan='';pvFrame='';closeSheet();render()};
 window.openShopDiamond=function(){closeRedeemModal();if(window.closeDailyClaim)window.closeDailyClaim();tab='diamond';showPage('shopTab');window.renderShop()};
@@ -15771,45 +15832,9 @@ function zcShopOpen(){
  if(window.renderShop)window.renderShop();
  var cur=tab.querySelector('.shp-tab[aria-selected="true"]');
  if(cur&&/^(diamond|streak)$/.test(cur.dataset.shp))tab.querySelector('[data-shp="banner"]').click();
- zcPvPaint();zcPvLoad(me);zcShopFitStart(ov,tab);
+ zcPvPaint();zcPvLoad(me);
 }
 var zcPfHome=document.createComment('zcProfileSheet'),zcPvTry={};
-/* Kartu Saya: daftar produk (Banner, Bingkai, Nama, Gelembung) punya scroll sendiri di bawah bar tab; preview dan bar tidak ikut bergeser. Menyentuh preview atau bar menggulung seluruh halaman. Wallpaper tidak diubah.
-   Tinggi daftar = tinggi area gulir dikurangi bar; ruang kosong di ujung daftar (--zs-pad) menyusut sesuai bagian daftar yang sudah tampak. Semua ukuran dari getBoundingClientRect, k = rasio px tampilan per px CSS (zoom .8). */
-var zcShopFx=null;
-function zcShopFit(){
- var fx=zcShopFx,ov=document.getElementById('zcShopOv');if(!fx||!ov)return;
- var bd=ov.querySelector('.zs-bd'),tab=document.getElementById('shopTab'),p=document.getElementById('shpPanel'),sel=tab&&tab.querySelector('.shp-tab[aria-selected="true"]');
- if(!bd||!tab||!p)return;
- var pv=document.getElementById('zcChatPv');if(pv&&fx.pv!==pv){fx.pv=pv;fx.ro.observe(pv);}
- var on=!!sel&&sel.dataset.shp!=='wall';
- p.classList.toggle('zs-lscroll',on);
- fx.k=0;
- if(!on){p.style.height='';p.style.removeProperty('--zs-pad');return;}
- p.style.height='100px';p.style.removeProperty('--zs-pad');
- var k=p.getBoundingClientRect().height/100;if(!(k>0))return;
- var fixed=tab.getBoundingClientRect().height-p.getBoundingClientRect().height,room=bd.getBoundingClientRect().height-fixed;
- p.style.height=(Math.max(room,120*k)/k)+'px';
- fx.k=k;zcShopPad();
-}
-function zcShopPad(){
- var fx=zcShopFx,ov=document.getElementById('zcShopOv');if(!fx||!fx.k||!ov)return;
- var bd=ov.querySelector('.zs-bd'),p=document.getElementById('shpPanel');if(!bd||!p)return;
- p.style.setProperty('--zs-pad',(Math.max(0,p.getBoundingClientRect().bottom-bd.getBoundingClientRect().bottom)/fx.k)+'px');
-}
-function zcShopFitStart(ov,tab){
- var bd=ov.querySelector('.zs-bd'),fx=zcShopFx={k:0,raf:0,pv:null};
- fx.sched=function(){if(fx.raf)return;fx.raf=requestAnimationFrame(function(){fx.raf=0;zcShopFit();});};
- fx.mo=new MutationObserver(fx.sched);fx.mo.observe(tab,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-selected']});fx.mo.observe(bd,{childList:true});
- fx.ro=new ResizeObserver(fx.sched);fx.ro.observe(bd);fx.ro.observe(document.getElementById('zcProfileSheet'));
- bd.addEventListener('scroll',zcShopPad,{passive:true});
- fx.sched();
-}
-function zcShopFitStop(){
- var fx=zcShopFx;if(!fx)return;
- fx.mo.disconnect();fx.ro.disconnect();cancelAnimationFrame(fx.raf);zcShopFx=null;
- var p=document.getElementById('shpPanel');if(p){p.classList.remove('zs-lscroll');p.style.height='';p.style.removeProperty('--zs-pad');}
-}
 /* Preview = kartu profil asli, digambar seperti yang dilihat orang lain */
 function zcPvPaint(){
  var pf=document.getElementById('zcProfileSheet'),me=S.me&&S.me.id;
@@ -15841,7 +15866,6 @@ async function zcPvLoad(me){
 window.addEventListener('zusmo:shoppv',function(e){zcPvTry=e.detail||{};zcPvPaint();});
 function zcShopClose(){
  var ov=document.getElementById('zcShopOv');if(!ov)return;
- zcShopFitStop();
  var tab=document.getElementById('shopTab'),bb=tab.querySelector('[data-shp="bubble"]');
  if(bb.getAttribute('aria-selected')==='true')tab.querySelector('[data-shp="banner"]').click();
  bb.remove();
@@ -27275,8 +27299,6 @@ html.zc-on #zcChat .zc-shell>#zcShopOv{position:absolute;left:0;right:0;top:34px
 #zcShopOv .zs-hd button{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border:0;border-radius:10px;background:rgba(255,255,255,.07);color:#fff;font:600 11px Inter,system-ui,sans-serif;cursor:pointer}
 #zcShopOv .zs-bd{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;zoom:.8;padding:0 10px}
 #zcShopOv #shopTab{animation:none;transform:none;padding-bottom:16px}
-#zcShopOv #shpPanel.zs-lscroll{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px}
-#zcShopOv #shpPanel.zs-lscroll::after{content:"";display:block;height:var(--zs-pad,0px)}
 #zcChat .zc-row .zc-bub[data-bubble]:not([data-bubble=""]){border:1px solid rgba(255,255,255,.14);box-shadow:0 2px 8px rgba(0,0,0,.32)}
 #zcChat .zc-row .zc-bub[data-bubble="laut"]{background:linear-gradient(135deg,#14629c,#0c3f6b)}
 #zcChat .zc-row .zc-bub[data-bubble="hutan"]{background:linear-gradient(135deg,#1c7a4f,#0f4a31)}
