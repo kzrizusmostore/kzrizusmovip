@@ -27227,6 +27227,114 @@ html.zc-on #zcChat .zc-shell>#zcLcvOv .lv-sh,html.zc-on #zcChat .zc-shell>.zcp-o
 #zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet>.zc-pf-join[hidden]{display:none}
 #zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet>.zc-pf-full{min-height:32px;margin-top:8px;font-size:.72rem}
 </style>
+<style id="kz-profile-card-v2">
+/* Kartu profil Live Chat / Community: tampilan baru sesuai contoh "Kartu profil Zusmo - Main" (16 Des 2026).
+   HANYA tampilan: markup, ID, dan logika JS tidak diubah. Banner (gambar/video), bingkai avatar, catatan "Hi semua",
+   lencana MAX + rank, nama berwarna, tautan, statistik, musik, gelar, dan tanggal gabung tetap memakai data yang sama.
+   Selector memakai #zcProfileSheet dua kali agar menang atas blok kz-profile-compact dan blok lama lainnya. */
+
+/* ----- badan kartu ----- */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet{width:min(100%,358px);padding:0 14px 14px;display:flex;flex-direction:row;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;column-gap:8px;text-align:left;border-radius:24px;background:#121214;border:1px solid #27272a;box-shadow:0 24px 64px rgba(0,0,0,.6)}
+#zcChat #zcProfileSheet#zcProfileSheet.zc-bot .zc-psheet{border-color:rgba(139,123,255,.28)}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>*{flex:0 0 100%;min-width:0}
+
+/* ----- banner ----- */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-cover{height:118px;border-radius:23px 23px 0 0}
+#zcChat #zcProfileSheet#zcProfileSheet:not(.has-banner) .zc-pf-cover{background:linear-gradient(180deg,hsl(var(--pf-h) 70% 36%),hsl(var(--pf-h) 62% 22%));-webkit-mask-image:none;mask-image:none}
+#zcChat #zcProfileSheet#zcProfileSheet.has-banner .zc-pf-cover::after{background:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,0) 45%,rgba(18,18,20,.35))}
+
+/* tombol tutup: bulat 44px, kanan atas banner */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-x{display:grid;top:8px;right:8px;width:44px;height:44px;font-size:18px;color:#fff;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12);z-index:5}
+
+/* lencana role (MAX) + ikon rank: kiri atas banner */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-role{position:absolute;top:12px;left:12px;right:auto;margin:0;z-index:3;display:flex;flex:none;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:6px}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-role .zc-role-badge{height:26px;box-sizing:border-box;padding:0 11px;font-size:11px;gap:5px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-role .zc-bd-ic,#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-role .zc-bd-ic img{width:34px;height:34px}
+
+/* ----- baris avatar: foto bertumpuk di banner, ikon streak + tombol Ikuti di kanan ----- */
+#zcChat #zcProfileSheet#zcProfileSheet :is(.zc-pf-bar,.zc-pf-side){display:contents}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet .zc-pf-avwrap{order:1;flex:0 0 auto;margin-top:70px;z-index:2}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet .zc-pf-avwrap .zc-pf-av{flex:0 0 96px;flex-basis:96px;width:96px;height:96px;font-size:2.4rem;box-shadow:0 0 0 4px #121214}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-dot{width:18px;height:18px;border:3px solid #121214;right:3px;bottom:3px}
+
+/* catatan "Hi semua": di kanan atas avatar */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-note{left:72px;bottom:64px;max-width:150px;padding:5px 11px;border-radius:14px 14px 14px 4px;font-size:12px;font-weight:600;line-height:1.3;text-align:left}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-note::before{display:none}
+
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-streak{order:2;flex:0 0 auto;margin:124px 0 0 auto}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-streak:empty{display:none}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-streak .zc-bd-st{width:44px;height:44px;padding:0;border-radius:50%;background:#1f1f23;border:1px solid #3f3f46;font-size:20px}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions{order:3;flex:0 0 auto;width:auto;display:flex;gap:8px;margin:124px 0 0}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-streak:empty+.zc-pf-actions{margin-left:auto}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions[hidden]{display:none}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions>button{width:auto;height:44px;min-height:44px;padding:0 26px;border:0;border-radius:99px;font-size:14px;font-weight:700;background:#c53a34;color:#fff;box-shadow:none}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions>button[hidden]{display:none}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions .zc-pf-follow[data-state="following"]{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions .zc-pf-follow[data-state="confirm"]{background:rgba(238,61,61,.14);border:1px solid rgba(238,61,61,.55);color:#ff8f8f}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions>button:disabled{opacity:.6}
+#zcChat #zcProfileSheet#zcProfileSheet.zc-bot .zc-pf-actions{order:9;flex:0 0 100%;width:100%;margin:14px 0 0}
+#zcChat #zcProfileSheet#zcProfileSheet.zc-bot .zc-pf-actions>button{width:100%;height:46px;border-radius:15px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12)}
+
+/* ----- nama + username + status ----- */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-id{order:4;display:block;margin-top:10px}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-name{display:block;margin:0;font-size:19px;font-weight:800;line-height:1.25;letter-spacing:-.01em;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-meta{display:flex;flex-wrap:wrap;align-items:center;column-gap:5px;margin-top:2px}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-user{margin:0;justify-content:flex-start;text-align:left;font-size:12px;color:#a1a1aa}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-status{margin:0;font-size:12px;color:#a1a1aa}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-status:not(:empty)::before{content:"· "}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-status:empty{display:none}
+
+/* ----- bio + tautan dalam satu baris ----- */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-about{order:5;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:2px;margin-top:8px;font-size:12px}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-about:not(:has(.zc-pf-bio:not([hidden]),.zc-pf-link:not([hidden]))){display:none}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-bio{flex:0 1 auto;max-width:100%;margin:0;padding:0;font-size:12px;line-height:1.4;color:#e4e4e7;text-align:left;-webkit-line-clamp:3}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-bio[hidden]{display:none}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-links{width:auto;min-width:0;display:flex;flex-direction:row;align-items:flex-start;margin:0}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-link{margin:0;font-size:12px;font-weight:600;color:#6ea8ff}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-link[hidden]{display:none}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-bio:not([hidden])+.zc-pf-links .zc-pf-link::before{content:"·";font-family:inherit;font-weight:700;font-size:12px;color:#a1a1aa;margin-right:-1px}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-hint{order:6;margin-top:6px;font-size:11px;text-align:left}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-hint:empty{display:none}
+
+/* ----- statistik: Pengikut, Mengikuti, Suka ----- */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-stats{order:7;display:flex;flex-wrap:nowrap;align-items:baseline;gap:16px;margin-top:10px;padding:0;border:0;border-radius:0;background:none}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-stats>div:nth-child(2){order:-1}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-stats>div,#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-like{flex-direction:row;align-items:baseline;gap:4px;padding:0;border-radius:0;white-space:nowrap}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-like{padding:8px 0;margin:-8px 0}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-stats>*+*::before{display:none}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-stats b{font-size:14px;font-weight:700}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-like b i{font-size:12px}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-like.on b{color:#ff5a6a}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-stats span{font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:#a1a1aa}
+
+/* ----- musik: pil penuh dengan tombol putar bulat ----- */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-music{order:8;margin-top:12px}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-music:not(:has(.kzdm:not([hidden]))){display:none}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-music .kzdm{margin:0;width:100%;max-width:100%}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-music .kzdm[hidden]{display:none}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-music .kzdm-pill{width:100%;height:54px;padding:5px 5px 5px 14px;gap:10px;justify-content:flex-start;border:0;border-radius:99px;background:#1c1c20;color:#fafafa;font:600 13px 'Inter','Outfit',system-ui,sans-serif}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-music .kzdm-ic{width:18px;height:18px;font-size:15px;color:#f87171}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-music .kzdm-name{flex:1 1 auto;min-width:0;max-width:none;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-music .kzdm-pill::after{content:"\f04b";font-family:"Font Awesome 6 Free","Font Awesome 5 Free",FontAwesome;font-weight:900;font-style:normal;flex:0 0 44px;width:44px;height:44px;box-sizing:border-box;padding-left:2px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;background:#c53a34;color:#fff;-webkit-font-smoothing:antialiased}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-music .kzdm-pill.on::after{content:"\f04c";padding-left:0}
+
+/* ----- gelar ----- */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-titles{order:9;justify-content:flex-start;gap:4px;margin-top:12px;padding-top:0;border:0;opacity:1}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-titles .dpt{font-size:10.5px;padding:3px 9px;gap:4px;border-width:1px}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-titles .zc-pf-empty{font-size:10.5px;padding:3px 10px}
+
+/* ----- gabung sejak: teks kecil di bawah ----- */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-join{order:10;position:static;display:flex;justify-content:flex-start;gap:4px;width:auto;margin:10px 0 0;padding:0;border-radius:0;background:none;font-size:11px;color:#8b8b93}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-join[hidden]{display:none}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-join span{display:block;gap:0;font-size:11px;font-weight:500;color:#8b8b93;text-transform:lowercase}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-join span::first-letter{text-transform:uppercase}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-join span i{display:none}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-join b{font-size:11px;font-weight:500;color:#8b8b93}
+
+/* ----- tombol moderasi (admin) ----- */
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-full{order:11;min-height:40px;margin-top:10px;font-size:.8rem;border-radius:13px}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-full[hidden]{display:none}
+</style>
 <style id="kz-group-compact">
 /* Info grup & Aturan grup: ukuran lebih ringkas (16 Des 2026) */
 #zcGroupMembersModal .zc-gm-top{gap:4px;padding:calc(env(safe-area-inset-top,0px) + 4px) 6px 4px}
