@@ -4415,28 +4415,27 @@ AccessTokenDua
         <span class="zc-pf-dot" id="zcSheetDot" data-on="0" aria-hidden="true"></span>
         <div class="zc-pf-note" id="zcSheetNote" hidden><span class="zc-pf-note-e" id="zcSheetNoteE" hidden></span><span id="zcSheetNoteT"></span></div>
       </div>
-      <div class="zc-pf-side">
-        <span class="zc-pf-streak" id="zcSheetStreak"></span>
-        <div class="zc-pf-actions" id="zcPfActions" role="group" aria-label="Aksi profil">
-        <button type="button" class="zc-pf-follow" id="zcSheetFollow" data-state="follow"><i class="fa-solid fa-user-plus"></i> Ikuti</button>
-        <button type="button" class="zc-sheet-chat" id="zcSheetChat"><i class="fa-solid fa-message"></i> Chat Pribadi</button>
-      </div>
-      </div>
-      <b class="zc-pf-name" id="zcSheetName">…</b>
-      <div class="zc-pf-meta"><span class="zc-pf-user" id="zcSheetUser"></span><small class="zc-pf-status" id="zcSheetStatus">…</small></div>
+      <div class="zc-pf-id"><b class="zc-pf-name" id="zcSheetName">…</b><div class="zc-pf-meta"><span class="zc-pf-user" id="zcSheetUser"></span><small class="zc-pf-status" id="zcSheetStatus">…</small></div></div>
       <div class="zc-pf-role" id="zcSheetRole"></div>
-      <p class="zc-pf-bio" id="zcSheetBio" hidden></p>
+      <div class="zc-pf-about"><p class="zc-pf-bio" id="zcSheetBio" hidden></p>
       <div class="zc-pf-links" id="zcPfLinks">
         <a class="zc-pf-link" id="zcSheetLink" target="_blank" rel="noopener noreferrer nofollow" hidden></a>
         
-      </div>
+      </div></div>
       <div class="zc-pf-hint" id="zcSheetHint" role="status" aria-live="polite"></div>
       <div class="zc-pf-stats" id="zcPfStats">
         <div><b id="zcPfFollowing">0</b><span>Mengikuti</span></div>
         <div><b id="zcPfFollowers">0</b><span>Pengikut</span></div>
         <button type="button" class="zc-pf-like" id="zcPfLike" aria-pressed="false" aria-label="Beri suka"><b id="zcPfLikes"><i class="fa-regular fa-heart" aria-hidden="true"></i> 0</b><span>Suka</span></button>
       </div>
-      <div class="zc-pf-music" id="zcSheetMusic"></div>
+      <div class="zc-pf-bar"><div class="zc-pf-side">
+        <span class="zc-pf-streak" id="zcSheetStreak"></span>
+        <div class="zc-pf-actions" id="zcPfActions" role="group" aria-label="Aksi profil">
+        <button type="button" class="zc-pf-follow" id="zcSheetFollow" data-state="follow"><i class="fa-solid fa-user-plus"></i> Ikuti</button>
+        <button type="button" class="zc-sheet-chat" id="zcSheetChat"><i class="fa-solid fa-message"></i> Chat Pribadi</button>
+      </div>
+      </div>
+      <div class="zc-pf-music" id="zcSheetMusic"></div></div>
       <div class="zc-pf-titles" id="zcSheetTitles"></div>
       <div class="zc-pf-join" id="zcPfJoinRow" hidden><span><i class="fa-regular fa-calendar" aria-hidden="true"></i>Gabung Sejak</span><b id="zcPfJoin"></b></div>
       <button type="button" class="zc-pf-full zc-pf-mod" id="zcSheetMod" hidden><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Moderasi pengguna</button>
@@ -18497,7 +18496,7 @@ function paintProfile(uid,loading){
  paintBanner($('zcProfileSheet'),document.querySelector('#zcProfileSheet .zc-pf-cover-vid'),zcShowFor(uid,'banner')?bannerVideoFor(p.id||uid):'');
  var _mb=$('zcSheetMod');if(_mb)_mb.hidden=!(S.me&&S.me.is_admin&&!mine);
  var isOn=!mine&&!!S.online[uid];$('zcSheetDot').dataset.on=isOn?'1':'0';
- $('zcSheetStatus').textContent=mine?'':(S.online[uid]?'Online':(p.last_seen?'Terakhir aktif '+ago(p.last_seen):'Offline'));
+ $('zcSheetStatus').textContent=mine?'':(S.online[uid]?'Online':(p.last_seen?'Aktif '+ago(p.last_seen):'Offline'));
  renderRoleInto($('zcSheetRole'),p);renderTitlesInto($('zcSheetTitles'),zcShowFor(uid,'titles')?p.titles:[]);try{zcBadgesPaint(p.id||uid,mine);}catch(e){}
   var _bv=zcShowFor(uid,'bio')?p.bio:'';if(!_bv&&mine){try{_bv=localStorage.getItem('dpBio');}catch(e){}}
   var _bt=String(_bv||'').replace(/\r/g,'').split('\n').map(function(l){return l.replace(/\s+/g,' ').trim();}).filter(Boolean).join('\n').slice(0,160),_bn=$('zcSheetBio');if(_bn){_bn.textContent=_bt;_bn.title=_bt;_bn.hidden=!_bt;_bn.classList.remove('open');_bn.onclick=function(){this.classList.toggle('open');};}
@@ -27175,43 +27174,58 @@ html.zc-on #zcChat .zc-shell>#zcLcvOv .lv-sh,html.zc-on #zcChat .zc-shell>.zcp-o
 #zcChat #zcProfileSheet .zc-pf-titles{margin-top:10px;padding-top:8px}
 #zcChat #zcProfileSheet .zc-pf-titles .dpt{font-size:.6rem;padding:3px 8px}
 #zcChat #zcProfileSheet .zc-pf-full{min-height:40px;margin-top:8px;font-size:.8rem;border-radius:13px}
-/* Susunan padat-rapi: lencana di banner, streak & Ikuti di samping foto */
-#zcChat #zcProfileSheet .zc-pf-side,#zcChat #zcProfileSheet .zc-pf-meta{display:contents}
+/* Kartu profil melebar (landscape): lencana di kanan, tanpa tombol X (tutup = ketuk luar kartu) */
+#zcChat #zcProfileSheet .zc-pf-x{display:none}
+#zcChat #zcProfileSheet{padding-left:8px;padding-right:8px}
+#zcChat #zcProfileSheet :is(.zc-pf-id,.zc-pf-about,.zc-pf-bar,.zc-pf-side,.zc-pf-meta){display:contents}
 #zcChat #zcProfileSheet.zc-bot :is(#zcSheetStreak,#zcSheetMusic){display:none}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet{width:min(100%,328px);align-items:stretch;text-align:left}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-cover,#zcChat #zcProfileSheet:not(.zc-bot).has-banner .zc-pf-cover{height:104px}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet .zc-pf-avwrap,#zcChat #zcProfileSheet:not(.zc-bot).has-banner .zc-psheet .zc-pf-avwrap{align-self:flex-start;margin-top:60px}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-role{position:absolute;top:10px;left:10px;right:46px;margin:0;z-index:3;justify-content:flex-start;gap:6px}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet{width:min(100%,372px);flex-direction:row;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;column-gap:10px;padding:0 12px 10px;text-align:left;border-radius:22px}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet>*{flex:0 0 100%;min-width:0}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-cover,#zcChat #zcProfileSheet:not(.zc-bot).has-banner .zc-pf-cover{height:72px;border-radius:22px 22px 0 0}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet .zc-pf-avwrap,#zcChat #zcProfileSheet:not(.zc-bot).has-banner .zc-psheet .zc-pf-avwrap{flex:0 0 72px;margin-top:36px}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet .zc-pf-avwrap .zc-pf-av,#zcChat #zcProfileSheet:not(.zc-bot).has-banner .zc-psheet .zc-pf-avwrap .zc-pf-av{flex:0 0 72px;width:72px;height:72px;font-size:1.9rem}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet>.zc-pf-id{display:block;flex:1 1 0;margin-top:76px}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-name{display:block;margin:0;font-size:1rem;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-meta{display:flex;flex-wrap:wrap;align-items:center;column-gap:5px}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-user{margin:0;justify-content:flex-start;font-size:.7rem}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-status{margin:0;font-size:.62rem}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-status:not(:empty)::before{content:"· "}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet>.zc-pf-role{position:absolute;top:10px;right:10px;margin:0;z-index:3;justify-content:flex-end;flex-wrap:nowrap;gap:6px}
 #zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-role .zc-role-badge{box-shadow:0 2px 8px rgba(0,0,0,.55)}
 #zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-role .zc-bd-ic{filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-side{display:flex;align-items:center;gap:8px;position:absolute;top:110px;right:14px;z-index:2}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet>.zc-pf-about{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;margin-top:6px}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-bio{margin:0;padding:0;text-align:left;-webkit-line-clamp:2;font-size:.7rem}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-bio.open{display:block}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-links{width:auto;min-width:0;align-items:flex-start}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-link{margin:0;font-size:.7rem}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-hint:empty{display:none}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-stats{display:flex;flex-wrap:nowrap;column-gap:12px;margin-top:5px;padding:0;border:0}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-stats>div,#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-like{flex-direction:row;align-items:baseline;gap:3px;padding:1px 0;white-space:nowrap}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-stats>*+*::before{display:none}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-stats b{font-size:.78rem}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-like b i{font-size:.72rem}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-stats span{font-size:.62rem;letter-spacing:0;text-transform:none}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet>.zc-pf-bar{display:flex;align-items:center;gap:8px;margin-top:8px}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-side{display:flex;flex:none;align-items:center;gap:8px}
 #zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-streak:empty{display:none}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-streak .zc-bd-st{width:36px;height:36px;padding:0;font-size:17px}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-streak .zc-bd-st{width:34px;height:34px;padding:0;font-size:16px}
 #zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-side .zc-pf-actions{width:auto;margin:0}
 #zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-side .zc-pf-actions[hidden]{display:none}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-side .zc-pf-actions>button{width:auto;height:36px;min-height:36px;padding:0 18px;font-size:.8rem;border-radius:99px}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-side .zc-pf-actions>button{width:auto;height:34px;min-height:34px;padding:0 16px;font-size:.76rem;border-radius:99px}
 #zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-side .zc-pf-actions>button[hidden]{display:none}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-name{align-self:flex-start;text-align:left;margin-top:8px}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-meta{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-user{margin:0;justify-content:flex-start}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-status{margin:0;font-size:.66rem}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-status:not(:empty)::before{content:"· "}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-bio{margin-top:6px;padding:0;text-align:left}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-links{align-items:flex-start}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-link{margin-top:4px}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-hint:empty{display:none}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-stats{display:flex;flex-wrap:wrap;column-gap:14px;margin-top:8px;padding:0;border:0}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-stats>div,#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-like{flex-direction:row;align-items:baseline;gap:4px;padding:3px 0}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-stats>*+*::before{display:none}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-stats b{font-size:.84rem}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-stats span{font-size:.66rem;letter-spacing:0;text-transform:none}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-music .kzdm{margin-top:6px;width:100%}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-music{flex:1 1 0;min-width:0}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-music .kzdm{margin:0;width:100%}
 #zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-music .kzdm[hidden]{display:none}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-music .kzdm-pill{width:100%;justify-content:flex-start;height:36px}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-titles{justify-content:flex-start;margin-top:10px;padding-top:8px;gap:4px}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-titles .dpt{font-size:.56rem;padding:2px 7px;gap:4px;border-width:1px}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-join{justify-content:flex-start;gap:6px;margin-top:8px;padding:0;font-size:.66rem}
-#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-join[hidden]{display:none}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-music .kzdm-pill{width:100%;justify-content:flex-start;height:34px;font-size:.72rem}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-music .kzdm-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-titles{justify-content:flex-start;margin-top:8px;padding-top:7px;gap:4px}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-titles .dpt{font-size:.54rem;padding:2px 6px;gap:3px;border-width:1px}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet>.zc-pf-join{position:absolute;top:46px;right:10px;width:auto;margin:0;padding:3px 8px;gap:4px;border-radius:99px;background:rgba(0,0,0,.6);font-size:.56rem;z-index:3}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-join span,#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-join b{color:#fff}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-join span{gap:0;font-size:0}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-pf-join span i{font-size:.58rem;margin:0}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet>.zc-pf-join[hidden]{display:none}
+#zcChat #zcProfileSheet:not(.zc-bot) .zc-psheet>.zc-pf-full{min-height:32px;margin-top:8px;font-size:.72rem}
 </style>
 <style id="kz-group-compact">
 /* Info grup & Aturan grup: ukuran lebih ringkas (16 Des 2026) */
