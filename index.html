@@ -4431,6 +4431,7 @@ AccessTokenDua
       <div class="zc-pf-bar"><div class="zc-pf-side">
         <span class="zc-pf-streak" id="zcSheetStreak"></span>
         <div class="zc-pf-actions" id="zcPfActions" role="group" aria-label="Aksi profil">
+        <button type="button" class="zc-pf-likebtn" id="zcPfLikeBtn" aria-label="Beri suka" aria-pressed="false"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
         <button type="button" class="zc-pf-follow" id="zcSheetFollow" data-state="follow"><i class="fa-solid fa-user-plus"></i> Ikuti</button>
         <button type="button" class="zc-sheet-chat" id="zcSheetChat"><i class="fa-solid fa-message"></i> Chat Pribadi</button>
       </div>
@@ -27273,6 +27274,13 @@ html.zc-on #zcChat .zc-shell>#zcLcvOv .lv-sh,html.zc-on #zcChat .zc-shell>.zcp-o
 #zcChat #zcProfileSheet#zcProfileSheet .zc-pf-streak .zc-bd-n{display:inline;font-size:11px;font-weight:700;line-height:1;white-space:nowrap}
 #zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions{order:3;flex:0 0 auto;width:auto;display:flex;gap:8px;margin:calc(var(--cvh) + 6px) 0 0}
 #zcChat #zcProfileSheet#zcProfileSheet .zc-pf-streak:empty+.zc-pf-actions{margin-left:auto}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions{margin-left:auto;align-items:center}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions>.zc-pf-likebtn{flex:0 0 auto;width:40px;height:44px;min-height:44px;padding:0;border:0;border-radius:0;background:none;color:#ff5a6a;font-size:26px;display:grid;place-items:center;cursor:pointer}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions>.zc-pf-likebtn i{display:block;font-size:26px;line-height:1;color:inherit}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions>.zc-pf-likebtn:active:not(:disabled){transform:scale(.88)}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions>.zc-pf-likebtn:disabled:not(.on){opacity:.45}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions>.zc-pf-likebtn.on:disabled{opacity:1}
+#zcChat #zcProfileSheet#zcProfileSheet.zc-bot .zc-pf-likebtn{display:none}
 #zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions[hidden]{display:none}
 #zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions>button{width:auto;height:44px;min-height:44px;padding:0 20px;border:0;border-radius:99px;font-size:14px;font-weight:700;background:#c53a34;color:#fff;box-shadow:none}
 #zcChat #zcProfileSheet#zcProfileSheet .zc-pf-actions>button[hidden]{display:none}
@@ -27305,15 +27313,15 @@ html.zc-on #zcChat .zc-shell>#zcLcvOv .lv-sh,html.zc-on #zcChat .zc-shell>.zcp-o
 #zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-hint:empty{display:none}
 
 /* ----- statistik: Pengikut, Mengikuti, Suka ----- */
-#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-stats{order:2;flex:1 1 0;min-width:0;height:44px;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:0;margin:calc(var(--cvh) + 6px) 0 0 4px;padding:0;border:0;border-radius:0;background:none}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-stats{order:7;flex:0 0 100%;height:auto;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline;justify-content:flex-start;gap:12px;margin:10px 0 0;padding:0;border:0;border-radius:0;background:none}
 #zcChat #zcProfileSheet#zcProfileSheet .zc-pf-stats>div:nth-child(2){order:-1}
-#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-stats>div,#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-like{flex-direction:row;align-items:baseline;gap:4px;padding:0;margin:0;border-radius:0;white-space:nowrap;line-height:14px}
-#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-like{padding:0;margin:0}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-stats>div,#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-like{flex-direction:row;align-items:baseline;gap:4px;padding:0;margin:0;border-radius:0;white-space:nowrap}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-stats .zc-pf-like{padding:0;margin:0;pointer-events:none;cursor:default}
 #zcChat #zcProfileSheet#zcProfileSheet .zc-pf-stats>*+*::before{display:none}
-#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-stats b{font-size:12.5px;font-weight:700;line-height:14px}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-stats b{font-size:14px;font-weight:700;line-height:inherit}
 #zcChat #zcProfileSheet#zcProfileSheet .zc-pf-like b i{display:none}
 #zcChat #zcProfileSheet#zcProfileSheet .zc-pf-like.on b{color:#ff5a6a}
-#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-stats span{font-size:10px;font-weight:400;letter-spacing:0;text-transform:none;line-height:14px;color:#a1a1aa}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-stats span{font-size:10.5px;font-weight:400;letter-spacing:0;text-transform:none;line-height:inherit;color:#a1a1aa}
 
 /* ----- musik: pil penuh dengan tombol putar bulat ----- */
 #zcChat #zcProfileSheet#zcProfileSheet .zc-pf-music{order:8;margin-top:10px}
@@ -27344,6 +27352,24 @@ html.zc-on #zcChat .zc-shell>#zcLcvOv .lv-sh,html.zc-on #zcChat .zc-shell>.zcp-o
 #zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-full{order:11;min-height:40px;margin-top:10px;font-size:.8rem;border-radius:13px}
 #zcChat #zcProfileSheet#zcProfileSheet .zc-psheet>.zc-pf-full[hidden]{display:none}
 </style>
+<script id="kz-pf-likebtn">
+/* Tombol hati di kartu profil (sebelah Ikuti): meneruskan ketukan ke tombol Suka asli (#zcPfLike) dan menyalin statusnya */
+(function(){
+ var src=document.getElementById('zcPfLike'),btn=document.getElementById('zcPfLikeBtn');
+ if(!src||!btn)return;
+ var ic=btn.querySelector('i');
+ function sync(){
+  var on=src.classList.contains('on');
+  btn.disabled=!!src.disabled;
+  btn.classList.toggle('on',on);
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  if(ic)ic.className='fa-'+(on?'solid':'regular')+' fa-heart';
+ }
+ btn.addEventListener('click',function(e){e.stopPropagation();if(!src.disabled)src.click();});
+ try{new MutationObserver(sync).observe(src,{attributes:true,attributeFilter:['class','disabled','aria-pressed']});}catch(e){}
+ sync();
+})();
+</script>
 <style id="kz-group-compact">
 /* Info grup & Aturan grup: ukuran lebih ringkas (16 Des 2026) */
 #zcGroupMembersModal .zc-gm-top{gap:4px;padding:calc(env(safe-area-inset-top,0px) + 4px) 6px 4px}
