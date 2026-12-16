@@ -40,6 +40,7 @@ A. ATURAN WAJIB (MANDATORY RULES)
 B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
    kecuali pemilik meminta secara eksplisit)
 
+ * Community: bar bawah tetap muncul dan bingkai HP terkunci saat keyboard muncul (16 Des 2026, permintaan pemilik: saat kolom ketik diketuk dan Keyboard Zusmo muncul, bar bawah Home/Progress/Community jangan hilang; bingkai HP harus diam di tempatnya, tidak membesar atau ter-zoom). Penyebab: script zc-phone-js memasang kelas zc-typing di <html> setiap kolom teks fokus (peninggalan era keyboard bawaan HP); kelas itu menyembunyikan .app-bottombar dan membesarkan .zc-shell menjadi 100% tinggi layar. Sejak keyboard Zusmo (#zkb) berada DI DALAM bingkai, mekanisme itu tidak dipakai lagi. DIHAPUS: kelas zc-typing beserta dua aturan CSS-nya di style zc-phone-frame (html.zc-on.zc-typing .app-bottombar dan html.zc-on.zc-typing ... .zc-shell), pendengar focusin dan focusout pada #zcChat di script zc-phone-js, dan pembekuan --zc-w lewat style inline #zcChat saat mengetik. DIUBAH: fit() di zc-phone-js tidak lagi mengecek zc-typing (--zc-nav selalu diukur dari bar bawah). Ukuran bingkai kini hanya dari satu sumber: --zc-w di style zc-phone-frame. kz-build: jastip-v4-20261216-bar-tetap. Jangan dibuat ulang.
  * Info grup dan Aturan grup di dalam bingkai HP (16 Des 2026, permintaan pemilik: jangan melebar/zoom keluar bingkai). DIUBAH: #zcGroupInfoModal dan #zcGroupMembersModal kini dipasang di #zcChat .zc-shell (sebelumnya #zcChat), position:absolute di bawah bilah status dan di atas bilah home bingkai; z-index keyboard #zkb dinaikkan di atas keduanya. DIHAPUS: aturan @media(min-width:560px) dialog Info grup di tengah layar.
  * Keyboard QWERTY buatan di Community (16 Des 2026, permintaan pemilik: keyboard bawaan HP diganti keyboard HTML dengan UI, animasi muncul, dan animasi ketukan yang bagus). DITAMBAH: style id zkb-css dan script id zkb-js (elemen #zkb di dalam #zcChat .zc-shell; lapisan abc, 123, #+=; shift sekali/kunci, hapus tahan, huruf besar otomatis awal kalimat, gelembung huruf, riak ketukan, getar 7 md). Semua kolom teks di #zcChat (kolom ketik Global, Thread, Zusmo AI, pencarian) diberi inputmode="none" lewat script itu supaya keyboard HP tidak muncul. Tidak ada kode lama yang diganti.
  * Media publik = ID saja (16 Des 2026, permintaan pemilik: hemat Supabase, semua yang dipakai akun tampil ke pengguna lain). DITAMBAH: katalog window.ZUSMO_MEDIA (script kz-media-id; avatar, banner, bingkai, gaya nama, Prime, Streak dibaca dari daftar yang sudah ada),  syncLook (rpc zc_set_look: banner_id + frame_id), syncBadges (rpc zc_set_badges: level Prime 0-8 + hari Streak), zcFramePaint/zcAvFrame (bingkai di kartu profil, daftar chat, gelembung), zcBadgesPaint (lencana Prime + Streak di kartu profil), zusmo-media-id.sql. DIUBAH: ZC_PROF_COLS (banner_id, frame_id, prime_level, streak_n), pembangun profil dan refreshProfileMedia memetakan kolom itu, bannerVideoFor memakai banner_id, photoUrlOf selalu kosong. DIHAPUS: unggah foto profil asli ke Supabase Storage (sisa foto lama dibersihkan), pembacaan avatar_url di flushLogos. Jangan dikembalikan.
@@ -564,7 +565,7 @@ D. CHECKLIST SEBELUM MENGIRIM HASIL
 ##########################################################################
 -->
 <html lang="id"><head>
-<meta name="kz-build" content="jastip-v4-20261215-sidebar-flat">
+<meta name="kz-build" content="jastip-v4-20261216-bar-tetap">
 <style id="kz-enter-css">#zauGate.zau-leaving{opacity:0!important;transform:scale(1.03);pointer-events:none;transition:opacity .32s ease,transform .32s ease}@keyframes kzEnterRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}html.kz-enter #home>.hdp,html.kz-enter #home>.hm-section-lbl,html.kz-enter #home>.hm-spot,html.kz-enter #home>.hmg,html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu,html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation:kzEnterRise .46s var(--ease-out) both}html.kz-enter #home>.hm-section-lbl{animation-delay:.06s}html.kz-enter #home>.hm-spot{animation-delay:.1s}html.kz-enter #home>.hmg{animation-delay:.16s}html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu{animation-delay:.22s}html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation-delay:.28s}@media (prefers-reduced-motion:reduce){.page.active,.page.active:has(>.zo-fab)>*:not(.zo-fab){animation:none!important}#zauGate.zau-leaving{transition:none}html.kz-enter #home>*{animation:none!important}}</style>
 <script id="kz-sb-pause">
 /* ===== MODE TAMU OTOMATIS SUPABASE (cek kesehatan) =====
@@ -4141,7 +4142,6 @@ AccessTokenDua
   <div class="zc-body">
     <div class="zc-view active" id="zcConvView">
       <div class="zc-head">
-        <button type="button" class="zc-home-back" id="zcHomeBack" aria-label="Kembali ke halaman utama" title="Kembali"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
         <div class="zc-head-t">
           <div class="zc-title">Live Chat</div>
           <div class="zc-conn" id="zcConn" data-s="wait"><i aria-hidden="true"></i><span id="zcConnTxt">Menghubungkan…</span></div>
@@ -15744,7 +15744,7 @@ MsgList.prototype.buildInto=function(parent,m,prev){
  var divId=o.dividerId?o.dividerId():null;if(divId!=null&&String(divId)===String(m.id)){parent.appendChild(el('div','zc-newdiv',o.dividerLabel?o.dividerLabel():'Pesan baru'));first=true;}
  var row=el('div','zc-row '+(mine?'zc-mine':'zc-other')+(chan?' zc-chan':'')+(first?' zc-first':''));row.dataset.messageId=m.id;row.dataset.senderId=sender;
  var a=null;if(o.showAvatar&&!chan&&!(_isBot&&_priv)){a=avatar(sender,_un,true);if(!first){a.style.opacity='0';a.setAttribute('aria-hidden','true');}else{a.classList.add('zc-profile-target');a.setAttribute('role','button');a.tabIndex=0;a.setAttribute('aria-label','Lihat profil '+(_un||'pengguna'));a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();this.click();}});}row.appendChild(a);a.addEventListener('click',this.profileClick(sender,_un));}
- var bub=el('div','zc-bub');if(!mine&&!chan&&(o.showName||(_isBot&&!_priv)||_isAi)&&first){var nameLine=el('div','zc-name-line');var spf=S.profiles[sender]||{},sdn=_isBot?ZC_BOT_NAME:(_isAi?ZC_AI_NAME:(zcShowFor(sender,'name')&&spf.display_name&&String(spf.display_name).trim())),suser='@'+(m.username||'Pengguna');var nm=el('button','zc-nm',sdn||suser);nm.type='button';nm.style.color='hsl('+hue(sender)+',80%,72%)';if(sdn&&!_isBot&&!_isAi)ncApply(nm,sender,'hsl('+hue(sender)+',80%,72%)');nm.addEventListener('click',this.profileClick(sender,m.username));nameLine.appendChild(nm);if(_isBot)nameLine.appendChild(zcBotCheck('1.02em'));if(!_isBot&&!_isAi&&(zcIsOwnerUser(m.username||spf.username)||(S.owner&&S.owner.uid&&String(sender)===String(S.owner.uid)))){var _vu=String(m.username||spf.username||'').replace(/^@/,'');if(_vu){var _vs=el('span','zc-name-un','@'+_vu);_vs.style.cssText='font-size:.82em;font-weight:500;opacity:.65;margin:0 3px 0 6px';nameLine.appendChild(_vs);}nameLine.appendChild(verifiedBadge('1.02em'));}var role=_isBot?'':chatRoleLabel(m.role_label||m.role||'');if(role){nameLine.appendChild(zcRoleBadge(role,spf));}if(_isBot){nameLine.appendChild(zcBotChip('BOT'));}if(_isAi){nameLine.appendChild(zcBotChip('AI'));}bub.appendChild(nameLine);}
+ var bub=el('div','zc-bub');if(!mine&&!chan&&(o.showName||(_isBot&&!_priv)||_isAi)&&first){var nameLine=el('div','zc-name-line');var spf=S.profiles[sender]||{},sdn=_isBot?ZC_BOT_NAME:(_isAi?ZC_AI_NAME:(zcShowFor(sender,'name')&&spf.display_name&&String(spf.display_name).trim())),suser='@'+(m.username||'Pengguna');var nm=el('button','zc-nm',sdn||suser);nm.type='button';nm.style.color='hsl('+hue(sender)+',80%,72%)';if(sdn&&!_isBot&&!_isAi)ncApply(nm,sender,'hsl('+hue(sender)+',80%,72%)');nm.addEventListener('click',this.profileClick(sender,m.username));nameLine.appendChild(nm);if(_isBot)nameLine.appendChild(zcBotCheck('1.02em'));if(!_isBot&&!_isAi&&(zcIsOwnerUser(m.username||spf.username)||(S.owner&&S.owner.uid&&String(sender)===String(S.owner.uid)))){nameLine.appendChild(verifiedBadge('1.02em'));}var role=_isBot?'':chatRoleLabel(m.role_label||m.role||'');if(role){nameLine.appendChild(zcRoleBadge(role,spf));}if(_isBot){nameLine.appendChild(zcBotChip('BOT'));}if(_isAi){nameLine.appendChild(zcBotChip('AI'));}bub.appendChild(nameLine);}
  var quoted=m.deleted_at?null:replyOf(m);if(quoted){var q=el('div',quoted.st?'zc-quoted zc-quoted-st':'zc-quoted');q.appendChild(el('b','',quoted.username||'Pengguna'));q.appendChild(el('span','',quoted.text||'Pesan'));if(!quoted.st){q.setAttribute('role','button');q.tabIndex=0;q.setAttribute('aria-label','Lompat ke pesan yang dibalas');q.addEventListener('click',function(e){e.stopPropagation();self.jumpTo(quoted,m);});q.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();self.jumpTo(quoted,m);}});}bub.appendChild(q);}
  if(m.deleted_at||zcVioIs(m)){var dx=el('div','zc-tx zc-deleted');dx.innerHTML='<i class="fa-solid fa-ban" aria-hidden="true"></i>';dx.appendChild(el('span','',txtOf(m)));bub.appendChild(dx);}else{var _bd=replyOf(m)?replyOf(m).body:rawContent(m),_iu=zcImgSenderOk(m)?zcImgUrl(_bd):'',_vn=(!_iu&&m.user_id)?zcVnParse(_bd):null,_vd=(!_iu&&!_vn)?zcVdParse(_bd):null,_pl=zcPollParse(m),_sn=(_iu||_vn||_vd)?0:zcStkNum(_bd);if(_pl){bub.classList.add('zc-bub-poll');bub.appendChild(zcPollNode(self,m,_pl));}else if(_iu){bub.classList.add('zc-bub-img');bub.appendChild(zcImgNode(_iu));}else if(_vn){bub.classList.add('zc-bub-vn');bub.appendChild(zcVnNode(_vn));}else if(_vd){bub.classList.add('zc-bub-vd');bub.appendChild(zcVdNode(_vd));}else if(_sn){var sx=el('div','zc-tx zc-stk-msg'),si=document.createElement('img');si.src=zcStkSrc(_sn);si.alt='Stiker '+_sn;si.loading='lazy';si.decoding='async';si.draggable=false;si.onerror=function(){sx.textContent='Stiker';sx.classList.remove('zc-stk-msg');};sx.appendChild(si);bub.classList.add('zc-bub-stk');bub.appendChild(sx);}else{var _tn=zcTxNode(txtOf(m));if(zcBotMsg(m))zcCmdLink(_tn.node);bub.appendChild(_tn.node);if(_isAi)bub.appendChild(zcAiByNode(m));if(_tn.me&&!mine)bub.classList.add('zc-bub-mn');}}
  var meta=el('div','zc-meta');if(!m.deleted_at&&zcIsEdited(m))meta.appendChild(el('span','zc-edited','diedit'));try{if(m.user_id&&zcVwOn()&&zcVwOk(m))meta.appendChild(zcViewsEl(m));}catch(e){}meta.appendChild(el('span','',hhmm(d)));if(mine&&o.receipts){var delivered=!!m.delivered_at||!!m.read_at;meta.appendChild(el('i','fa-solid '+(m.read_at?'fa-check-double zc-read':(delivered?'fa-check-double zc-delivered':'fa-check'))));}else if(mine&&o.groupReceipts){meta.appendChild(el('i','fa-solid fa-check-double zc-delivered'));}bub.appendChild(meta);
@@ -16704,8 +16704,8 @@ async function openThread(){flash('Chat pribadi sudah ditiadakan. Yuk ngobrol di
 function closeThread(){S.peer=null;showThreadView(false);try{if(window.__zcCsBack)window.__zcCsBack();}catch(e){}pList.reset();loadConvs().catch(function(){});}
 function showThreadView(on){if(on){S.tab='private';showView('thread');}else{S.tab='list';showView('list');}}
 function normalizeSend(v){return String(v||'').replace(/\r\n?/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();}
-async function sendGlobal(){
- var ta=$('zcGlobalIn'),txt=normalizeSend(ta.value);
+async function sendGlobal(_ov){
+ var ta=$('zcGlobalIn'),txt=normalizeSend(typeof _ov==='string'?_ov:ta.value);
  if(zcIsChan()&&!(S.me&&S.me.is_admin)){flash('Hanya admin yang dapat mengirim pesan di saluran.');return;}
  if(!S.ready||!S.me||!S.me.username||S.me.blacklisted||!txt||S.sending||Date.now()-S.lastSend<SEND_GAP)return;
  var uid=String(S.me.id||'');
@@ -16829,13 +16829,13 @@ function zcStkSrc(n){return 'zusmo-asset/st'+n+'.png';}
 function zcStkCloseAll(){['G','T'].forEach(function(k){var p=$('zcStkPanel'+k),b=$('zcStkBtn'+k);if(p)p.hidden=true;if(b)b.setAttribute('aria-expanded','false');});}
 function zcStkEmptyCheck(panel){if(!panel||panel.querySelector('.zc-stk-item')){var o=panel&&panel.querySelector('.zc-stk-empty');if(o)o.remove();return;}if(!panel.querySelector('.zc-stk-empty')){var d=document.createElement('div');d.className='zc-stk-empty';d.textContent='Stiker belum tersedia';panel.appendChild(d);}}
 function zcStkInit(){
- [['G','zcGlobalIn',function(){return sendGlobal();}],['T','zcThreadIn',function(){return sendThread();}]].forEach(function(c){
+ [['G','zcGlobalIn',function(t){return sendGlobal(t);}],['T','zcThreadIn',function(t){return sendThread(t);}]].forEach(function(c){
   var k=c[0],btn=$('zcStkBtn'+k),panel=$('zcStkPanel'+k),ta=$(c[1]);if(!btn||!panel||!ta||panel.dataset.ready)return;panel.dataset.ready='1';
   for(var n=1;n<=ZC_STK_N;n++){(function(n){var b=document.createElement('button');b.type='button';b.className='zc-stk-item';b.setAttribute('aria-label','Kirim stiker '+n);var im=document.createElement('img');im.alt='';im.decoding='async';im.draggable=false;im.onerror=function(){if(b.parentNode)b.parentNode.removeChild(b);zcStkEmptyCheck(panel);};im.src=zcStkSrc(n);b.appendChild(im);
    b.addEventListener('click',async function(){
     if(btn.disabled)return;
-    var draft=ta.value;ta.value=ZC_STK_PREFIX+n+']]';
-    try{await c[2]();}catch(e){}
+    var draft=ta.value;
+    try{await c[2](ZC_STK_PREFIX+n+']]');}catch(e){}
     ta.value=draft;autosize(ta);zcStkCloseAll();
    });panel.appendChild(b);})(n);}
   btn.addEventListener('click',function(e){e.preventDefault();var open=panel.hidden;zcStkCloseAll();panel.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');});
@@ -18452,7 +18452,7 @@ function paintProfile(uid,loading){
  if(rel.i_follow&&ZC_LOCK_ADMIN_UNFOLLOW&&isAdminPeer(uid))f.disabled=true;
  ch.disabled=false;
  ch.innerHTML='<i class="fa-solid fa-message"></i> Chat Pribadi';
- hint.textContent=zcLikeNote(cn);
+ hint.textContent='';
 }
 async function openProfile(uid){
  if(String(uid)===ZC_AI_ID){flash('Zusmo AI: asisten AI grup. Tulis @zusmo_ai lalu pertanyaanmu, atau balas pesannya.');return;}
@@ -18473,7 +18473,7 @@ var ZC_LOCK_ADMIN_UNFOLLOW=false; /* true = kembalikan aturan lama "admin tidak 
 function zcLikeNote(cn){
  var m=(cn&&+cn.my_points)||0,lim=(cn&&+cn.limit)||200;
  if(m>=lim)return 'Batas '+lim+' like dari kamu ke akun ini sudah tercapai.';
- return 'Kontribusi like dari kamu: '+m+'/'+lim;
+ return 'Batas '+lim+' like dari kamu ke akun ini sudah tercapai.';
 }
 async function togglePfFollow(){
  var uid=pfUid;if(!uid||!S.me||uid===S.me.id||S.social.ok!==true||S.social.busy[uid])return;
@@ -19603,7 +19603,7 @@ function ensureGroupMembersModal(){
  },true);
 }
 ensureGroupMembersModal();
-$('zcHomeBack').addEventListener('click',function(){if(typeof showPage==='function')showPage('home');else{var chat=$('zcChat');if(chat)chat.classList.remove('active');}});
+var _zcHb=$('zcHomeBack');if(_zcHb)_zcHb.addEventListener('click',function(){if(typeof showPage==='function')showPage('home');else{var chat=$('zcChat');if(chat)chat.classList.remove('active');}});
 qsa('#zcChat .zc-chip').forEach(function(b){b.addEventListener('click',function(){S.filter=b.dataset.f;qsa('#zcChat .zc-chip').forEach(function(x){var on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on?'true':'false');});renderConvs();});});
 $('zcGroupItem').addEventListener('click',function(){setTab('global');});
 Object.keys(ZC_GRPS).forEach(function(k){if(k==='community')return;var r=$('zcGroupItem_'+k);if(r)r.addEventListener('click',function(){window.__zcGroupBackTo=null;zcOpenGrp(k);});});
@@ -26885,7 +26885,6 @@ html.zc-on #zcChat::after{right:2px;top:27%;height:52px}
 .zc-phome{flex:none;height:15px;background:#090909;position:relative;overflow:hidden;transition:height .36s cubic-bezier(.22,.9,.28,1),opacity .2s}
 .zc-phome::after{content:"";position:absolute;left:33%;right:33%;top:5px;height:4px;border-radius:4px;background:#d8d8dc}
 html.zc-on body #zcChat#zcChat.active{bottom:auto!important;height:calc(var(--zc-vh,100dvh) - var(--zc-nav,0px))!important;padding-bottom:4px!important}
-html.zc-on.zc-typing .app-bottombar{display:none!important}
 html.zc-on #zcChat{--zc-w:min(340px,calc(100vw - 24px),calc((var(--zc-vh,100dvh) - var(--zc-nav,0px) - 24px) * .4615))}
 html.zc-on body #zcChat#zcChat .zc-shell{width:var(--zc-w)!important;height:calc(var(--zc-w) * 2.1667)!important;max-height:100%!important;margin:0 auto!important;position:relative;top:50%;translate:0 -50%}
 html.zc-on #zcChat::before{left:calc(50% - var(--zc-w) / 2 - 3px)}
@@ -26893,7 +26892,6 @@ html.zc-on #zcChat::after{right:calc(50% - var(--zc-w) / 2 - 3px)}
 /* skala isi seperti layar HP asli; font input 20px x 0,8 = 16px agar tidak auto-zoom */
 html.zc-on #zcChat .zc-body{zoom:.8}
 html.zc-on #zcChat .zc-body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,[contenteditable=true]){font-size:20px!important}
-html.zc-on.zc-typing body #zcChat#zcChat .zc-shell{height:100%!important}
 .zc-off .zc-sig{opacity:.25}
 .zc-batt{position:relative;width:27px;height:13px;margin-right:2px;border-radius:4px;background:rgba(255,255,255,.42)}
 .zc-batt::after{content:"";position:absolute;right:-2.5px;top:4.5px;width:1.5px;height:4px;border-radius:0 2px 2px 0;background:rgba(255,255,255,.5)}
@@ -26917,14 +26915,12 @@ html.zc-on.zc-typing body #zcChat#zcChat .zc-shell{height:100%!important}
  /* sisakan ruang setinggi bar bawah, termasuk tombol Home yang menonjol */
  function fit(){
   var n=document.querySelector('.app-bottombar'),top=innerHeight;
-  if(n&&root.classList.contains('zc-on')&&!root.classList.contains('zc-typing'))[n].concat([].slice.call(n.querySelectorAll('*'))).forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.height&&r.top>innerHeight/2&&r.top<top)top=r.top;});
+  if(n&&root.classList.contains('zc-on'))[n].concat([].slice.call(n.querySelectorAll('*'))).forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.height&&r.top>innerHeight/2&&r.top<top)top=r.top;});
   root.style.setProperty('--zc-nav',Math.ceil(innerHeight-top)+'px');
  }
  function later(){fit();setTimeout(fit,400);}
  new MutationObserver(later).observe(page,{attributes:true,attributeFilter:['class']});
  addEventListener('resize',later);
- page.addEventListener('focusin',function(e){if(e.target.matches('textarea,input[type=text],[contenteditable=true]')){var sh2=page.querySelector('.zc-shell');if(!root.classList.contains('zc-typing'))page.style.setProperty('--zc-w',sh2.offsetWidth+'px');root.classList.add('zc-typing');fit();}});
- page.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(a&&page.contains(a)&&a.matches('textarea,input[type=text],[contenteditable=true]'))return;root.classList.remove('zc-typing');page.style.removeProperty('--zc-w');later();},250);});
  later();
  if(navigator.getBattery)navigator.getBattery().then(function(b){
   function show(){var n=Math.round(b.level*100),low=!b.charging&&n<=20,t=ic.lastChild;ic.hidden=false;t.textContent=(b.charging?'\u26A1':'')+n;t.style.color=low?'#fff':'#000';ic.firstChild.style.width=n+'%';ic.firstChild.style.background=b.charging?'#34c759':low?'#ff3b30':'#fff';}
@@ -27061,6 +27057,81 @@ html.zc-on.zc-typing body #zcChat#zcChat .zc-shell{height:100%!important}
 @keyframes zkIn{from{opacity:0;transform:translateY(18px) scale(.82)}to{opacity:1;transform:none}}
 @keyframes zkSwap{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.zkb,.zkb-in,.zk,.zk-pop{transition-duration:.01s!important}.zkb.pop .zk,.zkb .zk-row.swap .zk{animation:none}}
+</style>
+<style id="kz-profile-compact">
+/* Kartu profil Live Chat: ukuran lebih ringkas (16 Des 2026) */
+#zcChat #zcProfileSheet .zc-psheet{width:min(100%,312px);padding:0 14px 14px;border-radius:24px}
+#zcChat #zcProfileSheet .zc-pf-cover{height:84px;border-radius:24px 24px 0 0}
+#zcChat #zcProfileSheet.has-banner .zc-pf-cover{height:104px}
+#zcChat #zcProfileSheet .zc-pf-x{top:10px;right:10px;width:30px;height:30px;font-size:14px}
+#zcChat #zcProfileSheet .zc-psheet .zc-pf-avwrap{margin-top:-42px}
+#zcChat #zcProfileSheet.has-banner .zc-pf-avwrap,#zcChat #zcProfileSheet.has-banner .zc-psheet .zc-pf-avwrap{margin-top:62px}
+#zcChat #zcProfileSheet .zc-psheet .zc-pf-avwrap .zc-pf-av,#zcChat #zcProfileSheet.has-banner .zc-psheet .zc-pf-avwrap .zc-pf-av{flex:0 0 84px;flex-basis:84px;width:84px;height:84px;font-size:2.2rem}
+#zcChat #zcProfileSheet .zc-pf-dot{width:18px;height:18px;border-width:3px;right:2px;bottom:2px}
+#zcChat #zcProfileSheet .zc-pf-name{margin-top:10px;font-size:1.08rem}
+#zcChat #zcProfileSheet .zc-pf-user{margin-top:1px;font-size:.74rem}
+#zcChat #zcProfileSheet .zc-pf-role{margin-top:8px}
+#zcChat #zcProfileSheet .zc-pf-role .zc-role-badge{padding:3px 10px;font-size:11px;gap:5px}
+#zcChat #zcProfileSheet .zc-pf-role .zc-role-badge i{font-size:10px}
+#zcChat #zcProfileSheet .zc-pf-status{margin-top:6px;font-size:.64rem}
+#zcChat #zcProfileSheet .zc-pf-bio{margin-top:8px;font-size:.72rem}
+#zcChat #zcProfileSheet .zc-pf-stats{margin-top:12px}
+#zcChat #zcProfileSheet .zc-pf-stats>div,#zcChat #zcProfileSheet .zc-pf-like{padding:9px 2px 8px;gap:3px}
+#zcChat #zcProfileSheet .zc-pf-stats b{font-size:1rem;white-space:nowrap}
+#zcChat #zcProfileSheet .zc-pf-like b i{font-size:.85rem}
+#zcChat #zcProfileSheet .zc-pf-stats span{font-size:.58rem;letter-spacing:.6px}
+#zcChat #zcProfileSheet .zc-pf-join{margin-top:10px;font-size:.72rem}
+#zcChat #zcProfileSheet .zc-pf-titles{margin-top:10px;padding-top:8px}
+#zcChat #zcProfileSheet .zc-pf-titles .dpt{font-size:.6rem;padding:3px 8px}
+#zcChat #zcProfileSheet .zc-psheet .zc-pf-actions{top:10px;left:10px;gap:8px}
+#zcChat #zcProfileSheet .zc-psheet .zc-pf-actions>button{width:32px;height:32px;min-width:32px;min-height:32px}
+#zcChat #zcProfileSheet .zc-psheet .zc-pf-actions>button i{font-size:12px}
+#zcChat #zcProfileSheet .zc-pf-full{min-height:40px;margin-top:8px;font-size:.8rem;border-radius:13px}
+</style>
+<style id="kz-group-compact">
+/* Info grup & Aturan grup: ukuran lebih ringkas (16 Des 2026) */
+#zcGroupMembersModal .zc-gm-top{gap:4px;padding:calc(env(safe-area-inset-top,0px) + 4px) 6px 4px}
+#zcGroupMembersModal .zc-gm-back{flex:0 0 38px;width:38px;height:38px;font-size:16px}
+#zcGroupMembersModal .zc-gm-top b{font-size:16px}
+#zcGroupMembersModal .zc-gm-hero{padding:18px 16px 12px}
+#zcGroupMembersModal .zc-gm-logo{width:84px;height:84px}
+#zcGroupMembersModal .zc-gm-hero h2{margin:11px 0 3px;font-size:18px}
+#zcGroupMembersModal .zc-gm-hero p{font-size:12.5px}
+#zcGroupMembersModal .zc-gm-actions{gap:8px;margin-top:14px}
+#zcGroupMembersModal .zc-gm-act{gap:5px;padding:9px 4px 8px;border-radius:12px;font-size:12px}
+#zcGroupMembersModal .zc-gm-act i{font-size:16px}
+#zcGroupMembersModal .zc-gm-desc{padding:11px 16px 12px}
+#zcGroupMembersModal .zc-gm-desc p{font-size:12.5px;line-height:1.5}
+#zcGroupMembersModal .zc-gm-desc small{margin-top:6px;font-size:11px}
+#zcGroupMembersModal .zc-gm-sticky{padding:11px 14px 8px}
+#zcGroupMembersModal .zc-gm-sechead b{font-size:13.5px}
+#zcGroupMembersModal .zc-gm-sechead span{font-size:11.5px}
+#zcGroupMembersModal .zc-gm-search{height:36px;padding:0 12px;gap:8px;border-radius:18px}
+#zcGroupMembersModal .zc-gm-search i{font-size:12px}
+#zcGroupMembersModal .zc-gm-search input{font-size:13.5px}
+#zcGroupMembersModal .zc-gm-row{gap:12px;padding:8px 14px;min-height:56px}
+#zcGroupMembersModal .zc-gm-row .zc-av-wrap{flex:0 0 42px;width:42px;height:42px}
+#zcGroupMembersModal .zc-gm-row .zc-av{width:42px;height:42px;font-size:17px}
+#zcGroupMembersModal .zc-gm-row .zc-av-on{width:12px;height:12px;border-width:2px}
+#zcGroupMembersModal .zc-gm-name{font-size:13.5px}
+#zcGroupMembersModal .zc-gm-sub{font-size:11px}
+#zcGroupMembersModal .zc-gm-end .zc-gm-me{padding:1px 7px;font-size:10.5px}
+#zcGroupMembersModal .zc-gm-tag{padding:1px 7px;font-size:10.5px}
+#zcGroupInfoModal .zc-info-top{gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px}
+#zcGroupInfoModal .zc-info-close{width:34px;height:34px;flex:0 0 34px;font-size:16px}
+#zcGroupInfoModal .zc-info-logo{width:38px;height:38px;flex:0 0 38px}
+#zcGroupInfoModal .zc-info-headtext b{font-size:14px}
+#zcGroupInfoModal .zc-info-headtext small{margin-top:2px;font-size:10px}
+#zcGroupInfoModal .zc-info-scroll{padding:12px 12px calc(26px + env(safe-area-inset-bottom,0px))}
+#zcGroupInfoModal .zc-info-callout{padding:12px;border-radius:12px}
+#zcGroupInfoModal .zc-info-scroll p,#zcGroupInfoModal .zc-info-scroll li{font-size:11.5px;line-height:1.6}
+#zcGroupInfoModal .zc-info-scroll h3{margin:18px 0 8px;padding-bottom:6px;font-size:11.5px}
+#zcGroupInfoModal .zc-info-scroll h3:first-of-type{margin-top:16px}
+#zcGroupInfoModal .zc-info-scroll ul{padding-left:18px}
+#zcGroupInfoModal .zc-info-scroll li{margin:0 0 6px}
+#zcGroupInfoModal .zc-info-sanction{gap:6px}
+#zcGroupInfoModal .zc-info-sanction div{padding:9px 11px;border-radius:10px;font-size:11.5px}
+#zcGroupInfoModal .zc-info-sanction div b{min-width:92px}
 </style>
 <script id="zkb-js">
 /* ===== Keyboard QWERTY buatan untuk Community: dipakai semua kolom teks di #zcChat (kolom ketik chat, pencarian). Keyboard bawaan HP tidak muncul (inputmode="none"). ===== */
