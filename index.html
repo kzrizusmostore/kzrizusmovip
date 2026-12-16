@@ -14753,7 +14753,7 @@ html.zc-on #zcChat .zc-shell{height:100%!important;max-height:100%!important;pad
   if(ruled[id])return;ruled[id]=1;
   var st=document.getElementById('kz-fr-rules');
   if(!st){st=document.createElement('style');st.id='kz-fr-rules';document.head.appendChild(st);}
-  st.appendChild(document.createTextNode('.zc-fr-ov[data-fr="'+id+'"]{background-image:var(--bingkai-'+id+')}.zc-pf-avwrap .zc-fr-ov[data-fr="'+id+'"]::after{-webkit-mask-image:var(--bingkai-'+id+');mask-image:var(--bingkai-'+id+')}'));
+  st.appendChild(document.createTextNode('.zc-fr-ov[data-fr="'+id+'"]{background-image:var(--bingkai-'+id+')}'));
  }
  /* Pasang bingkai (dari ID) di sekitar avatar. host = pembungkus avatar (position:relative). id kosong = lepas bingkai. */
  function paintFrame(host,av,id){
@@ -18526,10 +18526,9 @@ function paintProfile(uid,loading){
  if(loading||!rel){f.disabled=true;ch.disabled=false;lk.disabled=true;hint.textContent='Memuat…';return;}
  if(rel.error){f.disabled=true;ch.disabled=false;lk.disabled=true;hint.textContent='Gagal memuat profil. Tutup lalu buka lagi.';return;}
  var mutual=!!(rel.i_follow&&rel.follows_me);
- f.disabled=!!S.social.busy[uid];lk.disabled=!!cn.i_liked||!!S.social.busy['l'+uid]||((+cn.my_points||0)>=((+cn.limit)||200));
+ f.disabled=false;lk.disabled=!!cn.i_liked||((+cn.my_points||0)>=((+cn.limit)||200));
  if(rel.i_follow){f.dataset.mutual=mutual?'1':'';
-   if(pfAsk===uid){f.dataset.state='confirm';f.innerHTML='Berhenti ikuti?';}
-   else{f.dataset.state='following';f.innerHTML=mutual?'<i class="fa-solid fa-user-group"></i> Berteman':'<i class="fa-solid fa-user-check"></i> Diikuti';}}
+   f.dataset.state='following';f.innerHTML=mutual?'<i class="fa-solid fa-user-group"></i> Berteman':'<i class="fa-solid fa-user-check"></i> Diikuti';}
  else if(rel.follows_me){f.dataset.state='followback';f.innerHTML='<i class="fa-solid fa-user-plus"></i> Jadi Teman';}
  if(rel.i_follow&&ZC_LOCK_ADMIN_UNFOLLOW&&isAdminPeer(uid))f.disabled=true;
  ch.disabled=false;
@@ -18539,7 +18538,7 @@ function paintProfile(uid,loading){
 async function openProfile(uid){
  if(String(uid)===ZC_AI_ID){flash('Zusmo AI: asisten AI grup. Tulis @zusmo_ai lalu pertanyaanmu, atau balas pesannya.');return;}
  if(!UUID_RE.test(uid)||!S.sb)return;
- pfUid=uid;pfAsk='';clearTimeout(pfTimer);
+ pfUid=uid;clearTimeout(pfTimer);
  if(String(uid)===ZC_BOT_ID){paintProfile(uid);openSheet('zcProfileSheet');return;}
  paintProfile(uid,true);openSheet('zcProfileSheet');
  try{await ensureProfiles([uid]);}catch(e){}
@@ -18552,7 +18551,6 @@ async function openProfile(uid){
 }
 /* Prompt 5: TIDAK ada update optimistis. Angka & tombol berubah hanya setelah server menjawab (loadCard = sumber kebenaran).
    S.social.busy mengunci klik berulang selama permintaan berjalan. Unfollow = satu klik, tanpa konfirmasi. */
-var pfAsk=''; /* uid yang menunggu ketukan kedua untuk berhenti mengikuti */
 var ZC_LOCK_ADMIN_UNFOLLOW=false; /* true = kembalikan aturan lama "admin tidak bisa di-unfollow" (hanya di UI; server tidak melarang) */
 function zcLikeNote(cn){
  var m=(cn&&+cn.my_points)||0,lim=(cn&&+cn.limit)||200;
@@ -18564,27 +18562,19 @@ async function togglePfFollow(){
  var rel=S.rel[uid],cn=S.cnt[uid],f=$('zcSheetFollow');if(!rel||!cn||rel.error)return;
  if(rel.i_follow&&ZC_LOCK_ADMIN_UNFOLLOW&&isAdminPeer(uid)){flash('Admin tidak bisa di-unfollow.');return;}
  clearTimeout(pfTimer);
- /* berhenti mengikuti butuh ketuk 2x supaya status Diikuti/Berteman tidak lepas tanpa sengaja */
- if(rel.i_follow&&pfAsk!==uid){
-   pfAsk=uid;paintProfile(uid);
-   pfTimer=setTimeout(function(){pfAsk='';if(pfUid===uid)paintProfile(uid);try{fpPaint();}catch(e){}},3000);
-   return;
- }
- pfAsk='';
- var want=!rel.i_follow,before=+cn.my_points||0,ok=false;
+ var want=!rel.i_follow,sent=false;
  S.social.busy[uid]=1;
- f.disabled=true;f.textContent='Memproses…';
+ rel.i_follow=want;
+ var both=want&&!!rel.follows_me;
+ f.dataset.state=want?'following':(rel.follows_me?'followback':'follow');f.dataset.mutual=both?'1':'';
+ f.innerHTML=want?(both?'<i class="fa-solid fa-user-group"></i> Berteman':'<i class="fa-solid fa-user-check"></i> Diikuti'):('<i class="fa-solid fa-user-plus"></i> '+(rel.follows_me?'Jadi Teman':'Ikuti'));
  try{
    var r=await S.sb.rpc(want?'zc_follow':'zc_unfollow',{p_target:uid});
    if(r.error)throw r.error;
+   sent=true;
    await loadCard(uid);
-   ok=true;
- }catch(e){flash(friendly(e));}
+ }catch(e){if(!sent)rel.i_follow=!want;flash(friendly(e));}
  finally{delete S.social.busy[uid];}
- if(ok&&want){
-   var gained=((S.cnt[uid]&&+S.cnt[uid].my_points)||0)-before;
-   flash(gained>0?'Berhasil mengikuti · +'+gained+' like untuk akun ini':'Berhasil mengikuti (bonus follow sudah pernah diberikan)');
- }
  if(pfUid===uid)paintProfile(uid);
  if(S.peer===uid)setComposerState();
  refreshMySocial();
@@ -18592,19 +18582,14 @@ async function togglePfFollow(){
 async function togglePfLike(){
  var uid=pfUid;if(!uid||!S.me||uid===S.me.id||S.social.ok!==true||S.social.busy['l'+uid])return;
  var cn=S.cnt[uid];if(!cn)return;
- if(cn.i_liked){flash('Like tambahan sudah pernah kamu berikan. Like tidak bisa dibatalkan.');return;}
- if((+cn.my_points||0)>=((+cn.limit)||200)){flash(zcLikeNote(cn));return;}
+ if(cn.i_liked||(+cn.my_points||0)>=((+cn.limit)||200))return;
  S.social.busy['l'+uid]=1;
- var lk=$('zcPfLike');if(lk)lk.disabled=true;
  try{
    var r=await S.sb.rpc('zc_give_profile_like',{p_target:uid});
    if(r.error)throw r.error;
    var d=Array.isArray(r.data)?r.data[0]:r.data;
    await loadCard(uid);
-   if(d&&d.ok)flash('Like diberikan · +'+(d.granted||100)+' like');
-   else if(d&&d.reason==='limit_reached')flash(zcLikeNote(S.cnt[uid]));
-   else if(d&&d.reason==='already_claimed')flash('Like tambahan sudah pernah kamu berikan. Like tidak bisa dibatalkan.');
-   else flash('Like tidak dapat diberikan.');
+   if(!d||(!d.ok&&d.reason!=='limit_reached'&&d.reason!=='already_claimed'))flash('Like tidak dapat diberikan.');
  }catch(e){flash(friendly(e));}
  finally{delete S.social.busy['l'+uid];}
  if(pfUid===uid)paintProfile(uid);
@@ -27393,13 +27378,15 @@ html.zc-on #zcChat .zc-shell>#zcLcvOv .lv-sh,html.zc-on #zcChat .zc-shell>.zcp-o
 #zcChat #zcFullProfile .zc-fp-quick .zc-pf-follow[data-state="following"][data-mutual="1"]{background:linear-gradient(135deg,#10b981,#0e8f9f);border:1px solid rgba(167,243,208,.45);color:#fff}
 </style>
 <style id="kz-pf-frame-fx">
-/* bingkai di kartu profil: tanpa cincin hitam, ada kilau berjalan dan cahaya berdenyut */
+/* bingkai di kartu profil: tanpa cincin hitam; efek .kz-fx di atas gambar bingkai, sama seperti di Shop */
 #zcChat #zcProfileSheet#zcProfileSheet .zc-psheet .zc-pf-avwrap[data-zc-frame="on"] .zc-pf-av{box-shadow:none!important;border:0!important;background-color:transparent}
-#zcProfileSheet .zc-pf-avwrap .zc-fr-ov{animation:kzPfGlow 2s ease-in-out infinite}
-#zcProfileSheet .zc-pf-avwrap .zc-fr-ov::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) 100% 0/300% 100% no-repeat;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:kzPfShine 2.8s ease-in-out infinite}
-@keyframes kzPfGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,120,40,.35)) brightness(1)}50%{filter:drop-shadow(0 0 7px rgba(255,150,50,.85)) brightness(1.15)}}
-@keyframes kzPfShine{0%{background-position:100% 0}65%,100%{background-position:0 0}}
-@media (prefers-reduced-motion:reduce){#zcProfileSheet .zc-pf-avwrap .zc-fr-ov,#zcProfileSheet .zc-pf-avwrap .zc-fr-ov::after{animation:none}}
+#zcProfileSheet .zc-pf-avwrap .zc-fr-ov{z-index:auto}
+</style>
+<style id="kz-pf-smooth">
+/* animasi gaya nama tetap sama seperti Shop; beban blur di kartu profil dibuang & nama digambar di lapisan sendiri supaya mulus */
+#zcChat #zcProfileSheet#zcProfileSheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(4,4,6,.86)!important}
+#zcChat #zcProfileSheet#zcProfileSheet :is(.zc-pf-x,.zc-pf-streak .zc-bd-st){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#zcChat #zcProfileSheet#zcProfileSheet .zc-pf-name{transform:translateZ(0);backface-visibility:hidden}
 </style>
 <style id="kz-group-compact">
 /* Info grup & Aturan grup: ukuran lebih ringkas (16 Des 2026) */
