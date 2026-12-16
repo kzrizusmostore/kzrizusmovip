@@ -4374,7 +4374,7 @@ AccessTokenDua
       <div class="zc-thread-head">
         <button type="button" class="zc-back" id="zcGroupBack" aria-label="Kembali ke daftar chat"><i class="fa-solid fa-arrow-left"></i></button>
         <img class="zc-gimg" src="zusmo-asset/677288085_miwamikadono.jpg" alt="" loading="lazy" decoding="async">
-        <div class="zc-thread-title zc-group-title-tap" id="zcGroupInfoOpen" role="button" tabindex="0" aria-label="Buka info dan daftar anggota grup"><b>𝗭𝗨𝗦𝗠𝗢 𝗖𝗢𝗠𝗠𝗨𝗡𝗜𝗧𝗬</b><small id="zcGroupSub">Grup komunitas</small></div><button type="button" class="zc-group-info-btn" id="zcGroupInfoBtn" hidden aria-label="Info dan aturan grup" title="Info grup"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></button><button type="button" class="zc-group-info-btn" id="zcGalBtn" hidden aria-label="Media grup" title="Media grup"><i class="fa-regular fa-images" aria-hidden="true"></i></button><button type="button" class="zc-group-info-btn" id="zcShopBtn" aria-label="Kartu Saya dan Shop" title="Kartu Saya"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></button>
+        <div class="zc-thread-title zc-group-title-tap" id="zcGroupInfoOpen" role="button" tabindex="0" aria-label="Buka info dan daftar anggota grup"><b>𝗭𝗨𝗦𝗠𝗢 𝗖𝗢𝗠𝗠𝗨𝗡𝗜𝗧𝗬</b><small id="zcGroupSub">Grup komunitas</small></div><button type="button" class="zc-group-info-btn" id="zcPfSetBtn" aria-label="Atur profil" title="Atur profil"><i class="fa-solid fa-user-pen" aria-hidden="true"></i></button><button type="button" class="zc-group-info-btn" id="zcGroupInfoBtn" hidden aria-label="Info dan aturan grup" title="Info grup"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></button><button type="button" class="zc-group-info-btn" id="zcGalBtn" hidden aria-label="Media grup" title="Media grup"><i class="fa-regular fa-images" aria-hidden="true"></i></button><button type="button" class="zc-group-info-btn" id="zcShopBtn" aria-label="Kartu Saya dan Shop" title="Kartu Saya"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></button>
       </div>
       <div class="zc-pinbar" id="zcPinBar" hidden>
         <button type="button" class="zc-pin-main" id="zcPinMain" aria-label="Lompat ke pesan yang disematkan"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i><span class="zc-pin-body"><b id="zcPinWho">Pesan disematkan</b><span id="zcPinText"></span></span></button>
@@ -10524,14 +10524,19 @@ body #developerTab .dp-card:has(.dp-bio:not(.is-empty)),body #developerTab .dp-c
       else if(t==='titles'){openTitleSub();el=titleSub;}
       else if(t==='note'){openNote(false);el=nEd;}
       if(!el)return;
-      try{zcDock(el);}catch(x){}
-      if(el.parentNode!==document.body)el.classList.add('kz-inhp');
+      var chat=document.getElementById('zcChat'),sh=chat&&chat.classList.contains('active')&&chat.querySelector('.zc-shell');
+      if(sh){sh.appendChild(el);el.classList.add('kz-inhp');}
       var mo=new MutationObserver(function(){
-        if(el.classList.contains(cls))return;
+        if(el.classList.contains(cls)){
+          /* pindah halaman saat editor masih terbuka: tutup dulu */
+          if(sh&&!chat.classList.contains('active')){if(t==='note')closeNote();else if(t==='music')$('kzPmBack').click();else el.classList.remove(cls);}
+          return;
+        }
         mo.disconnect();el.classList.remove('kz-inhp');document.body.appendChild(el);
         homeMode=true;closeEditor();if(done)done();
       });
       mo.observe(el,{attributes:true,attributeFilter:['class']});
+      if(sh)mo.observe(chat,{attributes:true,attributeFilter:['class']});
     },30);
   };
   /* Dipanggil dari Home: pop-up pemilih banner / foto profil tampil langsung di atas Home (sheet Edit profil tidak dibuka); pilihan disimpan otomatis. */
@@ -15905,6 +15910,7 @@ function zcShopClose(){
  zcShopHome.parentNode.replaceChild(tab,zcShopHome);ov.remove();
 }
 document.getElementById('zcShopBtn').addEventListener('click',zcShopOpen);
+document.getElementById('zcPfSetBtn').addEventListener('click',function(e){e.stopPropagation();zcPfSetOpen();});
 new MutationObserver(function(){if(!document.getElementById('zcChat').classList.contains('active'))zcShopClose();}).observe(document.getElementById('zcChat'),{attributes:true,attributeFilter:['class']});
 window.zcBubbleMine=function(){
  var id=S.me&&S.me.id;try{var v=localStorage.getItem('zusmo_bubble_v1:'+id);if(v!==null)return v;}catch(e){}
@@ -24448,7 +24454,8 @@ body.kz-offmain .app-bottombar{display:none!important}
 
 <div id="kzApkModal" onclick="if(event.target===this)kzApkPopup(false)"><div class="kza-box"><div class="kza-ic"><i class="fa-brands fa-android"></i></div><h3>Unduh Aplikasi</h3><p>Unduh KZRIZUSMO FF versi APK untuk Android.</p><button type="button" class="kza-go" onclick="kzOpenApk()"><i class="fa-solid fa-download"></i>Unduh APK</button><button type="button" class="kza-x" onclick="kzApkPopup(false)">Tutup</button></div></div><script>window.kzApkPopup=function(o){var m=document.getElementById("kzApkModal");m&&m.classList.toggle("show",!!o)};</script><style>
 /* Live Chat: composer ala WhatsApp */
-#zcChat #zcGalBtn{display:none!important}
+#zcChat #zcGalBtn,#zcChat #zcGroupInfoBtn{display:none!important}
+#zcChat.zc-is-chan #zcPfSetBtn{display:none!important}
 #zcChat #zcGroupInfoBtn[hidden]{display:none!important}
 #zcChat.zc-is-chan #zcGroupInfoBtn,#zcChat.zc-is-chan #zcGalBtn{display:none!important}
 /* Saluran ala WhatsApp: tanpa avatar & nama, semua pesan rata kiri */
@@ -25237,7 +25244,7 @@ function init(){
   var dib=document.createElement('div');dib.innerHTML='<div class="zc-view" id="zcCsInbox" role="dialog" aria-label="Pesan masuk Admin CS"><div class="zc-thread-head"><button type="button" class="zc-back" id="zcCsInboxBack" aria-label="Tutup"><i class="fa-solid fa-arrow-left"></i></button><span class="zc-av sm zcai-av zcai-cs-av" aria-hidden="true"><i class="fa-solid fa-headset"></i></span><div class="zc-thread-title"><b>Admin CS</b><small id="zcCsInboxSub">Pesan masuk dari pengguna</small></div><button type="button" class="zc-back" id="zcCsInboxSort" aria-label="Urutkan chat" title="Urutan: terbaru / terlama"><i class="fa-solid fa-arrow-down-wide-short"></i></button><button type="button" class="zc-back" id="zcCsInboxMon" aria-label="Pantau chat CS lain" title="Pantau chat akun CS lain" hidden><i class="fa-solid fa-eye"></i></button><button type="button" class="zc-back" id="zcCsInboxAll" aria-label="Tandai semua dibaca" title="Tandai semua dibaca"><i class="fa-solid fa-check-double"></i></button><button type="button" class="zc-back" id="zcCsInboxBell" aria-label="Notifikasi suara" title="Notifikasi suara"><i class="fa-solid fa-bell"></i></button></div><div class="zcai-cs-tpl" id="zcCsInboxF" role="group" aria-label="Filter pesan"><button type="button" data-f="all" class="on">Semua</button><button type="button" data-f="unreplied">Belum dibalas</button><button type="button" data-f="unread">Belum dibaca</button><button type="button" data-f="done">Selesai</button></div><div class="zc-cs-sum" id="zcCsInboxSum" hidden></div><div style="padding:0 14px 6px;font:500 11px Inter,sans-serif;color:#8b8f94">Tahan lama pada chat untuk menambah catatan.</div><label class="zc-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="text" id="zcCsInboxQ" placeholder="Cari pengguna atau pesan" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="zc-chatscroll" id="zcCsInboxList"></div></div>';csInbox=dib.children[0];body.appendChild(csInbox);
   var head=conv.querySelector('.zc-head');
   if(head){var hb=el('div','zcai-hbar');hb.innerHTML='<button type="button" class="zcai-hb" id="zcAiCam" aria-label="Kamera status" title="Tambah status"><i class="fa-solid fa-camera" aria-hidden="true"></i></button><button type="button" class="zcai-hb" id="zcAiMore" aria-label="Menu lainnya" title="Menu"><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></button>';head.appendChild(hb)}
-  hmenu=el('div','zcai-menu');hmenu.hidden=true;hmenu.innerHTML='<button type="button" data-m="new"><i class="fa-solid fa-message" aria-hidden="true"></i>Obrolan baru</button><button type="button" data-m="disc"><i class="fa-solid fa-user-group" aria-hidden="true"></i>Temukan teman</button>';conv.appendChild(hmenu);
+  hmenu=el('div','zcai-menu');hmenu.hidden=true;hmenu.innerHTML='<button type="button" data-m="new"><i class="fa-solid fa-message" aria-hidden="true"></i>Obrolan baru</button><button type="button" data-m="disc"><i class="fa-solid fa-user-group" aria-hidden="true"></i>Temukan teman</button><button type="button" data-m="pf"><i class="fa-solid fa-user-pen" aria-hidden="true"></i>Atur profil</button>';conv.appendChild(hmenu);
   var f=document.createElement('div');f.innerHTML=window.__zcAiFabsHtml;conv.appendChild(f.firstElementChild);
   window.__zcAiViewHtml=window.__zcAiFabsHtml=null;
   cmpCs=csView.querySelector('.zc-compose');csList=$('zcCsList');csIn=$('zcCsIn');csSendBtn=$('zcCsSend');csSub=$('zcCsSub');
@@ -25295,7 +25302,7 @@ function init(){
   $('zcAiNew').addEventListener('click',openNc);
   if($('zcAiCam'))$('zcAiCam').addEventListener('click',cam);
   if($('zcAiMore'))$('zcAiMore').addEventListener('click',function(e){e.stopPropagation();hmenu.hidden=!hmenu.hidden});
-  hmenu.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-m]');if(!b)return;var m=b.getAttribute('data-m');hmenu.hidden=true;if(m==='new')openNc();else if(m==='disc')discover();});
+  hmenu.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-m]');if(!b)return;var m=b.getAttribute('data-m');hmenu.hidden=true;if(m==='new')openNc();else if(m==='disc')discover();else if(m==='pf')$('zcPfSetBtn').click();});
   document.addEventListener('click',function(e){if(!hmenu.hidden&&!(e.target.closest&&e.target.closest('.zcai-menu,#zcAiMore')))hmenu.hidden=true});
   $('zcNcBack').addEventListener('click',closeNc);
   $('zcNcDisc').addEventListener('click',discover);
