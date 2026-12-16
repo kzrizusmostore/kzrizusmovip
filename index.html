@@ -10507,6 +10507,33 @@ body #developerTab .dp-card:has(.dp-bio:not(.is-empty)),body #developerTab .dp-c
     toast('Profil diperbarui');
   }
   $('dpEditBtn').addEventListener('click',openEditor);
+  /* Edit langsung dari Kartu Saya: hanya layar isiannya yang dibuka, di dalam bingkai HP, tanpa pindah halaman */
+  window.kzQuickEdit=function(t,done){
+    loadDraft();
+    setTimeout(function(){
+      var el=null,cls='show';
+      if(t==='music'){var r=$('kzPmRow');if(r)r.click();el=$('kzPmOv');cls='open';}
+      else if(t==='bio'||t==='link'){
+        openSub(t);el=sub;
+        if(!sub.dataset.kzq){sub.dataset.kzq='1';$('dpsSave').addEventListener('click',function(){
+          if(sub.classList.contains('show')||ed.classList.contains('show'))return;
+          homeMode=true;commitSave(D2.name,D2.un||autoUser(D2.name),D2.bio,D2.link,false,false);
+        });}
+      }
+      else if(t==='role'){openRoleSub();el=roleSub;}
+      else if(t==='titles'){openTitleSub();el=titleSub;}
+      else if(t==='note'){openNote(false);el=nEd;}
+      if(!el)return;
+      try{zcDock(el);}catch(x){}
+      if(el.parentNode!==document.body)el.classList.add('kz-inhp');
+      var mo=new MutationObserver(function(){
+        if(el.classList.contains(cls))return;
+        mo.disconnect();el.classList.remove('kz-inhp');document.body.appendChild(el);
+        homeMode=true;closeEditor();if(done)done();
+      });
+      mo.observe(el,{attributes:true,attributeFilter:['class']});
+    },30);
+  };
   /* Dipanggil dari Home: pop-up pemilih banner / foto profil tampil langsung di atas Home (sheet Edit profil tidak dibuka); pilihan disimpan otomatis. */
   function homeCommit(force){
     if(!homeMode||(!force&&!isDirty())) return;
@@ -15800,19 +15827,18 @@ function zcBotChip(t){var c=document.createElement('span');c.textContent=t;c.set
 var ZC_PFSET=[
  ['music','Musik','Tambah atau ganti musik profil','fa-solid fa-music'],
  ['link','Tautan','Tambah atau ganti link profil','fa-solid fa-link'],
- ['bio','Bio','Tambah atau ubah bio profil','fa-solid fa-align-left']
+ ['bio','Bio','Tambah atau ubah bio profil','fa-solid fa-align-left'],
+ ['note','Catatan','Tulis catatan di atas foto profil','fa-solid fa-comment-dots'],
+ ['role','Role','Pilih label role','fa-solid fa-crown'],
+ ['titles','Gelar','Atur gelar di profil','fa-solid fa-award']
 ];
 function zcPfGo(t){
  try{
-  if(typeof showPage==='function')showPage('developerTab');
-  setTimeout(function(){
-   var tb=document.getElementById('dpTabPribadi');if(tb)tb.click();
-   var b=document.getElementById('dpEditBtn');if(b)b.click();
-   setTimeout(function(){
-    var e=document.querySelector(t==='music'?'#kzPmRow':'#dpEdOv .dpe-go[data-f="'+t+'"]');if(e)e.click();
-   },200);
-  },120);
- }catch(x){}
+  window.kzQuickEdit(t,function(){
+   if(window.kzPubNow)window.kzPubNow();
+   setTimeout(function(){if(S.me&&document.getElementById('zcShopOv'))zcPvLoad(S.me.id);},900);
+  });
+ }catch(x){console.warn('[zc-chat] atur profil:',x);}
 }
 /* Kartu Saya: #shopTab yang sama dipinjam ke dalam bingkai HP, lalu dikembalikan ke tempatnya saat ditutup */
 var zcShopHome=document.createComment('shopTab');
@@ -15930,7 +15956,8 @@ function zcPfSetOpen(){
  if(!ov){
   if(!document.getElementById('zcPfSetCss')){
    var st=document.createElement('style');st.id='zcPfSetCss';
-   st.textContent='#zcPfSetOv{position:fixed;inset:0;z-index:2147483100;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}#zcPfSetOv.on{display:flex}'
+   st.textContent='.kz-inhp{position:absolute!important;left:0!important;right:0!important;top:34px!important;bottom:15px!important;height:auto!important}'
+   +'#zcPfSetOv{position:fixed;inset:0;z-index:2147483100;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}#zcPfSetOv.on{display:flex}'
    +'#zcPfSetOv .lv-sh{width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;background:#101012;border:1px solid rgba(255,255,255,.1);border-bottom:0;padding:10px 18px calc(22px + env(safe-area-inset-bottom,0px));color:#fff;font-family:Inter,system-ui,sans-serif}'
    +'#zcPfSetOv .lv-gr{width:42px;height:4px;border-radius:9px;background:rgba(255,255,255,.22);margin:2px auto 14px}'
    +'#zcPfSetOv .lv-hd{display:flex;align-items:center;gap:12px;margin-bottom:4px}#zcPfSetOv .lv-hd b{display:block;font-size:19px;font-weight:800}'
