@@ -4062,7 +4062,25 @@ Array.prototype.forEach.call(document.querySelectorAll("#cekidffSplash .spl-tab"
 #cekidffFakeHd .fhd-fchip{flex:none;flex-direction:row;gap:6px;min-height:34px;padding:0 11px 0 8px;border-width:1px;border-radius:999px;font-size:11.5px}
 #cekidffFakeHd .fhd-fchip .fhd-sw{width:14px;height:14px;border-width:1px}
 #cekidffFakeHd .fhd-dlbtn{text-decoration:none}
-</style><header class="tool-heading"><div class="tool-heading-top"><span class="tool-heading-eyebrow">FREE FIRE TOOLS</span><span aria-hidden="true" class="tool-heading-icon"><i class="fa-solid fa-id-card"></i></span></div><h1><span>FAKE</span> FF HD</h1><p>Buat mockup profil Free Fire dari nickname, solo atau duo.</p></header><div class="fhd-tabs" role="tablist"><button type="button" class="fhd-tab" role="tab" id="fhdTabSolo" aria-selected="true" aria-controls="fhdPanelSolo" onclick="fhdSwitchTab('solo')"><i class="fa-solid fa-user"></i> Solo</button><button type="button" class="fhd-tab" role="tab" id="fhdTabDuo" aria-selected="false" aria-controls="fhdPanelDuo" onclick="fhdSwitchTab('duo')"><i class="fa-solid fa-user-group"></i> Duo</button></div><div class="fhd-panel" id="fhdPanelSolo" role="tabpanel" aria-labelledby="fhdTabSolo"><div class="fhd-fields solo"><div class="fhd-field"><label class="fhd-label" for="fhdSoloInput">Nickname</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdSoloInput" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Masukkan nickname"></div></div></div><p class="fhd-warn" id="fhdWarn-solo" role="alert" hidden>Isi nickname dulu.</p><div class="fhd-label">Pilih gambar</div><div class="fhd-gal" id="fhdGalSolo" role="radiogroup" aria-label="Pilih gambar solo"></div><button type="button" class="fhd-btn" id="fhdSoloBtn" onclick="fhdGenerate('solo')"><i class="fa-solid fa-wand-magic-sparkles"></i> Buat Fake FF HD</button></div><div class="fhd-panel" id="fhdPanelDuo" role="tabpanel" aria-labelledby="fhdTabDuo" hidden><div class="fhd-fields duo"><div class="fhd-field"><label class="fhd-label" for="fhdDuoInput1">Kiri</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdDuoInput1" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Pemain 1"></div></div><div class="fhd-field"><label class="fhd-label" for="fhdDuoInput2">Kanan</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdDuoInput2" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Pemain 2"></div></div></div><p class="fhd-warn" id="fhdWarn-duo" role="alert" hidden>Isi kedua nickname dulu.</p><div class="fhd-label">Pilih gambar</div><div class="fhd-gal" id="fhdGalDuo" role="radiogroup" aria-label="Pilih gambar duo"></div><button type="button" class="fhd-btn" id="fhdDuoBtn" onclick="fhdGenerate('duo')"><i class="fa-solid fa-wand-magic-sparkles"></i> Buat Fake FF HD Duo</button></div><div class="fhd-idle" id="fhdIdle"><i class="fa-solid fa-image" aria-hidden="true"></i><h2>Pilih gambar dan isi nickname</h2><p>Hasil mockup akan muncul di sini.</p></div><div class="fhd-error" id="fhdError" hidden role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><p id="fhdErrorText">Gagal membuat mockup.</p></div><div class="fhd-result" id="fhdResult" hidden><img id="fhdResultImg" alt="Hasil Fake FF HD"><div class="fhd-label fhd-ftitle">Filter</div><div class="fhd-filters" id="fhdFilters" role="radiogroup" aria-label="Filter hasil"></div><div class="fhd-result-actions"><a class="fhd-dlbtn" id="fhdDlBtn" download="fakeffhd.png"><i class="fa-solid fa-download" aria-hidden="true"></i> Unduh</a><button type="button" class="fhd-again" onclick="fhdReset();document.querySelector('#cekidffFakeHd .fhd-panel:not([hidden]) .fhd-input').focus()"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Ubah nickname</button></div></div><div class="footer" style="margin-top:18px;">© 2026 <span class="footer-brand">KZRIZUSMO</span> DEV</div></div><div class="page page-with-copyright tools-polished" id="cekidffVisit"><style>
+#cekidffFakeHd .fhd-tabs .fhd-tab{padding:0 2px;gap:5px;font-size:11.5px}
+#cekidffFakeHd .fhd-fields.tim{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#cekidffFakeHd .fhd-gal.lebar{grid-template-columns:repeat(2,1fr)}
+#cekidffFakeHd .fhd-gal.lebar .fhd-gth{aspect-ratio:16/10}
+#cekidffFakeHd.page.active{height:calc(100vh - var(--fhd-top,54px));height:calc(100dvh - var(--fhd-top,54px));min-height:0!important;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;overflow-y:auto;box-sizing:border-box}
+html.fhd-kunci,html.fhd-kunci body{overflow:hidden!important}
+#cekidffFakeHd>.footer,#cekidffFakeHd .tool-heading-top,#cekidffFakeHd .tool-heading p{display:none}
+#cekidffFakeHd .tool-heading{padding:6px 0 8px;margin:0;border:0}
+#cekidffFakeHd .tool-heading h1{font-size:20px}
+#cekidffFakeHd .fhd-tabs{margin:0 0 10px}
+#cekidffFakeHd.hasil .fhd-panel,#cekidffFakeHd.hasil .tool-heading{display:none}
+#cekidffFakeHd>.fhd-result{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px;margin:0}
+#cekidffFakeHd .fhd-view{flex:1 1 0;min-height:0;position:relative}
+#cekidffFakeHd .fhd-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0;border-radius:0}
+#cekidffFakeHd .fhd-strip{display:flex;gap:6px;overflow-x:auto;flex:none;padding:2px;scrollbar-width:none}
+#cekidffFakeHd .fhd-strip .fhd-gth{flex:none;height:66px;width:40px}
+#cekidffFakeHd .fhd-strip.lebar .fhd-gth{height:52px;width:84px;aspect-ratio:auto}
+#cekidffFakeHd .fhd-result-actions{margin:0}
+</style><header class="tool-heading"><div class="tool-heading-top"><span class="tool-heading-eyebrow">FREE FIRE TOOLS</span><span aria-hidden="true" class="tool-heading-icon"><i class="fa-solid fa-id-card"></i></span></div><h1><span>FAKE</span> FF HD</h1><p>Buat mockup profil Free Fire dari nickname, solo, duo, squad, atau quintet.</p></header><div class="fhd-tabs" role="tablist"><button type="button" class="fhd-tab" role="tab" id="fhdTabSolo" aria-selected="true" aria-controls="fhdPanelSolo" onclick="fhdSwitchTab('solo')"><i class="fa-solid fa-user"></i> Solo</button><button type="button" class="fhd-tab" role="tab" id="fhdTabDuo" aria-selected="false" aria-controls="fhdPanelDuo" onclick="fhdSwitchTab('duo')"><i class="fa-solid fa-user-group"></i> Duo</button><button type="button" class="fhd-tab" role="tab" id="fhdTabSquad" aria-selected="false" aria-controls="fhdPanelSquad" onclick="fhdSwitchTab('squad')"><i class="fa-solid fa-users"></i> Squad</button><button type="button" class="fhd-tab" role="tab" id="fhdTabQuintet" aria-selected="false" aria-controls="fhdPanelQuintet" onclick="fhdSwitchTab('quintet')"><i class="fa-solid fa-people-group"></i> Quintet</button></div><div class="fhd-panel" id="fhdPanelSolo" role="tabpanel" aria-labelledby="fhdTabSolo"><div class="fhd-fields solo"><div class="fhd-field"><label class="fhd-label" for="fhdSoloInput">Nickname</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdSoloInput" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Masukkan nickname"></div></div></div><p class="fhd-warn" id="fhdWarn-solo" role="alert" hidden>Isi nickname dulu.</p><button type="button" class="fhd-btn" id="fhdSoloBtn" onclick="fhdGenerate('solo')"><i class="fa-solid fa-wand-magic-sparkles"></i> Buat Fake FF HD</button></div><div class="fhd-panel" id="fhdPanelDuo" role="tabpanel" aria-labelledby="fhdTabDuo" hidden><div class="fhd-fields duo"><div class="fhd-field"><label class="fhd-label" for="fhdDuoInput1">Kiri</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdDuoInput1" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Pemain 1"></div></div><div class="fhd-field"><label class="fhd-label" for="fhdDuoInput2">Kanan</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdDuoInput2" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Pemain 2"></div></div></div><p class="fhd-warn" id="fhdWarn-duo" role="alert" hidden>Isi kedua nickname dulu.</p><button type="button" class="fhd-btn" id="fhdDuoBtn" onclick="fhdGenerate('duo')"><i class="fa-solid fa-wand-magic-sparkles"></i> Buat Fake FF HD Duo</button></div><div class="fhd-panel" id="fhdPanelSquad" role="tabpanel" aria-labelledby="fhdTabSquad" hidden><div class="fhd-fields tim"><div class="fhd-field"><label class="fhd-label" for="fhdSquadInput1">Pemain 1</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdSquadInput1" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Nickname"></div></div><div class="fhd-field"><label class="fhd-label" for="fhdSquadInput2">Pemain 2</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdSquadInput2" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Nickname"></div></div><div class="fhd-field"><label class="fhd-label" for="fhdSquadInput3">Pemain 3</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdSquadInput3" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Nickname"></div></div><div class="fhd-field"><label class="fhd-label" for="fhdSquadInput4">Pemain 4</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdSquadInput4" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Nickname"></div></div></div><p class="fhd-warn" id="fhdWarn-squad" role="alert" hidden>Isi semua nickname dulu.</p><button type="button" class="fhd-btn" id="fhdSquadBtn" onclick="fhdGenerate('squad')"><i class="fa-solid fa-wand-magic-sparkles"></i> Buat Fake FF HD Squad</button></div><div class="fhd-panel" id="fhdPanelQuintet" role="tabpanel" aria-labelledby="fhdTabQuintet" hidden><div class="fhd-fields tim"><div class="fhd-field"><label class="fhd-label" for="fhdQuintetInput1">Pemain 1</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdQuintetInput1" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Nickname"></div></div><div class="fhd-field"><label class="fhd-label" for="fhdQuintetInput2">Pemain 2</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdQuintetInput2" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Nickname"></div></div><div class="fhd-field"><label class="fhd-label" for="fhdQuintetInput3">Pemain 3</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdQuintetInput3" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Nickname"></div></div><div class="fhd-field"><label class="fhd-label" for="fhdQuintetInput4">Pemain 4</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdQuintetInput4" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Nickname"></div></div><div class="fhd-field"><label class="fhd-label" for="fhdQuintetInput5">Pemain 5</label><div class="fhd-input-wrap"><i class="fa-solid fa-at" aria-hidden="true"></i><input id="fhdQuintetInput5" class="fhd-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Nickname"></div></div></div><p class="fhd-warn" id="fhdWarn-quintet" role="alert" hidden>Isi semua nickname dulu.</p><button type="button" class="fhd-btn" id="fhdQuintetBtn" onclick="fhdGenerate('quintet')"><i class="fa-solid fa-wand-magic-sparkles"></i> Buat Fake FF HD Quintet</button></div><div class="fhd-idle" id="fhdIdle"><i class="fa-solid fa-image" aria-hidden="true"></i><h2>Pilih gambar dan isi nickname</h2><p>Hasil mockup akan muncul di sini.</p></div><div class="fhd-error" id="fhdError" hidden role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><p id="fhdErrorText">Gagal membuat mockup.</p></div><div class="fhd-result" id="fhdResult" hidden><div class="fhd-view"><img id="fhdResultImg" alt="Hasil Fake FF HD"></div><div class="fhd-strip" id="fhdStrip" role="radiogroup" aria-label="Ganti gambar"></div><div class="fhd-filters" id="fhdFilters" role="radiogroup" aria-label="Filter hasil"></div><div class="fhd-result-actions"><a class="fhd-dlbtn" id="fhdDlBtn" download="fakeffhd.png"><i class="fa-solid fa-download" aria-hidden="true"></i> Unduh</a><button type="button" class="fhd-again" onclick="fhdReset();document.querySelector('#cekidffFakeHd .fhd-panel:not([hidden]) .fhd-input').focus()"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Ubah nama</button></div></div><div class="footer" style="margin-top:18px;">© 2026 <span class="footer-brand">KZRIZUSMO</span> DEV</div></div><div class="page page-with-copyright tools-polished" id="cekidffVisit"><style>
 #cekidffVisit .vst-banner{position:relative;width:100%;aspect-ratio:2408/1080;border-radius:16px;overflow:hidden;margin:0 0 14px;background:linear-gradient(135deg,#34090c,#120708 72%);border:1px solid rgba(255,255,255,.08)}
 #cekidffVisit .vst-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
@@ -4139,14 +4157,20 @@ window.vstSubmit=async function(){
 };
 })();</script><script>(function(){
 function fhdEl(id){return document.getElementById(id)}
+var FHD_MODE={solo:"Solo",duo:"Duo",squad:"Squad",quintet:"Quintet"},FHD_N={solo:1,duo:2,squad:4,quintet:5};
+function fhdTim(m){return m==="squad"||m==="quintet"}
+function fhdData(m){return fhdTim(m)?FHD_DATA2[m]:FHD_DATA[m]}
+function fhdIds(m){if(m==="solo")return["fhdSoloInput"];for(var a=[],k=1;k<=FHD_N[m];k++)a.push("fhd"+FHD_MODE[m]+"Input"+k);return a}
 window.fhdSwitchTab=function(which){
-  fhdEl("fhdTabSolo").setAttribute("aria-selected",String(which==="solo"));
-  fhdEl("fhdTabDuo").setAttribute("aria-selected",String(which==="duo"));
-  fhdEl("fhdPanelSolo").hidden=which!=="solo";
-  fhdEl("fhdPanelDuo").hidden=which!=="duo";
+  Object.keys(FHD_MODE).forEach(function(m){
+    fhdEl("fhdTab"+FHD_MODE[m]).setAttribute("aria-selected",String(m===which));
+    fhdEl("fhdPanel"+FHD_MODE[m]).hidden=m!==which;
+  });
   fhdReset();
+  fhdMuat(which).catch(function(){fhdShowError("Gagal memuat gambar. Cek koneksi lalu coba lagi.")});
 };
 window.fhdReset=function(){
+  fhdUrut++;fhdEl("cekidffFakeHd").classList.remove("hasil");
   fhdEl("fhdIdle").hidden=false;
   fhdEl("fhdError").hidden=true;
   fhdEl("fhdResult").hidden=true;
@@ -4154,6 +4178,7 @@ window.fhdReset=function(){
   if(img&&img.src&&img.src.startsWith("blob:")){try{URL.revokeObjectURL(img.src)}catch(e){}}
 };
 function fhdShowError(msg){
+  fhdEl("cekidffFakeHd").classList.remove("hasil");
   fhdEl("fhdIdle").hidden=true;
   fhdEl("fhdResult").hidden=true;
   fhdEl("fhdError").hidden=false;
@@ -4169,6 +4194,7 @@ function fhdShowResult(blob){
   var dl=fhdEl("fhdDlBtn");
   dl.href=url;
   fhdEl("fhdResult").hidden=false;
+  fhdEl("cekidffFakeHd").classList.add("hasil");
   fhdBuildChips();
 }
 var FHD_FILTERS=[
@@ -4196,7 +4222,7 @@ function fhdBuildChips(){
     var sp=document.createElement("span");sp.className="fhd-fn";sp.textContent=f.n;
     b.appendChild(sw);b.appendChild(sp);box.appendChild(b);
   });
-  fhdApply("none");
+  fhdApply(fhdKey);
 }
 function fhdApply(k){
   fhdKey=k;var f=fhdFind(k);
@@ -4244,7 +4270,7 @@ document.addEventListener("click",function(e){
   var t=e.target;if(!t||!t.closest)return;
   var chip=t.closest("#fhdFilters .fhd-fchip");
   if(chip){fhdApply(chip.dataset.k);return}
-  var gth=t.closest("#fhdGalSolo .fhd-gth,#fhdGalDuo .fhd-gth");
+  var gth=t.closest("#fhdStrip .fhd-gth");
   if(gth){fhdPick(gth);return}
   var dl=t.closest("#fhdDlBtn");
   if(dl&&fhdKey!=="none"){
@@ -4257,21 +4283,23 @@ document.addEventListener("click",function(e){
   }
 });
 /* FHD_DATA dipindah ke fhd-data.js, dimuat saat halaman Fake FF HD dibuka */
-var fhdJanji=null;
-function fhdMuat(){
-  if(fhdJanji)return fhdJanji;
-  fhdJanji=new Promise(function(res,rej){
-    var sc=document.createElement("script");sc.src="fhd-data.js?v=1";
-    sc.onload=function(){fhdBuildGallery("solo");fhdBuildGallery("duo");res()};
-    sc.onerror=function(){sc.remove();fhdJanji=null;rej(new Error("data"))};
+var fhdJanji={};
+function fhdMuat(mode){
+  var tim=fhdTim(mode),k=tim?"tim":"lama";
+  if(fhdJanji[k])return fhdJanji[k];
+  fhdJanji[k]=new Promise(function(res,rej){
+    var sc=document.createElement("script");sc.src=tim?"fhd-data2.js?v=1":"fhd-data.js?v=1";
+    sc.onload=function(){res()};
+    sc.onerror=function(){sc.remove();delete fhdJanji[k];rej(new Error("data"))};
     document.head.appendChild(sc);
   });
-  return fhdJanji;
+  return fhdJanji[k];
 }
-var fhdSel={solo:0,duo:0},FHD_DUO=[{x:210,y:1272,w:250},{x:765,y:1156,w:230}];
+var fhdSel={solo:0,duo:0,squad:0,quintet:0},FHD_DUO=[{x:210,y:1272,w:250},{x:765,y:1156,w:230}];
+var fhdAktif="solo",fhdNama=[],fhdUrut=0;
 function fhdBuildGallery(m){
-  var box=fhdEl(m==="solo"?"fhdGalSolo":"fhdGalDuo");
-  FHD_DATA[m].forEach(function(d,i){
+  var box=fhdEl("fhdStrip");box.innerHTML="";box.classList.toggle("lebar",fhdTim(m));
+  fhdData(m).forEach(function(d,i){
     var b=document.createElement("button");b.type="button";b.className="fhd-gth";b.setAttribute("role","radio");
     b.setAttribute("aria-checked",String(i===fhdSel[m]));b.setAttribute("aria-label","Gambar "+(i+1));b.dataset.i=i;
     var im=document.createElement("img");im.alt="";im.decoding="async";im.src="data:image/jpeg;base64,"+d.t;
@@ -4279,10 +4307,10 @@ function fhdBuildGallery(m){
   });
 }
 function fhdPick(btn){
-  var box=btn.parentNode,m=box.id==="fhdGalSolo"?"solo":"duo";
+  var m=fhdAktif,all=btn.parentNode.children,u=++fhdUrut;
   fhdSel[m]=+btn.dataset.i;
-  var all=box.children;
   for(var i=0;i<all.length;i++)all[i].setAttribute("aria-checked",String(all[i]===btn));
+  fhdRender(m,fhdNama).then(function(b){if(u===fhdUrut)fhdShowResult(b)}).catch(function(){fhdShowError("Gagal mengganti gambar. Coba lagi.")});
 }
 function fhdFont(){
   return document.fonts&&document.fonts.load?document.fonts.load("600 36px FhdName").catch(function(){}):Promise.resolve();
@@ -4290,7 +4318,7 @@ function fhdFont(){
 function fhdLoad(m,i){
   return new Promise(function(res,rej){
     var im=new Image();im.onload=function(){res(im)};im.onerror=function(){rej(new Error("img"))};
-    im.src="data:image/jpeg;base64,"+FHD_DATA[m][i].f;
+    im.src="data:image/jpeg;base64,"+fhdData(m)[i].f;
   });
 }
 function fhdName(x,t,cx,cy,maxW){
@@ -4308,32 +4336,35 @@ function fhdName(x,t,cx,cy,maxW){
 }
 function fhdRender(mode,names){
   var i=fhdSel[mode],d;
-  return fhdMuat().then(function(){d=FHD_DATA[mode][i];return Promise.all([fhdFont(),fhdLoad(mode,i)])}).then(function(r){
-    var c=document.createElement("canvas");c.width=900;c.height=1600;
-    var x=c.getContext("2d");x.drawImage(r[1],0,0,900,1600);
-    if(mode==="solo")fhdName(x,names[0],d.x,d.y,300);
+  return fhdMuat(mode).then(function(){d=fhdData(mode)[i];return Promise.all([fhdFont(),fhdLoad(mode,i)])}).then(function(r){
+    var c=document.createElement("canvas");c.width=fhdTim(mode)?r[1].naturalWidth:900;c.height=fhdTim(mode)?r[1].naturalHeight:1600;
+    var x=c.getContext("2d");x.drawImage(r[1],0,0,c.width,c.height);
+    if(fhdTim(mode))d.p.forEach(function(p,k){x.save();x.translate(p[0],p[1]);x.scale(.66,.66);fhdName(x,names[k],0,0,227);x.restore()});
+    else if(mode==="solo")fhdName(x,names[0],d.x,d.y,300);
     else for(var k=0;k<2;k++)fhdName(x,names[k],FHD_DUO[k].x,FHD_DUO[k].y,FHD_DUO[k].w);
     return new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej(new Error("blob"))},"image/png")});
   });
 }
 window.fhdGenerate=function(mode){
-  var names;
-  if(mode==="solo"){
-    names=[(fhdEl("fhdSoloInput").value||"").trim()];
-    if(!names[0]){fhdSalah(mode,["fhdSoloInput"]);return}
-  }else{
-    names=[(fhdEl("fhdDuoInput1").value||"").trim(),(fhdEl("fhdDuoInput2").value||"").trim()];
-    if(!names[0]||!names[1]){fhdSalah(mode,["fhdDuoInput1","fhdDuoInput2"]);return}
-  }
+  var ids=fhdIds(mode),names=ids.map(function(id){return(fhdEl(id).value||"").trim()});
+  if(names.some(function(n){return!n})){fhdSalah(mode,ids);return}
   fhdEl("fhdIdle").hidden=true;
   fhdEl("fhdError").hidden=true;
   fhdEl("fhdResult").hidden=true;
-  var btn=fhdEl(mode==="solo"?"fhdSoloBtn":"fhdDuoBtn"),isi=btn.innerHTML;
+  var btn=fhdEl("fhd"+FHD_MODE[mode]+"Btn"),isi=btn.innerHTML;
   if(btn.disabled)return;
   btn.disabled=true;btn.textContent="Membuat gambar…";
-  fhdRender(mode,names).then(function(b){
-    fhdShowResult(b);
-    fhdEl("fhdResult").scrollIntoView({behavior:"smooth",block:"start"});
+  var u=++fhdUrut;
+  fhdMuat(mode).then(function(){
+    var n=fhdData(mode).length,i=Math.floor(Math.random()*n);
+    if(i===fhdSel[mode])i=(i+1)%n;
+    fhdSel[mode]=i;fhdAktif=mode;fhdNama=names;fhdKey="none";
+    return fhdRender(mode,names);
+  }).then(function(b){
+    if(u!==fhdUrut)return;
+    fhdBuildGallery(mode);fhdShowResult(b);
+    var c=fhdEl("fhdStrip").children[fhdSel[mode]],st=fhdEl("fhdStrip");
+    st.scrollLeft=c.offsetLeft-st.offsetLeft-(st.clientWidth-c.offsetWidth)/2;
   }).catch(function(){fhdShowError("Gagal membuat gambar. Coba lagi.")}).then(function(){btn.disabled=false;btn.innerHTML=isi});
 };
 function fhdSalah(mode,ids){
@@ -4341,18 +4372,21 @@ function fhdSalah(mode,ids){
   ids.forEach(function(id){var el=fhdEl(id),k=!el.value.trim();el.classList.toggle("salah",k);if(k&&!satu)satu=el});
   fhdEl("fhdWarn-"+mode).hidden=false;satu.focus();
 }
-["fhdSoloInput","fhdDuoInput1","fhdDuoInput2"].forEach(function(id){
+Object.keys(FHD_MODE).forEach(function(mode){fhdIds(mode).forEach(function(id){
   var el=fhdEl(id),k="kzFhd:"+id;
   try{el.value=localStorage.getItem(k)||""}catch(e){}
   el.addEventListener("input",function(){
-    el.classList.remove("salah");fhdEl("fhdWarn-"+(id==="fhdSoloInput"?"solo":"duo")).hidden=true;
+    el.classList.remove("salah");fhdEl("fhdWarn-"+mode).hidden=true;
     try{localStorage.setItem(k,el.value)}catch(e){}
   });
-  el.addEventListener("keydown",function(e){if(e.key==="Enter"){el.blur();fhdGenerate(id==="fhdSoloInput"?"solo":"duo")}});
-});
+  el.addEventListener("keydown",function(e){if(e.key==="Enter"){el.blur();fhdGenerate(mode)}});
+})});
 (function(){
   var h=fhdEl("cekidffFakeHd");
-  function cek(){if(h.classList.contains("active"))fhdMuat().catch(function(){fhdShowError("Gagal memuat gambar. Cek koneksi lalu buka lagi halaman ini.")})}
+  function cek(){
+    var on=h.classList.contains("active");document.documentElement.classList.toggle("fhd-kunci",on);
+    if(on){h.style.setProperty("--fhd-top",Math.max(0,h.getBoundingClientRect().top+window.scrollY)+"px");fhdMuat("solo").catch(function(){fhdShowError("Gagal memuat gambar. Cek koneksi lalu buka lagi halaman ini.")})}
+  }
   new MutationObserver(cek).observe(h,{attributes:true,attributeFilter:["class"]});
   cek();
 })();
