@@ -56,6 +56,7 @@ A. ATURAN WAJIB (MANDATORY RULES)
 B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
    kecuali pemilik meminta secara eksplisit)
 
+ * UX chat Admin CS (23 Des 2026, permintaan pemilik). DIHAPUS: #zcOwnQuick. DIUBAH: sapaan selalu tampil di atas, nomor WhatsApp pindah ke tombol header, tinggi kotak ketik, kz-build. DITAMBAH: .zc-own-poll, #zcOwnWaBtn. VERSI: 1.41 > 1.42
  * Menu titik tiga grup (23 Des 2026, permintaan pemilik). DITAMBAH: #zcMoreBtn, #zcGrpMenu (Info grup, Media grup, Cari, Tema obrolan), #zcCari, style zc-menu-grup. DIUBAH: kz-build. VERSI: 1.40 > 1.41
  * Atur profil dan Shop jadi tombol bulat (23 Des 2026, permintaan pemilik). DIUBAH: #zcShopBtn dan #zcPfSetBtn pindah dari header grup ke bawah #zcOwnFab, kz-build. VERSI: 1.39 > 1.40
  * Chat Admin CS setara grup (23 Des 2026, permintaan pemilik). DIUBAH: #zcOwnDm (nama tampil Admin CS, bubble dan komposer gaya grup), label nomor WhatsApp, kz-build. DITAMBAH: stiker, pesan suara. VERSI: 1.38 > 1.39
@@ -646,7 +647,7 @@ D. CHECKLIST SEBELUM MENGIRIM HASIL
 ##########################################################################
 -->
 <html lang="id"><head>
-<meta name="kz-build" content="jastip-v4-20261223-menu-grup">
+<meta name="kz-build" content="jastip-v4-20261223-cs-poll">
 <style id="kz-enter-css">#zauGate.zau-leaving{opacity:0!important;transform:scale(1.03);pointer-events:none;transition:opacity .32s ease,transform .32s ease}@keyframes kzEnterRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}html.kz-enter #home>.hdp,html.kz-enter #home>.hm-section-lbl,html.kz-enter #home>.hm-spot,html.kz-enter #home>.hmg,html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu,html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation:kzEnterRise .46s var(--ease-out) both}html.kz-enter #home>.hm-section-lbl{animation-delay:.06s}html.kz-enter #home>.hm-spot{animation-delay:.1s}html.kz-enter #home>.hmg{animation-delay:.16s}html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu{animation-delay:.22s}html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation-delay:.28s}@media (prefers-reduced-motion:reduce){.page.active,.page.active:is(.kzh-1,.zo-fab)>*:not(.zo-fab){animation:none!important}#zauGate.zau-leaving{transition:none}html.kz-enter #home>*{animation:none!important}}</style>
 <script id="kz-sb-pause">
 /* ===== MODE TAMU OTOMATIS SUPABASE (cek kesehatan) =====
@@ -3200,7 +3201,7 @@ body:is(.kzh-14,#shpSheet.open) .app-bottombar{transform:translate(-50%,140%)!im
  }
  $('gpUid').addEventListener('input',function(){validate(false);});
  $('gpUid').addEventListener('blur',function(){validate(true);});
- $('gpUid').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+ $('gpUid').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send();}});
  function send(){
   if(!sel||!validate(true)||nickBad||nickState==='load')return;
   var uid=$('gpUid').value;
@@ -6632,7 +6633,6 @@ window.openShopDiamond=function(){closeRedeemModal();if(window.closeDailyClaim)w
  function message(text){document.getElementById('apVipPriceStatus').textContent=text;}
  function norm(d){if(!d||typeof d!=='object')return null;const n={};for(const t of tiers){const v=Number(d[t]);if(!valid(v))return null;n[t]=v;}return n;}
  function cache(n){try{localStorage.setItem(KEY,JSON.stringify(n));}catch(e){}}
- function hello(t){var x=bubble(false,true);x.row.classList.add('zc-own-hi');x.bub.appendChild(el('b','zc-own-cs','Admin CS'));x.bub.appendChild(el('div','zc-tx',t));return x.row;}
  async function pull(){try{const n=norm(await apRpc('ap_get_vip_prices',{}));if(n){prices=n;cache(n);render();apLoadVipPriceInputs();}}catch(e){}}
  window.apRefreshVipPrices=pull;
  window.apSaveVipPrices=async function(){if(!permitted()){message('Sesi admin tidak valid. Masuk ulang.');return;}const next={};for(const t of tiers){const input=document.getElementById('apVipPrice'+t),v=Number(input.value);if(!valid(v)){message('Masukkan harga VIP '+t+' berupa rupiah bulat, minimal Rp1.');input.focus();return;}next[t]=v;}message('Menyimpan ke server...');try{const n=norm(await apRpc('ap_set_vip_prices',{p_token:apSess.token,p_prices:next}));if(!n)throw new Error('Respons server tidak valid');prices=n;cache(n);render();apLoadVipPriceInputs();message('Harga disimpan di server. Berlaku untuk semua pengguna.');}catch(e){message('Gagal menyimpan: '+(e&&e.message?e.message:'server tidak terjangkau')+'.');}};
@@ -15252,6 +15252,15 @@ html.zc-on #zcChat .zc-shell{height:100%!important;max-height:100%!important;pad
 #zcOwnDm footer{display:block;padding:0;background:#090909}
 #zcOwnDm #zcOwnList{gap:2px;padding:8px 0 10px}
 #zcOwnDm #zcOwnList .zc-row{flex:none}
+#zcOwnDm #zcOwnWaBtn{flex:0 0 36px;height:36px;padding:0;font-size:22px;color:#25d366}
+#zcOwnDm #zcOwnWaBtn[hidden]{display:none}
+#zcOwnDm #zcOwnWa{margin:8px;height:42px;padding:0 5px 0 14px}
+#zcOwnDm #zcOwnWaGo{flex:none;height:32px;padding:0 16px;border-radius:16px;background:#1f8f4e;color:#fff;font-weight:700}
+#zcOwnDm .zc-own-poll{display:flex;flex-direction:column;gap:6px;min-width:220px}
+#zcOwnDm .zc-own-poll button{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;text-align:left;font-size:14px}
+#zcOwnDm .zc-own-poll button::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #8a8f98;box-sizing:border-box}
+#zcOwnDm .zc-own-poll button[aria-pressed="true"]{border-color:#ff2b2b;background:rgba(255,43,43,.14)}
+#zcOwnDm .zc-own-poll button[aria-pressed="true"]::before{border:5px solid #ff2b2b}
 #zcOwnDm .zc-own-cs{display:block;margin-bottom:3px;font-size:12px;color:#ff6b6b}
 #zcOwnDm .zc-own-wa{display:block;margin-top:6px;color:#4ade80;font-weight:700}
 #zcOwnDm .zc-cs-face{background:linear-gradient(135deg,#d42436,#6d0c1b);color:#fff;font-size:18px}
@@ -20799,6 +20808,7 @@ ensureGroupMembersModal();
  }
  var prevFrom=null;
  function bubble(mine,first){var r=el('div','zc-row '+(mine?'zc-mine':'zc-other')+(first?' zc-first':'')),b=el('div','zc-bub');r.appendChild(b);return{row:r,bub:b};}
+ function hello(t){var x=bubble(false,true);x.row.classList.add('zc-own-hi');x.bub.appendChild(el('b','zc-own-cs','Admin CS'));x.bub.appendChild(el('div','zc-tx',t));return x.row;}
  function label(c){return zcImgUrl(c)?'📷 Foto':zcVnParse(c)?'🎤 Pesan suara':zcStkNum(c)?'Stiker':c;}
  function add(m){
   if(seen[m.id])return;seen[m.id]=1;
@@ -20824,11 +20834,11 @@ ensureGroupMembersModal();
    if(d.length){
     last=d[0].created_at;d.reverse().forEach(add);list.scrollTop=list.scrollHeight;
     await call(S.sb.rpc('zc_cs_mark_read',{p_user:u}));unread();
-   }else if(!list.firstChild)list.appendChild(isOwner()?el('p',null,'Belum ada pesan.'):hello('Halo Tuan @'+((S.profiles[me]||{}).username||'')+'\u00a0👋\nAda yang bisa dibantu atau ditanyakan? Kami siap melayani Tuan.'));
+   }else if(!list.firstChild)list.appendChild(el('p',null,'Belum ada pesan.'));
   }catch(e){if(my===seq)fail(e);}
   finally{if(my===seq)busy=false;}
  }
- function reset(){vnEnd();stk.hidden=true;prevFrom=null;quick.hidden=true;waRow.hidden=true;seq++;busy=false;peer=null;last='';lastDay='';seen={};list.textContent='';inp.value='';sync();}
+ function reset(){vnEnd();stk.hidden=true;prevFrom=null;waRow.hidden=true;waBtn.hidden=true;seq++;busy=false;peer=null;last='';lastDay='';seen={};list.textContent='';inp.value='';sync();}
  function header(id){
   var w=head.querySelector('.zc-av-wrap');w.textContent='';
   if(!id){head.querySelector('.zc-own-t').textContent='Pesan masuk';head.querySelector('small').textContent='Chat dari pengguna';return;}
@@ -20836,8 +20846,8 @@ ensureGroupMembersModal();
   w.appendChild(face(id));title(id,head.querySelector('.zc-own-t'));
   head.querySelector('small').textContent='@'+((S.profiles[id]||{}).username||'');
  }
- function thread(id){reset();peer=isOwner()?id:me;foot.hidden=false;quick.hidden=isOwner();waRow.hidden=isOwner();
-  try{waIn.value=localStorage.getItem('zc_cs_wa_'+me)||'';}catch(e){waIn.value='';}header(isOwner()?id:owner);list.appendChild(el('p',null,'Memuat...'));pull();}
+ function thread(id){reset();peer=isOwner()?id:me;foot.hidden=false;waBtn.hidden=isOwner();
+  try{waIn.value=localStorage.getItem('zc_cs_wa_'+me)||'';}catch(e){waIn.value='';}header(isOwner()?id:owner);if(isOwner())list.appendChild(el('p',null,'Memuat...'));else{list.appendChild(hello('Halo Tuan @'+((S.profiles[me]||{}).username||'')+'\u00a0👋\nAda yang bisa dibantu atau ditanyakan? Kami siap melayani Tuan.'));list.appendChild(poll());}pull();}
  async function inbox(){
   reset();var my=seq;foot.hidden=true;header('');list.appendChild(el('p',null,'Memuat...'));
   try{
@@ -20892,7 +20902,7 @@ ensureGroupMembersModal();
   if(fresh){if(mark)await ins(note);sentWa=key;try{localStorage.setItem('zc_cs_wa_'+me,wa);}catch(e){}}
   if(peer===u)await pull();return true;
  }
- function sync(){box.querySelector('.zc-compose').classList.toggle('has-text',!!inp.value.trim());autosize(inp);}
+ function sync(){box.querySelector('.zc-compose').classList.toggle('has-text',!!inp.value.trim());if(inp.value)autosize(inp);else{inp.style.height='';inp.__n=0;}}
  async function send(){
   var t=inp.value.trim(),u=peer;if(!t||!u||sending)return;sending=true;
   try{if(await push(t,u)&&peer===u){inp.value='';sync();}}
@@ -20951,24 +20961,37 @@ ensureGroupMembersModal();
  head.addEventListener('click',function(){if(isOwner()&&peer)openProfile(peer);});
  $('zcOwnSend').addEventListener('pointerdown',function(e){e.preventDefault();});
  $('zcOwnSend').addEventListener('click',send);
- inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send();}});
-   /* pilihan cepat: hanya untuk pengguna, mengisi kolom ketik supaya bisa dilengkapi dulu */
-  var quick=el('div');quick.id='zcOwnQuick';quick.hidden=true;box.insertBefore(quick,foot);
-  [['Tanya','Min, mau tanya: '],['Order','Min, mau order: '],['Konfirmasi Bayar','Konfirmasi pembayaran untuk: '],['Masalah Akun','Akun saya bermasalah: '],['Lapor Bug','Lapor bug: '],['Lapor Penipuan','Lapor penipuan: '],['Saran','Saran: ']].forEach(function(x){
-   var b=el('button',null,x[0]);b.type='button';
-   b.addEventListener('pointerdown',function(e){e.preventDefault();});
-   b.addEventListener('click',function(){
-    var old=inp.value.trim();inp.value=x[1]+old;inp.focus();
-    try{inp.setSelectionRange(inp.value.length,inp.value.length);}catch(e){}
-    inp.dispatchEvent(new Event('input',{bubbles:true}));
+ inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+   /* pilihan keperluan berbentuk polling dari admin: mengisi kolom ketik supaya bisa dilengkapi */
+  var OPSI=[['Tanya','Min, mau tanya: '],['Order','Min, mau order: '],['Konfirmasi bayar','Konfirmasi pembayaran untuk: '],['Masalah akun','Akun saya bermasalah: '],['Lapor bug','Lapor bug: '],['Lapor penipuan','Lapor penipuan: '],['Saran','Saran: ']];
+  function poll(){
+   var x=bubble(false,false),card=el('div','zc-own-poll');x.row.classList.add('zc-own-hi');
+   x.bub.appendChild(el('b','zc-own-cs','Admin CS'));card.appendChild(el('strong',null,'Pilih keperluan Tuan'));
+   OPSI.forEach(function(o){
+    var b=el('button',null,o[0]);b.type='button';b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){
+     var old=inp.value;OPSI.forEach(function(q){if(old.indexOf(q[1].trim())===0)old=old.slice(q[1].trim().length);});
+     Array.prototype.forEach.call(card.querySelectorAll('button'),function(n){n.setAttribute('aria-pressed',n===b?'true':'false');});
+     inp.value=o[1]+old.trim();sync();inp.focus();
+    });
+    card.appendChild(b);
    });
-   quick.appendChild(b);
-  });
+   x.bub.appendChild(card);return x.row;
+  }
   /* nomor WhatsApp opsional: ikut di pesan teks supaya admin bisa menghubungi */
-  var waRow=el('label');waRow.id='zcOwnWa';waRow.hidden=true;
-  waRow.innerHTML='<i class="fa-brands fa-whatsapp"></i><input type="text" id="zcOwnWaIn" maxlength="20" autocomplete="off" placeholder="WhatsApp (opsional) 08xx, dihubungi saat dibalas">';
-  box.insertBefore(waRow,foot);
+  var waRow=el('div');waRow.id='zcOwnWa';waRow.hidden=true;
+  waRow.innerHTML='<i class="fa-brands fa-whatsapp"></i><input type="text" id="zcOwnWaIn" maxlength="20" autocomplete="off" placeholder="Nomor WhatsApp, cth 0812xxxx" aria-label="Nomor WhatsApp"><button type="button" id="zcOwnWaGo">Kirim</button>';
+  box.querySelector('header').after(waRow);
+  var waBtn=el('button');waBtn.type='button';waBtn.id='zcOwnWaBtn';waBtn.hidden=true;waBtn.setAttribute('aria-label','Minta dihubungi lewat WhatsApp');waBtn.title='Hubungi saya lewat WhatsApp';
+  waBtn.innerHTML='<i class="fa-brands fa-whatsapp"></i>';box.querySelector('header').appendChild(waBtn);
   var waIn=waRow.querySelector('input'),sentWa='';
+  waBtn.addEventListener('click',function(){waRow.hidden=!waRow.hidden;if(!waRow.hidden){flash('Isi nomor supaya dihubungi saat admin sudah membalas.');waIn.focus();}});
+  waRow.querySelector('button').addEventListener('click',async function(){
+   var wa=waNum(),u=peer;if(wa===null||!u||sending)return;if(!wa){flash('Isi nomor WhatsApp dulu.');return;}
+   var lama=sentWa;sentWa=me+':'+wa;sending=true;
+   try{await push('📱 WhatsApp: +'+wa,u);try{localStorage.setItem('zc_cs_wa_'+me,wa);}catch(e){}waRow.hidden=true;}
+   catch(e){sentWa=lama;fail(e,'Nomor gagal terkirim');}finally{sending=false;}
+  });
   var pick=$('zcOwnPick'),file=$('zcOwnFile'),uploading=false;
   async function sendImg(f){
    var u=peer;if(!f||!u||uploading)return;uploading=true;pick.disabled=true;flash('Mengirim foto...');
