@@ -56,12 +56,16 @@ A. ATURAN WAJIB (MANDATORY RULES)
 B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
    kecuali pemilik meminta secara eksplisit)
 
+ * @keyframes zcPhoneIn (animasi bingkai HP meluncur masuk), dihapus 25 Des 2026: bingkai harus selalu tampil.
+
+ * Bingkai HP Community tetap tampil saat loading, spinner di dalam layar HP (25 Des 2026, permintaan pemilik). DIHAPUS: @keyframes zcPhoneIn. DIUBAH: style zc-phone-frame, kz-cm-loading, script zc-phone-js (fit), kz-cm-instant, kzVersion, kz-build. DITAMBAH: window.zcFit, .kzcm-hp, .kzcm-scr. VERSI: 1.90 > 1.91
  * Perbaikan login/daftar/keluar: skrip kzGuard dan kzMailFilter dipindah dari dalam komentar ke head, kotak captcha ditampilkan (25 Des 2026, permintaan pemilik). DIUBAH: kzGuard, kzMailFilter, kzVersion, kz-build. DITAMBAH/DIHAPUS: tidak ada. VERSI: 1.89 > 1.90
  * Percepat loading: tidak muat dua kali bila tak ada cache lama, gambar dimuat saat dibutuhkan, push-config.js defer, preconnect (25 Des 2026, permintaan pemilik). DIUBAH: skrip kz-build, tag img, tag push-config, head. DIHAPUS: tidak ada. VERSI: 1.88 > 1.89
  * Poin Prime minimal 9999 untuk semua akun, kecuali akun yang di-reset (zusmo-prime-9999.sql) (25 Des 2026, permintaan pemilik). DIUBAH: prmGetPoints, kz-build. DITAMBAH: prmBasePoints. DIHAPUS: tidak ada. VERSI: 1.87 > 1.88
  * Leaderboard: tombol header tanpa kotak; nama memakai gaya nama yang dibeli (25 Des 2026, permintaan pemilik). DIHAPUS: latar dan garis tombol header. DIUBAH: paint, mine, addLooks, style #kzlb, kz-build. DITAMBAH: nameEl, .nmt. VERSI: 1.86 > 1.87
  * Leaderboard Streak: opsi Top Streak, Top Combo, Top EXP; info absen diganti poin EXP (25 Des 2026, permintaan pemilik). DIHAPUS: teks Absen, field absen. DIUBAH: val, mine, paint, gerak, load, fetchBoard, streakBoard, totalSync, style #kzlb, kz-build, zusmo-streak-total.sql. DITAMBAH: #kzlbMode, MODES, totalExp, .k-xp, kolom xp. VERSI: 1.85 > 1.86
  * Perbaikan leaderboard: profil tidak muncul dan terasa berat, tombol kembali macet, bingkai avatar menembus UI (25 Des 2026, permintaan pemilik). DIHAPUS: .kz-pfonly. DIUBAH: kzProfileOver, tombol #zcSheetChat, style #kzlb, kz-build. DITAMBAH: #kzPfHost, pfGaya, pfPinjam, pfPulang, tutup, #kzlbBack. VERSI: 1.84 > 1.85
+ * Pembelian hilang setelah hapus data/cache (25 Des 2026, permintaan pemilik). DIHAPUS: tidak ada. DIUBAH: kzVersion, meta kz-build. DITAMBAH: script kz-cloud-save, tabel zc_save (zusmo-cloud-save.sql). kz-build: jastip-v4-20261225-simpan-server.
  * Leaderboard: cari nama, tanda naik/turun peringkat, tab terakhir diingat (25 Des 2026, permintaan pemilik: update bebas). DIHAPUS: tidak ada. DIUBAH: paint, load, pick, kzLbOpen, style #kzlb, kz-build. DITAMBAH: #kzlbQ, gerak, .naik, .turun, .baru, localStorage kzlb_tab dan kzlb_pos. VERSI: 1.83 > 1.84
  * Leaderboard: tombol bagikan peringkat; baris posisi sendiri bisa diketuk untuk membuka profil (25 Des 2026, permintaan pemilik: update bebas). DIHAPUS: tidak ada. DIUBAH: mine, load, header #kzlb, kz-build. DITAMBAH: #kzlbShare, shareText. VERSI: 1.82 > 1.83
  * Leaderboard: profil dibuka di atas leaderboard; info combo dan absen di tab Streak (25 Des 2026, permintaan pemilik). DIHAPUS: openUser. DIUBAH: paint, fetchBoard, streakBoard, totalSync, kzLbOpen, tombol #zcSheetChat, style #kzlb, kz-build, zusmo-streak-total.sql. DITAMBAH: kzProfileOver, pfOver, kzLbLeave, .kz-pfonly. VERSI: 1.81 > 1.82
@@ -694,7 +698,7 @@ D. CHECKLIST SEBELUM MENGIRIM HASIL
 ##########################################################################
 -->
 <html lang="id"><head>
-<meta name="kz-build" content="jastip-v4-20261225-captcha">
+<meta name="kz-build" content="jastip-v4-20261225-simpan-server">
 <script id="kzGuard">
 (function(){
 var TURNSTILE_SITE_KEY='0x4AAAAAAHBJ7pbjEbDtXZMg'; /* isi Site Key Turnstile di sini; kosong = captcha nonaktif */
@@ -719,12 +723,18 @@ function load(){
 async function token(){
  await load();
  return new Promise(function(ok,no){
-  var box=document.createElement('div'),id,t=setTimeout(fail,60000);
-  box.style.cssText='position:fixed;left:0;right:0;bottom:24px;display:flex;justify-content:center;z-index:2147483647';
-  document.body.appendChild(box);
-  function done(){clearTimeout(t);setTimeout(function(){try{window.turnstile.remove(id);}catch(e){}box.remove();},0);}
-  function fail(){done();no(new Error('Verifikasi captcha gagal'));}
-  id=window.turnstile.render(box,{sitekey:TURNSTILE_SITE_KEY,theme:'dark',appearance:'always',callback:function(k){done();ok(k);},'error-callback':fail});
+  var btn=document.getElementById('zauSubmit'),inForm=!!(btn&&btn.getClientRects().length);
+  var box=document.createElement('div'),slot=document.createElement('div'),id,n=0,over=false,t=setTimeout(function(){fail('waktu habis');},90000);
+  box.className='kz-captcha'+(inForm?'':' kz-captcha-pop');
+  box.innerHTML='<p>Verifikasi keamanan</p>';
+  box.appendChild(slot);
+  if(inForm)btn.parentNode.insertBefore(box,btn);else document.body.appendChild(box);
+  function done(){over=true;clearTimeout(t);setTimeout(function(){try{window.turnstile.remove(id);}catch(e){}box.remove();},0);}
+  function fail(code){if(over)return;done();no(new Error('captcha: '+code));}
+  id=window.turnstile.render(slot,{sitekey:TURNSTILE_SITE_KEY,theme:'dark',appearance:'always',size:slot.clientWidth>=300?'flexible':'compact',
+   callback:function(k){if(over)return;done();ok(k);},
+   'error-callback':function(code){if(/^(11|400)/.test(String(code))||++n>=3)fail('kode '+code);return true;}});
+  box.scrollIntoView({block:'nearest',behavior:'smooth'});
  });
 }
 window.fetch=async function(input,init){
@@ -786,6 +796,13 @@ document.addEventListener('input',function(e){
 },true);
 })();
 </script><link rel="preconnect" href="https://siqqdpnglqctyyaornmo.supabase.co" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style id="kz-captcha-css">
+#zauIdRow.zau-row2.two{grid-template-columns:1fr;gap:4px}
+.kz-captcha{margin:16px 0 0;min-height:92px}
+.kz-captcha p{margin:0 0 8px;font-size:12px;font-weight:600;color:#b9a9ab;text-align:center}
+.kz-captcha>div{display:flex;justify-content:center}
+.kz-captcha-pop{position:fixed;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom,0px));max-width:360px;margin:0 auto;padding:14px 10px;background:#151213;border:1px solid #2c2526;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.6);z-index:2147483647}
+</style>
 <style id="kz-enter-css">#zauGate.zau-leaving{opacity:0!important;transform:scale(1.03);pointer-events:none;transition:opacity .32s ease,transform .32s ease}@keyframes kzEnterRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}html.kz-enter #home>.hdp,html.kz-enter #home>.hm-section-lbl,html.kz-enter #home>.hm-spot,html.kz-enter #home>.hmg,html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu,html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation:kzEnterRise .46s var(--ease-out) both}html.kz-enter #home>.hm-section-lbl{animation-delay:.06s}html.kz-enter #home>.hm-spot{animation-delay:.1s}html.kz-enter #home>.hmg{animation-delay:.16s}html.kz-enter #home>.cifm-references,html.kz-enter #home>.hm-menu{animation-delay:.22s}html.kz-enter #home>.hm-social-row,html.kz-enter #home>.hm-footer{animation-delay:.28s}@media (prefers-reduced-motion:reduce){.page.active,.page.active:is(.kzh-1,.zo-fab)>*:not(.zo-fab){animation:none!important}#zauGate.zau-leaving{transition:none}html.kz-enter #home>*{animation:none!important}}</style>
 <script id="kz-sb-pause">
 /* ===== MODE TAMU OTOMATIS SUPABASE (cek kesehatan) =====
@@ -1050,22 +1067,6 @@ window.ZUSMO_SB_MSG = 'Maintenance';
     localStorage.setItem('kz_reset_epoch',KZ_RESET_EPOCH);
   }catch(e){}
 })();
-</script><script id="kz-initial-state-v4">
-(function(){
-  try{
-    var key='zusmo_diamond_balance';
-    var mig='kz_diamond_9999_migration_v4';
-    if(localStorage.getItem(mig)!=='1'){
-      var raw=localStorage.getItem(key);
-      var n=parseInt(raw,10);
-      if(raw===null || raw==='' || isNaN(n) || n===0 || n===2500){ localStorage.setItem(key,'9999'); }
-      localStorage.setItem(mig,'1');
-    }
-  }catch(e){}
-})();
-
-/* Mode hemat efek: RAM <=3 GB atau CPU <=4 core otomatis memakai html.kz-lowfx (tanpa backdrop-filter). Paksa lewat ?fx=low / ?fx=high (tersimpan di kzFx). */
-(function(){try{var q=location.search.match(/[?&]fx=(low|high)/);if(q)localStorage.setItem('kzFx',q[1]);var v=q?q[1]:localStorage.getItem('kzFx'),m=navigator.deviceMemory,c=navigator.hardwareConcurrency;if(v==='low'||(v!=='high'&&((m&&m<=3)||(c&&c<=4))))document.documentElement.classList.add('kz-lowfx');}catch(e){}})();
 </script><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover" name="viewport"/><style id="zs-early-home">
 /* Home: kerangka (skeleton) profil + banner sebelum data selesai dimuat */
 .hdp-sk{position:relative;pointer-events:none}
@@ -2620,7 +2621,7 @@ sync();
           </button></div></div></section><section class="vpnbuy-screen" id="bvScreenPayment"><div class="vpnbuy-page-shell"><div class="vpnbuy-page-title"><h2>Selesaikan <span>Pembayaran</span></h2><p>Bayar sesuai total paket, lalu konfirmasi ke admin.</p></div><div class="vpd-summary"><div class="vpd-summary-tier" id="bvDetailPackage">-</div><div class="vpd-summary-price" id="bvDetailPrice">-</div></div><div class="vpd-timerwrap"><div class="vpd-timer-label"><i class="fa-regular fa-clock"></i> Selesaikan dalam</div><div class="vpd-timer-text">05:00</div><div class="vpd-timer-bartrack"><div class="vpd-timer-bar" style="width:100%;"></div></div><div class="vpd-timer-note">Segera lakukan pembayaran dalam 5 menit</div></div><div class="vpd-method-card"><div class="vpd-icon" id="bvMethodIcon"><i class="fa-solid fa-wallet"></i></div><div><div class="vpd-method-name" id="bvDetailMethod">-</div><div class="vpd-method-sub">Metode pembayaran dipilih</div></div></div><div class="vpnbuy-payment-view"><div id="bvNumberPanel" style="display:none;"><div class="vpd-numberbox"><div><div class="vpd-numberbox-label">Nomor Tujuan</div><div class="vpd-numberbox-val" id="bvWalletNumber">-</div></div><button type="button" class="vpd-copybtn2" onclick="bvCopyWallet()"><i class="fa-regular fa-copy"></i> Salin</button></div></div><div id="bvLinkPanel" style="display:none;"><div class="vpd-linksbox" style="display:flex;"><div class="vpd-linksbox-note">Pilih &amp; salin salah satu link top up sesuai e-wallet kamu di bawah, lalu buka di browser. Nanti dikenakan biaya admin Rp 1.000.</div><div class="vpd-linkitem"><div class="vpd-linkitem-icon"><img loading="lazy" decoding="async" src="zusmo-asset/logodana.png" alt="DANA" onerror="this.style.display='none'"/></div><div class="vpd-linkitem-info"><div class="vpd-linkitem-name">DANA</div><div class="vpd-linkitem-link">https://www.hotelmurah.com/pulsa/top-up-dana</div></div><button class="vpd-linkitem-copybtn" type="button" onclick="copyQris2Link(this,'https://www.hotelmurah.com/pulsa/top-up-dana')"><i class="fa-regular fa-copy"></i></button></div><div class="vpd-linkitem"><div class="vpd-linkitem-icon"><img loading="lazy" decoding="async" src="zusmo-asset/logogopay.png" alt="GoPay" onerror="this.style.display='none'"/></div><div class="vpd-linkitem-info"><div class="vpd-linkitem-name">GoPay</div><div class="vpd-linkitem-link">https://www.hotelmurah.com/pulsa/top-up-gopay</div></div><button class="vpd-linkitem-copybtn" type="button" onclick="copyQris2Link(this,'https://www.hotelmurah.com/pulsa/top-up-gopay')"><i class="fa-regular fa-copy"></i></button></div><div class="vpd-linkitem"><div class="vpd-linkitem-icon"><img loading="lazy" decoding="async" src="zusmo-asset/logospay.png" alt="ShopeePay" onerror="this.style.display='none'"/></div><div class="vpd-linkitem-info"><div class="vpd-linkitem-name">ShopeePay</div><div class="vpd-linkitem-link">https://www.hotelmurah.com/pulsa/top-up-shopeepay</div></div><button class="vpd-linkitem-copybtn" type="button" onclick="copyQris2Link(this,'https://www.hotelmurah.com/pulsa/top-up-shopeepay')"><i class="fa-regular fa-copy"></i></button></div><div class="vpd-linkitem"><div class="vpd-linkitem-icon"><img loading="lazy" decoding="async" src="zusmo-asset/logoovo.png" alt="OVO" onerror="this.style.display='none'"/></div><div class="vpd-linkitem-info"><div class="vpd-linkitem-name">OVO</div><div class="vpd-linkitem-link">https://www.hotelmurah.com/pulsa/top-up-ovo</div></div><button class="vpd-linkitem-copybtn" type="button" onclick="copyQris2Link(this,'https://www.hotelmurah.com/pulsa/top-up-ovo')"><i class="fa-regular fa-copy"></i></button></div></div></div><div class="vpnbuy-note">
             Pastikan nominal pembayaran sesuai dengan paket yang dipilih. Nomor dan QRIS bisa ditekan/ditahan untuk disalin atau dibuka.
           </div><button class="vpd-confirmbtn" type="button" onclick="bvConfirmPayment()"><i class="fa-solid fa-check-double"></i> Saya Sudah Bayar
-          </button></div></div></section><section class="vpnbuy-screen" id="bvScreenFailed"><div class="vpnbuy-page-shell"><div class="vpnbuy-panel vpnbuy-result-card"><div class="vpnbuy-failmark"><i class="fa-solid fa-xmark"></i></div><div class="vpnbuy-loader-title">Pembayaran Belum Ditemukan</div><p class="vpnbuy-loader-text">Pastikan pembayaran sudah berhasil, lalu coba konfirmasi kembali.</p><button class="vpnbuy-primary-btn" type="button" onclick="bvGo('bvScreenPayment')"><i class="fa-solid fa-wallet"></i> Kembali ke Pembayaran</button></div></div></section><section class="vpnbuy-screen" id="bvScreenSuccess"><div class="vpnbuy-page-shell"><div class="vpnbuy-panel vpnbuy-result-card"><div class="vpnbuy-checkmark"><i class="fa-solid fa-check"></i></div><div class="vpnbuy-loader-title">VPN VIP MAX Aktif</div><p class="vpnbuy-loader-text" id="bvSuccessText">Pembayaran berhasil. VPN siap digunakan.</p><button class="vpnbuy-primary-btn" type="button" onclick="bvBackDashboard()"><i class="fa-solid fa-shield-halved"></i> Selesai</button></div></div></section></main><div class="vpnbuy-toast" id="bvToastEl"></div></div><div id="zxOldWall" aria-hidden="true"></div><div id="zsWall" class="zs-wall" aria-hidden="true"></div><div id="zsWallFx" class="zs-wall-fx" aria-hidden="true"></div><audio id="bgMusic" src="zusmo-asset/mbkpbs.mp3" loop preload="none"></audio><div class="topbar-pro" id="topbarPro"><button type="button" aria-label="Kembali ke halaman sebelumnya" id="topbarBackBtn" class="tb-backbtn" onclick="KzBack.back()" style="display:none"><i class="fa-solid fa-arrow-left"></i><span data-i18n="nav.back">Kembali</span></button><button type="button" class="diamond-widget tb-backdiamond" id="topbarBackDiamond" aria-label="Redeem dan top up diamond" onclick="openRedeemModal()" style="display:none"><img loading="lazy" decoding="async" src="zusmo-asset/onzrii.png" alt="diamond" width="11" height="11" style="width:11px;height:11px;object-fit:contain;display:block"/><span id="diamondBalanceBack"></span><span class="diamond-plus">+</span></button><div class="left" id="topbarLeft"><button onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button><button type="button" class="diamond-widget" aria-label="Redeem dan top up diamond" onclick="openRedeemModal()"><img loading="lazy" decoding="async" src="zusmo-asset/onzrii.png" alt="diamond" width="11" height="11" style="width:11px;height:11px;object-fit:contain;display:block"/><span id="diamondBalanceTop"></span><span class="diamond-plus">+</span></button><button type="button" class="tb-prime" aria-label="Prime" onclick="showPage('prime')"><img decoding="async" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cpath fill=%27%236b6b73%27 d=%27M6 14l15 11L32 8l11 17 15-11-6 42H12z%27/%3E%3Ctext x=%2732%27 y=%2749%27 font-family=%27Arial%27 font-size=%2724%27 font-weight=%27900%27 text-anchor=%27middle%27 fill=%27%23fff%27%3E0%3C/text%3E%3C/svg%3E" alt="Prime" id="topbarPrimeIcon" class="diamond-prime-logo"/></button><script>(function(){var v=9999;try{var n=parseInt(localStorage.getItem('zusmo_diamond_balance'),10);if(!isNaN(n))v=n}catch(e){}['diamondBalanceTop','diamondBalanceBack'].forEach(function(i){var e=document.getElementById(i);if(e)e.textContent=v.toLocaleString('id-ID')})})();</script><button type="button" id="kzsOpen" class="kzs-open kzs-tier" data-tier="0" data-claim="0" aria-label="Streak harian" aria-haspopup="dialog"><svg class="kzs-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M32 61C17.5 61 8.5 51.5 8.5 40C8.5 32 12.5 26.5 17.5 21.5C17.8 26 20 29 23 30.2C21.2 21 24.5 11.5 32.5 3C33 9.5 36 13.5 39 17C40.2 13.8 39.8 10.5 39 7.5C47 14 55.5 25 55.5 41C55.5 52 47 61 32 61Z"/><path fill="#000" fill-opacity=".22" d="M32 61C17.5 61 8.5 51.5 8.5 40C8.5 38 8.8 36 9.5 34C12 44 22 52 36 52C46 52 53 47 55 40C55.4 51 47 61 32 61Z"/><path fill="#fff" fill-opacity=".38" d="M32 56.5C23 56.5 17.5 50.5 17.5 43.5C17.5 38 21 34.5 24.5 31C25 35.5 27.5 37.5 30 38C28.8 33 30.5 28 35.5 23.5C35.8 28.5 39.5 31.5 42 35C44.5 38.5 46.5 41 46.5 45.5C46.5 52 40.5 56.5 32 56.5Z"/><path fill="#fff" fill-opacity=".78" d="M32 55C27 55 24.2 51.6 24.2 48.2C24.2 45 26.6 43 28.6 41C29 43.6 30.4 44.8 32 45.2C32.8 43 34 41.2 36 39.6C36.6 42 39.8 44 39.8 48C39.8 52 37 55 32 55Z"/></svg><b class="kzs-open-n" id="kzsOpenN" hidden>0</b></button><script>(function(){try{var c=JSON.parse(localStorage.getItem('kzs_top_v1')),t=JSON.parse(localStorage.getItem('sb-siqqdpnglqctyyaornmo-auth-token'));if(!c||c.u!==(t&&t.user?String(t.user.id):'guest'))return;var b=document.getElementById('kzsOpen'),n=document.getElementById('kzsOpenN');b.setAttribute('data-tier',String(+c.t||0));if(c.n>0){n.textContent=c.n>999?'999+':String(+c.n);n.hidden=false}}catch(e){}})();</script></div><div class="center" id="topbarCenter"></div><div class="right" id="topbarRight"><button type="button" id="tbLbBtn" aria-label="Buka Leaderboard" onclick="kzLbOpen()"><i class="fa-solid fa-trophy" aria-hidden="true"></i></button><button type="button" id="tbApkBtn" aria-label="Unduh aplikasi" onclick="kzApkPopup(true)"><i class="fa-solid fa-download" aria-hidden="true"></i></button><button type="button" id="tbShopBtn" aria-label="Buka Shop" onclick="showPage('shopTab')"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></button></div></div><div class="side-drawer-overlay" id="sideDrawerOverlay" onclick="if(event.target===this)closeSideDrawer()"><div class="side-drawer" id="sideDrawer"><div class="sd-header"><button class="sd-close" onclick="closeSideDrawer()" aria-label="Tutup menu"><i class="fa-solid fa-xmark"></i></button><div class="sd-avatar-wrap" onclick="sdGo('developerTab',this)" style="cursor:pointer"><img class="sd-avatar" id="sdAvatar" loading="lazy" decoding="async" src="zusmo-asset/677288085_miwamikadono.jpg" alt="Avatar"/></div><div class="sd-header-info" onclick="if(!event.target.closest('.sd-pill-row'))sdGo('developerTab',this)" style="cursor:pointer"><div class="sd-name" id="sdName">Guest</div><div class="sd-pill-row"><div class="sd-role" id="sdRole">FREE</div><div class="sd-diamond" role="button" tabindex="0" onclick="sdPressAndClose(this,function(){openRedeemModal()})"><img loading="lazy" decoding="async" src="zusmo-asset/onzrii.png" alt="diamond"/><span id="sdDiamond">0</span></div></div></div></div><div class="sd-nav"><div class="sd-nav-divider">Menu Utama</div><div class="sd-duo"><div class="sd-tile sd-tile-shadow" role="button" onclick="sdGo('shadowmenu',this)"><span class="sd-card shine-card"><span class="sd-fr" aria-hidden="true"></span><span class="sd-card-logo sd-logo-utuh"><img loading=lazy decoding=async src="zusmo-asset/20260904_073401.png" alt="" decoding="async"></span><span class="sd-card-t1">ZUSMO</span><span class="sd-card-t2">SHADOW</span></span></div><div class="sd-tile sd-tile-old" role="button" onclick="sdGo('oldmenu',this)"><span class="sd-card shine-card"><span class="sd-fr" aria-hidden="true"></span><span class="sd-card-logo n2"><img loading=lazy decoding=async src="zusmo-asset/ffold2022.png" alt="" decoding="async" onerror="this.remove()"><img loading=lazy decoding=async src="zusmo-asset/zusmoold2020max.png" alt="" decoding="async" onerror="this.remove()"></span><span class="sd-card-t1">ZUSMO</span><span class="sd-card-t2">OLD</span></span></div></div><div class="sd-nav-item sd-vip" role="button" onclick="sdGo('vippricelist',this)"><span class="sd-nav-icon"><i class="fa-solid fa-crown"></i></span><span class="sd-nav-label">Beli VIP</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item" role="button" onclick="sdGo('layananMenu',this)"><span class="sd-nav-icon"><i class="fa-solid fa-store"></i></span><span class="sd-nav-label">Layanan</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item" role="button" onclick="sdGo('moreMenu',this)"><span class="sd-nav-icon"><i class="fa-solid fa-table-cells-large"></i></span><span class="sd-nav-label">Fitur Lainnya</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item" role="button" onclick="sdPressAndClose(this,function(){if(typeof window.dpOpenDeveloper==='function')window.dpOpenDeveloper();else showPage('developerTab');})"><span class="sd-nav-icon"><i class="fa-solid fa-code"></i></span><span class="sd-nav-label">Developer</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-divider">Reward &amp; Promo</div><div class="sd-nav-item" role="button" onclick="sdPressAndClose(this,function(){if(typeof openDailyClaim==='function')openDailyClaim();})"><span class="sd-nav-icon"><i class="fa-solid fa-gift"></i></span><span class="sd-nav-label">Klaim Harian</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item" role="button" onclick="sdPressAndClose(this,function(){if(typeof openRedeemModal==='function')openRedeemModal();})"><span class="sd-nav-icon"><i class="fa-solid fa-list-check"></i></span><span class="sd-nav-label">Misi Harian</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item" role="button" onclick="sdPressAndClose(this,function(){if(typeof openRedeemModal==='function')openRedeemModal();else showPage('redeemPage');})"><span class="sd-nav-icon"><i class="fa-solid fa-ticket"></i></span><span class="sd-nav-label">Redeem Kode</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-divider">Pesanan Saya</div><div class="sd-nav-item sd-lite" role="button" onclick="sdPressAndClose(this,function(){if(typeof openOrderHistory==='function')openOrderHistory();})"><span class="sd-nav-icon"><i class="fa-solid fa-receipt"></i></span><span class="sd-nav-label">Riwayat Pesanan</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item sd-lite" role="button" onclick="sdGo('vipKeyHistoryPage',this)"><span class="sd-nav-icon"><i class="fa-solid fa-key"></i></span><span class="sd-nav-label">Riwayat Key VIP</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-divider">Komunitas</div><div id="sdKomunitas"></div><div class="sd-nav-divider">Bantuan</div><div class="sd-nav-item sd-lite" role="button" onclick="sdGo('faqPage',this)"><span class="sd-nav-icon"><i class="fa-solid fa-circle-question"></i></span><span class="sd-nav-label">Pertanyaan Umum</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div id="sdBantuan"></div><div class="sd-nav-divider">Lainnya</div><div class="sd-nav-item sd-lite" data-kz-apk role="link" onclick="kzOpenApk()"><span class="sd-nav-icon"><i class="fa-brands fa-android"></i></span><span class="sd-nav-label">Unduh APK Android</span><i class="fa-solid fa-arrow-up-right-from-square sd-nav-arrow"></i></div><div id="sdLainnya"></div><div id="kzMaBox" style="display:none"><div class="sd-nav-divider">Akun</div><div class="sd-nav-item sd-lite" role="button" onclick="sdPressAndClose(this,function(){showPage('developerTab');setTimeout(function(){var b=document.getElementById('dpEditBtn');if(b)b.click();},120);})"><span class="sd-nav-icon"><i class="fa-solid fa-user-pen"></i></span><span class="sd-nav-label">Atur Profil</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item sd-lite" role="button" onclick="sdPressAndClose(this,function(){if(typeof window.ZCP_OPEN==='function')window.ZCP_OPEN();})"><span class="sd-nav-icon"><i class="fa-solid fa-bell"></i></span><span class="sd-nav-label">Pengaturan notifikasi</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-divider kz-ma-head"><span>Kelola Akun</span><span class="kz-ma-count" id="kzMaCount">1/3</span></div><div id="kzMaList"></div><div class="sd-nav-item" id="kzMaAdd" role="button" onclick="kzMa.add()"><span class="sd-nav-icon"><i class="fa-solid fa-user-plus"></i></span><span class="sd-nav-label">Tambahkan akun</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item" id="kzMaOut" role="button" onclick="kzMa.logout()"><span class="sd-nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span><span class="sd-nav-label">Keluar dari akun</span></div><div class="sd-nav-item" id="kzMaDel" role="button" onclick="kzMa.del()"><span class="sd-nav-icon"><i class="fa-solid fa-user-xmark"></i></span><span class="sd-nav-label">Hapus akun permanen</span></div></div></div><div class="sd-footer"><span class="sd-footer-dot"></span><span>KZRIZUSMO FF</span><br/><data id="kzVersion" value="1.90">Versi 1.90</data></div></div></div><div class="app-bottombar"><div class="tab" onclick="showPage('leaderboardTab')"><span class="tab-icon-wrap"><i class="fa-solid fa-comment-dots"></i></span>
+          </button></div></div></section><section class="vpnbuy-screen" id="bvScreenFailed"><div class="vpnbuy-page-shell"><div class="vpnbuy-panel vpnbuy-result-card"><div class="vpnbuy-failmark"><i class="fa-solid fa-xmark"></i></div><div class="vpnbuy-loader-title">Pembayaran Belum Ditemukan</div><p class="vpnbuy-loader-text">Pastikan pembayaran sudah berhasil, lalu coba konfirmasi kembali.</p><button class="vpnbuy-primary-btn" type="button" onclick="bvGo('bvScreenPayment')"><i class="fa-solid fa-wallet"></i> Kembali ke Pembayaran</button></div></div></section><section class="vpnbuy-screen" id="bvScreenSuccess"><div class="vpnbuy-page-shell"><div class="vpnbuy-panel vpnbuy-result-card"><div class="vpnbuy-checkmark"><i class="fa-solid fa-check"></i></div><div class="vpnbuy-loader-title">VPN VIP MAX Aktif</div><p class="vpnbuy-loader-text" id="bvSuccessText">Pembayaran berhasil. VPN siap digunakan.</p><button class="vpnbuy-primary-btn" type="button" onclick="bvBackDashboard()"><i class="fa-solid fa-shield-halved"></i> Selesai</button></div></div></section></main><div class="vpnbuy-toast" id="bvToastEl"></div></div><div id="zxOldWall" aria-hidden="true"></div><div id="zsWall" class="zs-wall" aria-hidden="true"></div><div id="zsWallFx" class="zs-wall-fx" aria-hidden="true"></div><audio id="bgMusic" src="zusmo-asset/mbkpbs.mp3" loop preload="none"></audio><div class="topbar-pro" id="topbarPro"><button type="button" aria-label="Kembali ke halaman sebelumnya" id="topbarBackBtn" class="tb-backbtn" onclick="KzBack.back()" style="display:none"><i class="fa-solid fa-arrow-left"></i><span data-i18n="nav.back">Kembali</span></button><button type="button" class="diamond-widget tb-backdiamond" id="topbarBackDiamond" aria-label="Redeem dan top up diamond" onclick="openRedeemModal()" style="display:none"><img loading="lazy" decoding="async" src="zusmo-asset/onzrii.png" alt="diamond" width="11" height="11" style="width:11px;height:11px;object-fit:contain;display:block"/><span id="diamondBalanceBack"></span><span class="diamond-plus">+</span></button><div class="left" id="topbarLeft"><button onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button><button type="button" class="diamond-widget" aria-label="Redeem dan top up diamond" onclick="openRedeemModal()"><img loading="lazy" decoding="async" src="zusmo-asset/onzrii.png" alt="diamond" width="11" height="11" style="width:11px;height:11px;object-fit:contain;display:block"/><span id="diamondBalanceTop"></span><span class="diamond-plus">+</span></button><button type="button" class="tb-prime" aria-label="Prime" onclick="showPage('prime')"><img decoding="async" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cpath fill=%27%236b6b73%27 d=%27M6 14l15 11L32 8l11 17 15-11-6 42H12z%27/%3E%3Ctext x=%2732%27 y=%2749%27 font-family=%27Arial%27 font-size=%2724%27 font-weight=%27900%27 text-anchor=%27middle%27 fill=%27%23fff%27%3E0%3C/text%3E%3C/svg%3E" alt="Prime" id="topbarPrimeIcon" class="diamond-prime-logo"/></button><script>(function(){var v=9999;try{var n=parseInt(localStorage.getItem('zusmo_diamond_balance'),10);if(!isNaN(n))v=n}catch(e){}['diamondBalanceTop','diamondBalanceBack'].forEach(function(i){var e=document.getElementById(i);if(e)e.textContent=v.toLocaleString('id-ID')})})();</script><button type="button" id="kzsOpen" class="kzs-open kzs-tier" data-tier="0" data-claim="0" aria-label="Streak harian" aria-haspopup="dialog"><svg class="kzs-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M32 61C17.5 61 8.5 51.5 8.5 40C8.5 32 12.5 26.5 17.5 21.5C17.8 26 20 29 23 30.2C21.2 21 24.5 11.5 32.5 3C33 9.5 36 13.5 39 17C40.2 13.8 39.8 10.5 39 7.5C47 14 55.5 25 55.5 41C55.5 52 47 61 32 61Z"/><path fill="#000" fill-opacity=".22" d="M32 61C17.5 61 8.5 51.5 8.5 40C8.5 38 8.8 36 9.5 34C12 44 22 52 36 52C46 52 53 47 55 40C55.4 51 47 61 32 61Z"/><path fill="#fff" fill-opacity=".38" d="M32 56.5C23 56.5 17.5 50.5 17.5 43.5C17.5 38 21 34.5 24.5 31C25 35.5 27.5 37.5 30 38C28.8 33 30.5 28 35.5 23.5C35.8 28.5 39.5 31.5 42 35C44.5 38.5 46.5 41 46.5 45.5C46.5 52 40.5 56.5 32 56.5Z"/><path fill="#fff" fill-opacity=".78" d="M32 55C27 55 24.2 51.6 24.2 48.2C24.2 45 26.6 43 28.6 41C29 43.6 30.4 44.8 32 45.2C32.8 43 34 41.2 36 39.6C36.6 42 39.8 44 39.8 48C39.8 52 37 55 32 55Z"/></svg><b class="kzs-open-n" id="kzsOpenN" hidden>0</b></button><script>(function(){try{var c=JSON.parse(localStorage.getItem('kzs_top_v1')),t=JSON.parse(localStorage.getItem('sb-siqqdpnglqctyyaornmo-auth-token'));if(!c||c.u!==(t&&t.user?String(t.user.id):'guest'))return;var b=document.getElementById('kzsOpen'),n=document.getElementById('kzsOpenN');b.setAttribute('data-tier',String(+c.t||0));if(c.n>0){n.textContent=c.n>999?'999+':String(+c.n);n.hidden=false}}catch(e){}})();</script></div><div class="center" id="topbarCenter"></div><div class="right" id="topbarRight"><button type="button" id="tbLbBtn" aria-label="Buka Leaderboard" onclick="kzLbOpen()"><i class="fa-solid fa-trophy" aria-hidden="true"></i></button><button type="button" id="tbApkBtn" aria-label="Unduh aplikasi" onclick="kzApkPopup(true)"><i class="fa-solid fa-download" aria-hidden="true"></i></button><button type="button" id="tbShopBtn" aria-label="Buka Shop" onclick="showPage('shopTab')"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></button></div></div><div class="side-drawer-overlay" id="sideDrawerOverlay" onclick="if(event.target===this)closeSideDrawer()"><div class="side-drawer" id="sideDrawer"><div class="sd-header"><button class="sd-close" onclick="closeSideDrawer()" aria-label="Tutup menu"><i class="fa-solid fa-xmark"></i></button><div class="sd-avatar-wrap" onclick="sdGo('developerTab',this)" style="cursor:pointer"><img class="sd-avatar" id="sdAvatar" loading="lazy" decoding="async" src="zusmo-asset/677288085_miwamikadono.jpg" alt="Avatar"/></div><div class="sd-header-info" onclick="if(!event.target.closest('.sd-pill-row'))sdGo('developerTab',this)" style="cursor:pointer"><div class="sd-name" id="sdName">Guest</div><div class="sd-pill-row"><div class="sd-role" id="sdRole">FREE</div><div class="sd-diamond" role="button" tabindex="0" onclick="sdPressAndClose(this,function(){openRedeemModal()})"><img loading="lazy" decoding="async" src="zusmo-asset/onzrii.png" alt="diamond"/><span id="sdDiamond">0</span></div></div></div></div><div class="sd-nav"><div class="sd-nav-divider">Menu Utama</div><div class="sd-duo"><div class="sd-tile sd-tile-shadow" role="button" onclick="sdGo('shadowmenu',this)"><span class="sd-card shine-card"><span class="sd-fr" aria-hidden="true"></span><span class="sd-card-logo sd-logo-utuh"><img loading=lazy decoding=async src="zusmo-asset/20260904_073401.png" alt="" decoding="async"></span><span class="sd-card-t1">ZUSMO</span><span class="sd-card-t2">SHADOW</span></span></div><div class="sd-tile sd-tile-old" role="button" onclick="sdGo('oldmenu',this)"><span class="sd-card shine-card"><span class="sd-fr" aria-hidden="true"></span><span class="sd-card-logo n2"><img loading=lazy decoding=async src="zusmo-asset/ffold2022.png" alt="" decoding="async" onerror="this.remove()"><img loading=lazy decoding=async src="zusmo-asset/zusmoold2020max.png" alt="" decoding="async" onerror="this.remove()"></span><span class="sd-card-t1">ZUSMO</span><span class="sd-card-t2">OLD</span></span></div></div><div class="sd-nav-item sd-vip" role="button" onclick="sdGo('vippricelist',this)"><span class="sd-nav-icon"><i class="fa-solid fa-crown"></i></span><span class="sd-nav-label">Beli VIP</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item" role="button" onclick="sdGo('layananMenu',this)"><span class="sd-nav-icon"><i class="fa-solid fa-store"></i></span><span class="sd-nav-label">Layanan</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item" role="button" onclick="sdGo('moreMenu',this)"><span class="sd-nav-icon"><i class="fa-solid fa-table-cells-large"></i></span><span class="sd-nav-label">Fitur Lainnya</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item" role="button" onclick="sdPressAndClose(this,function(){if(typeof window.dpOpenDeveloper==='function')window.dpOpenDeveloper();else showPage('developerTab');})"><span class="sd-nav-icon"><i class="fa-solid fa-code"></i></span><span class="sd-nav-label">Developer</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-divider">Reward &amp; Promo</div><div class="sd-nav-item" role="button" onclick="sdPressAndClose(this,function(){if(typeof openDailyClaim==='function')openDailyClaim();})"><span class="sd-nav-icon"><i class="fa-solid fa-gift"></i></span><span class="sd-nav-label">Klaim Harian</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item" role="button" onclick="sdPressAndClose(this,function(){if(typeof openRedeemModal==='function')openRedeemModal();})"><span class="sd-nav-icon"><i class="fa-solid fa-list-check"></i></span><span class="sd-nav-label">Misi Harian</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item" role="button" onclick="sdPressAndClose(this,function(){if(typeof openRedeemModal==='function')openRedeemModal();else showPage('redeemPage');})"><span class="sd-nav-icon"><i class="fa-solid fa-ticket"></i></span><span class="sd-nav-label">Redeem Kode</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-divider">Pesanan Saya</div><div class="sd-nav-item sd-lite" role="button" onclick="sdPressAndClose(this,function(){if(typeof openOrderHistory==='function')openOrderHistory();})"><span class="sd-nav-icon"><i class="fa-solid fa-receipt"></i></span><span class="sd-nav-label">Riwayat Pesanan</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item sd-lite" role="button" onclick="sdGo('vipKeyHistoryPage',this)"><span class="sd-nav-icon"><i class="fa-solid fa-key"></i></span><span class="sd-nav-label">Riwayat Key VIP</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-divider">Komunitas</div><div id="sdKomunitas"></div><div class="sd-nav-divider">Bantuan</div><div class="sd-nav-item sd-lite" role="button" onclick="sdGo('faqPage',this)"><span class="sd-nav-icon"><i class="fa-solid fa-circle-question"></i></span><span class="sd-nav-label">Pertanyaan Umum</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div id="sdBantuan"></div><div class="sd-nav-divider">Lainnya</div><div class="sd-nav-item sd-lite" data-kz-apk role="link" onclick="kzOpenApk()"><span class="sd-nav-icon"><i class="fa-brands fa-android"></i></span><span class="sd-nav-label">Unduh APK Android</span><i class="fa-solid fa-arrow-up-right-from-square sd-nav-arrow"></i></div><div id="sdLainnya"></div><div id="kzMaBox" style="display:none"><div class="sd-nav-divider">Akun</div><div class="sd-nav-item sd-lite" role="button" onclick="sdPressAndClose(this,function(){showPage('developerTab');setTimeout(function(){var b=document.getElementById('dpEditBtn');if(b)b.click();},120);})"><span class="sd-nav-icon"><i class="fa-solid fa-user-pen"></i></span><span class="sd-nav-label">Atur Profil</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item sd-lite" role="button" onclick="sdPressAndClose(this,function(){if(typeof window.ZCP_OPEN==='function')window.ZCP_OPEN();})"><span class="sd-nav-icon"><i class="fa-solid fa-bell"></i></span><span class="sd-nav-label">Pengaturan notifikasi</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-divider kz-ma-head"><span>Kelola Akun</span><span class="kz-ma-count" id="kzMaCount">1/3</span></div><div id="kzMaList"></div><div class="sd-nav-item" id="kzMaAdd" role="button" onclick="kzMa.add()"><span class="sd-nav-icon"><i class="fa-solid fa-user-plus"></i></span><span class="sd-nav-label">Tambahkan akun</span><i class="fa-solid fa-chevron-right sd-nav-arrow"></i></div><div class="sd-nav-item" id="kzMaOut" role="button" onclick="kzMa.logout()"><span class="sd-nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span><span class="sd-nav-label">Keluar dari akun</span></div><div class="sd-nav-item" id="kzMaDel" role="button" onclick="kzMa.del()"><span class="sd-nav-icon"><i class="fa-solid fa-user-xmark"></i></span><span class="sd-nav-label">Hapus akun permanen</span></div></div></div><div class="sd-footer"><span class="sd-footer-dot"></span><span>KZRIZUSMO FF</span><br/><data id="kzVersion" value="1.92">Versi 1.92</data></div></div></div><div class="app-bottombar"><div class="tab" onclick="showPage('leaderboardTab')"><span class="tab-icon-wrap"><i class="fa-solid fa-comment-dots"></i></span>
     TESTIMONI
   </div><div class="tab" onclick="showPage('progressTab')"><i class="fa-solid fa-chart-line"></i>
     PROGRESS
@@ -5993,11 +5994,17 @@ function fmt(n){return (+n||0).toLocaleString('id-ID')}
 function bal(){try{return +window.getDiamond()||0}catch(e){return 0}}
 function toast(m,bad){if(window.zxShowToast)window.zxShowToast(m,bad?'error':undefined)}
 function ls(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
-function spend(n,title,desc){
+var spending=false;
+async function spend(n,title,desc){
   if(n<=0)return true;
   var old=bal();
-  if(old<n)return false;
-  window.setDiamond(old-n);
+  if(spending)return false;
+  if(old<n){toast('Diamond tidak cukup.',true);return false}
+  spending=true;
+  var ok=window.kzWalletBuy?await window.kzWalletBuy(n,title+' | '+desc):null;
+  spending=false;
+  if(ok===false)return false;
+  if(ok===null)window.setDiamond(old-n);
   if(window.addHistoryEntry)window.addHistoryEntry('buy',title,desc,-n);
   diamondFx(old,old-n);
   return true;
@@ -6195,11 +6202,11 @@ function temaTap(id){
   else if(temaPick===null){temaUse(id);return}
   temaPaint();
 }
-function temaBuy(){
+async function temaBuy(){
   var id=temaPick,it=temaItems().filter(function(x){return x[0]===id})[0],bub=temaTab==='bubble';if(!it)return;
   if(bal()<it[2]){temaClose();window.openShopDiamond();return}
   var jenis=bub?'Gelembung':'Wallpaper';
-  if(!spend(it[2],'Beli '+jenis+': '+it[1],jenis+' chat')){toast('Diamond tidak cukup.',true);return}
+  if(!await spend(it[2],'Beli '+jenis+': '+it[1],jenis+' chat'))return;
   window.kzLook.grant('text',(bub?'bub-':'wall-')+id,0);temaPick=null;
   if(id==='custom'){temaPaint();pickWall()}else temaUse(id);
 }
@@ -6227,8 +6234,8 @@ function pickLook(id){
   function use(){window.ZUSMO_LOOK_SET(id);tryLook='';toast('Gaya nama dipakai.');render()}
   if(window.kzLook.has('text',id)){use();return}
   var t=textOf(id);
-  buySheet(t[1],'Gaya '+t[2]+' · permanen, untuk nama',t[3],function(){
-    if(!spend(t[3],'Beli Gaya Nama: '+t[1],'Gaya nama')){toast('Diamond tidak cukup.',true);return}
+  buySheet(t[1],'Gaya '+t[2]+' · permanen, untuk nama',t[3],async function(){
+    if(!await spend(t[3],'Beli Gaya Nama: '+t[1],'Gaya nama'))return;
     window.kzLook.grant('text',id,0);closeSheet();use();
   },'Beli & pakai');
 }
@@ -6240,10 +6247,10 @@ function planSheet(kind,id,name,apply){
     html:'<h2 id="shpSheetTitle">'+esc(name)+'</h2><p class="sub">Pilih masa pakai · saldo '+fmt(bal())+' Diamond</p><div class="shp-pm-list">'
       +list.map(function(p,n){return '<button type="button" class="shp-pm" data-act="plan" data-id="'+n+'"><span class="shp-pm-main"><b>'+label(p[0])+'</b></span>'+priceHtml(p[1])+'<i class="fa-solid fa-circle-check shp-pm-ck" aria-hidden="true"></i></button>'}).join('')+'</div>',
     ok:'Pilih masa pakai',
-    run:function(){
+    run:async function(){
       if(!sel)return;
       if(bal()<sel[1]){closeSheet();tab='diamond';render();return}
-      if(!spend(sel[1],'Beli '+(kind==='banner'?'Banner: ':'Bingkai: ')+name,label(sel[0])))return;
+      if(!await spend(sel[1],'Beli '+(kind==='banner'?'Banner: ':'Bingkai: ')+name,label(sel[0])))return;
       window.kzLook.grant(kind,id,sel[0]);closeSheet();apply();
     }
   });
@@ -6325,10 +6332,10 @@ function buyItem(n){
   var it=ITEMS[n],a=window.kzsStreakShop,i=a&&a.info();if(!it||!i||!i.ready){render();return}
   function busyMsg(b){toast('Booster x'+b.x+' masih aktif. Tunggu habis atau tambah waktu dengan x'+b.x+'.',true)}
   if(it.k==='boost'&&i.boost&&i.boost.x!==it.x){busyMsg(i.boost);return}
-  buySheet(it.n,itemDesc(it),it.p,function(){
+  buySheet(it.n,itemDesc(it),it.p,async function(){
     var cur=a.info();
     if(it.k==='boost'&&cur.boost&&cur.boost.x!==it.x){closeSheet();busyMsg(cur.boost);render();return}
-    if(!spend(it.p,'Beli '+it.n,'Streak')){toast('Diamond tidak cukup.',true);return}
+    if(!await spend(it.p,'Beli '+it.n,'Streak'))return;
     if(it.k==='boost')a.boost(it.x,it.v);else a.add(it.k,it.v);
     closeSheet();toast(it.n+' dibeli.');render();
   },'Beli');
@@ -6525,8 +6532,8 @@ function buyStreak(){
   if(!i||!i.ready||i.current!==0||i.claimed||i.last<1){render();return}
   buySheet('Pulihkan Streak','Lanjut dari hari ke-'+fmt(i.last),PRICE.streak,function(){
     var ok=$('shpSheetOk');if(ok.dataset.busy)return;ok.dataset.busy='1';ok.textContent='Memulihkan…';
-    api.restore().then(function(){
-      if(!spend(PRICE.streak,'Pulihkan Streak','Streak '+fmt(i.last)+' hari')){toast('Diamond tidak cukup.',true);closeSheet();render();return}
+    api.restore().then(async function(){
+      if(!await spend(PRICE.streak,'Pulihkan Streak','Streak '+fmt(i.last)+' hari')){closeSheet();render();return}
       closeSheet();toast('Streak dipulihkan.');render();
     },function(){
       ok.dataset.busy='';ok.textContent='Pulihkan lagi';
@@ -20230,7 +20237,7 @@ function zauNameFromAuthEmail(email){var e=String(email||'').trim().toLowerCase(
 function zauErrorText(err,context){
  var m=String((err&&(err.message||err.error_description||err.msg))||err||''),low=m.toLowerCase();
  if(/username sudah|already registered|duplicate key|unique constraint|reserved|dicadangkan|sudah dipakai|username.*taken|23505/.test(low))return 'Username sudah dipakai atau dicadangkan. Silakan gunakan username lain.';
- if(/captcha/.test(low))return 'Verifikasi anti-bot gagal. Coba lagi.';
+ if(/captcha/.test(low))return 'Verifikasi anti-bot gagal. Coba lagi. ('+m.slice(0,140)+')';
  if(/invalid login credentials|invalid_credentials|wrong password|password is incorrect|user not found/.test(low))return 'Username atau password salah.';
  if(/password.*(at least|minimum|too short|shorter|weak)|weak_password/.test(low))return 'Password terlalu pendek atau belum memenuhi syarat. Gunakan minimal 8 karakter.';
  if(/invalid email|email address.*invalid|unable to validate email|not a valid email/.test(low))return 'Supabase menolak alamat email sintetis users.zusmo.local. Pastikan konfigurasi Auth sesuai dan uji domain sintetis pada akun percobaan.';
@@ -20325,7 +20332,7 @@ function zauEnsureUi(){
     +'.zau-pk-ban{position:relative;width:100%;height:0;padding-bottom:34%;border-radius:14px;overflow:hidden;background:#1a1415}.zau-pk-ban img,.zau-pk-ban video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
     +'.zau-pk-chip{flex:none;cursor:pointer}.zau-pk-chip.zau-pk-th{position:relative;width:72px;height:34px;padding:0;border:2px solid transparent;border-radius:9px;overflow:hidden;background:#1a1415}.zau-pk-chip.zau-pk-th img,.zau-pk-chip.zau-pk-th video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}.zau-pk-chip.zau-pk-th.on{border-color:#c9363e}.zau-pk-ban.ld,.zau-pk-prev.ld,.zau-pk-i.ld,.zau-pk-th.ld{background:#1a1415 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279%27 fill=%27none%27 stroke=%27%23e04848%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-dasharray=%2740 17%27%3E%3CanimateTransform attributeName=%27transform%27 type=%27rotate%27 from=%270 12 12%27 to=%27360 12 12%27 dur=%27.8s%27 repeatCount=%27indefinite%27/%3E%3C/circle%3E%3C/svg%3E") center/24px 24px no-repeat}@media(prefers-reduced-motion:reduce){.ld{animation:none!important}}#zauForm:not([data-step="2"]) #zauPickWrap{display:none!important}#zauGate.zau-s2 .zau-tabs,#zauGate.zau-s2 .zau-switch,#zauGate.zau-s2 #zauBack,#zauGate.zau-s2 #kzMaCancel{display:none!important}#zauGate #zauPkBanners{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:min(232px,30vh);overflow-y:auto;scrollbar-width:thin}#zauGate #zauPkBanners .zau-pk-th{width:100%;height:auto;aspect-ratio:2.1}#zauForm[data-step="2"]>*:not(#zauPickWrap):not(#zauSubmit):not(#zauMsg):not(#zauBack){display:none!important}#zauBack{display:block;width:100%;margin:8px 0 0;padding:10px;border:0;background:transparent;color:#cdbfc1;font-size:14px;font-weight:600;cursor:pointer}#zauBack[hidden]{display:none}'
     +'';document.head.appendChild(css);
-  var gate=document.createElement('div');gate.id='zauGate';gate.className='zau-overlay';gate.hidden=true;gate.innerHTML='<section class="zau-card" role="dialog" aria-modal="true" aria-labelledby="zauTitle"><button type="button" id="zauClose" aria-label="Tutup">&#10005;</button><div class="zau-head"><div class="zau-logo"><img loading=lazy decoding=async src="zusmo-asset/icon-512.png" alt=""></div><div class="zau-brand" id="zauTitle">KZRIZUSMO <span>FF</span></div><h2 class="zau-headline" id="zauHeadline">Selamat datang kembali</h2><p class="zau-headsub" id="zauHeadSub">Masuk untuk lanjut ke akunmu.</p></div><div class="zau-tabs" role="tablist"><button class="zau-tab active" id="zauTabLogin" type="button" role="tab">Masuk</button><button class="zau-tab" id="zauTabReg" type="button" role="tab">Daftar</button></div><form id="zauForm" novalidate><div id="zauPickWrap" hidden><div class="zau-pk-card"><div class="zau-pk-ban" id="zauPkBan"></div><div class="zau-pk-prev"><img loading=lazy decoding=async id="zauPkLogoImg" alt=""></div></div><div class="zau-pk-strip" id="zauPkLogos" role="listbox" aria-label="Pilihan"></div><div class="zau-pk-strip" id="zauPkBanners" role="listbox" aria-label="Pilihan"></div></div><div class="zau-row2" id="zauIdRow"><div><label class="zau-label" for="zauUser">Username</label><input class="zau-input" id="zauUser" name="username" minlength="3" maxlength="64" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="username" required></div><div id="zauNameWrap" hidden><label class="zau-label" for="zauName">Nama</label><input class="zau-input" id="zauName" name="displayname" minlength="2" maxlength="64" autocomplete="nickname" spellcheck="false" placeholder="nama"></div></div><div class="zau-help" id="zauUserNote" hidden></div><label class="zau-label" for="zauPass">Password</label><div class="zau-password-wrap"><input class="zau-input" id="zauPass" name="password" type="password" minlength="8" autocomplete="current-password" required><button class="zau-eye" type="button" data-target="zauPass" aria-label="Tampilkan password" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div><div id="zauConfirmWrap" hidden><label class="zau-label" for="zauConfirm">Konfirmasi password</label><div class="zau-password-wrap"><input class="zau-input" id="zauConfirm" name="confirm" type="password" minlength="8" autocomplete="new-password" placeholder="ulangi password"><button class="zau-eye" type="button" data-target="zauConfirm" aria-label="Tampilkan konfirmasi password" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div></div><label class="zau-notif" id="zauNotifWrap"><span class="zau-notif-ic"><i class="fa-solid fa-bell" aria-hidden="true"></i></span><span class="zau-notif-body"><b id="zauNotifTxt">Aktifkan notifikasi</b></span><input type="checkbox" id="zauNotif"></label><button class="zau-submit" id="zauSubmit" type="submit">Masuk</button><div class="zau-msg" id="zauMsg" role="alert"></div><button type="button" id="zauBack" hidden>← Kembali</button></form><div class="zau-switch"><span id="zauSwitchTxt">Belum punya akun?</span> <button type="button" id="zauSwitchBtn">Daftar sekarang</button></div></section>';document.body.appendChild(gate);
+  var gate=document.createElement('div');gate.id='zauGate';gate.className='zau-overlay';gate.hidden=true;gate.innerHTML='<section class="zau-card" role="dialog" aria-modal="true" aria-labelledby="zauTitle"><button type="button" id="zauClose" aria-label="Tutup">&#10005;</button><div class="zau-head"><div class="zau-logo"><img loading=lazy decoding=async src="zusmo-asset/icon-512.png" alt=""></div><div class="zau-brand" id="zauTitle">KZRIZUSMO <span>FF</span></div><h2 class="zau-headline" id="zauHeadline">Selamat datang kembali</h2><p class="zau-headsub" id="zauHeadSub">Masuk untuk lanjut ke akunmu.</p></div><style>#zauGoogle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin:0 0 12px;border:1px solid #dadce0;border-radius:12px;background:#fff;color:#1f1f1f;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer}#zauGoogle:disabled{opacity:.6}.zau-or{display:flex;align-items:center;gap:10px;margin:0 0 12px;opacity:.6;font-size:12px}.zau-or:before,.zau-or:after{content:"";flex:1;height:1px;background:currentColor;opacity:.4}</style><button type="button" id="zauGoogle"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Lanjutkan dengan Google</span></button><p style="margin:-4px 0 12px;font-size:12px;opacity:.65;text-align:center">Sudah punya akun? Masuk pakai username di bawah, supaya akunmu tidak jadi dua.</p><div class="zau-or">atau</div><div class="zau-tabs" role="tablist"><button class="zau-tab active" id="zauTabLogin" type="button" role="tab">Masuk</button><button class="zau-tab" id="zauTabReg" type="button" role="tab">Daftar</button></div><form id="zauForm" novalidate><div id="zauPickWrap" hidden><div class="zau-pk-card"><div class="zau-pk-ban" id="zauPkBan"></div><div class="zau-pk-prev"><img loading=lazy decoding=async id="zauPkLogoImg" alt=""></div></div><div class="zau-pk-strip" id="zauPkLogos" role="listbox" aria-label="Pilihan"></div><div class="zau-pk-strip" id="zauPkBanners" role="listbox" aria-label="Pilihan"></div></div><div class="zau-row2" id="zauIdRow"><div><label class="zau-label" for="zauUser">Username</label><input class="zau-input" id="zauUser" name="username" minlength="3" maxlength="64" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="username" required></div><div id="zauNameWrap" hidden><label class="zau-label" for="zauName">Nama</label><input class="zau-input" id="zauName" name="displayname" minlength="2" maxlength="64" autocomplete="nickname" spellcheck="false" placeholder="nama"></div></div><div class="zau-help" id="zauUserNote" hidden></div><label class="zau-label" for="zauPass">Password</label><div class="zau-password-wrap"><input class="zau-input" id="zauPass" name="password" type="password" minlength="8" autocomplete="current-password" required><button class="zau-eye" type="button" data-target="zauPass" aria-label="Tampilkan password" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div><div id="zauConfirmWrap" hidden><label class="zau-label" for="zauConfirm">Konfirmasi password</label><div class="zau-password-wrap"><input class="zau-input" id="zauConfirm" name="confirm" type="password" minlength="8" autocomplete="new-password" placeholder="ulangi password"><button class="zau-eye" type="button" data-target="zauConfirm" aria-label="Tampilkan konfirmasi password" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div></div><label class="zau-notif" id="zauNotifWrap"><span class="zau-notif-ic"><i class="fa-solid fa-bell" aria-hidden="true"></i></span><span class="zau-notif-body"><b id="zauNotifTxt">Aktifkan notifikasi</b></span><input type="checkbox" id="zauNotif"></label><button class="zau-submit" id="zauSubmit" type="submit">Masuk</button><div class="zau-msg" id="zauMsg" role="alert"></div><button type="button" id="zauBack" hidden>← Kembali</button></form><div class="zau-switch"><span id="zauSwitchTxt">Belum punya akun?</span> <button type="button" id="zauSwitchBtn">Daftar sekarang</button></div></section>';document.body.appendChild(gate);
   var account=document.createElement('div');account.id='zauAccount';account.className='zau-overlay';account.hidden=true;account.innerHTML='<section class="zau-card" role="dialog" aria-modal="true" aria-labelledby="zauAccountTitle"><button class="zau-back" type="button" id="zauAccountClose">← Kembali</button><div class="zau-title2" id="zauAccountTitle">Pengaturan akun</div><p class="zau-sub" id="zauAccountUser"></p><form id="zauPasswordForm"><label class="zau-label" for="zauOldPass">Password saat ini</label><div class="zau-password-wrap"><input class="zau-input" id="zauOldPass" type="password" autocomplete="current-password" required><button class="zau-eye" type="button" data-target="zauOldPass" aria-label="Tampilkan password saat ini" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div><label class="zau-label" for="zauNewPass">Password baru</label><div class="zau-password-wrap"><input class="zau-input" id="zauNewPass" type="password" minlength="8" autocomplete="new-password" required><button class="zau-eye" type="button" data-target="zauNewPass" aria-label="Tampilkan password baru" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div><label class="zau-label" for="zauNewPass2">Konfirmasi password baru</label><div class="zau-password-wrap"><input class="zau-input" id="zauNewPass2" type="password" minlength="8" autocomplete="new-password" required><button class="zau-eye" type="button" data-target="zauNewPass2" aria-label="Tampilkan konfirmasi password baru" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div><button class="zau-submit" id="zauPasswordSubmit" type="submit">Ganti password</button><div class="zau-msg" id="zauAccountMsg" role="alert"></div></form><button type="button" class="zau-action zau-secondary" id="zauLogout">Keluar dari akun</button></section>';document.body.appendChild(account);
   document.querySelectorAll('.zau-eye[data-target]').forEach(function(toggle){toggle.addEventListener('click',function(){var input=$(toggle.getAttribute('data-target'));if(!input)return;var show=input.type==='password';input.type=show?'text':'password';toggle.setAttribute('aria-pressed',show?'true':'false');toggle.setAttribute('aria-label',(show?'Sembunyikan ':'Tampilkan ')+({zauPass:'password',zauConfirm:'konfirmasi password',zauOldPass:'password saat ini',zauNewPass:'password baru',zauNewPass2:'konfirmasi password baru'}[input.id]||'password'));var ico=toggle.querySelector('i');if(ico){ico.classList.toggle('fa-eye',!show);ico.classList.toggle('fa-eye-slash',show);}});});
   $('zauClose').addEventListener('click',zauCloseGate);$('zauTabLogin').addEventListener('click',function(){zauSetMode('login');});$('zauTabReg').addEventListener('click',function(){zauSetMode('register');});$('zauBack').addEventListener('click',function(){zauSetStep(1);});$('zauSwitchBtn').addEventListener('click',function(){zauSetMode($('zauTabReg').classList.contains('active')?'login':'register');});var zauLogoImg=gate.querySelector('.zau-logo img');if(zauLogoImg)zauLogoImg.addEventListener('error',function(){zauLogoImg.style.display='none';});
@@ -20552,8 +20559,7 @@ function zauUpdateUserNote(){
  zauLiveUser();
  var note=$('zauUserNote'),reg=$('zauConfirmWrap')&&!$('zauConfirmWrap').hidden,nw=$('zauNameWrap');
  if(nw)nw.hidden=!reg;var row=$('zauIdRow');if(row)row.classList.toggle('two',!!reg);var pw=$('zauPass');if(pw)pw.placeholder=reg?'minimal 8 karakter':'';if(!note)return;
- note.hidden=!reg;if(!reg)return;
- note.textContent='Username dan nama hanya bisa diisi sekali di sini.';
+ note.hidden=true;
 }
 var zauPrefillBusy=false;
 async function zauPrefillUsername(){
@@ -20671,6 +20677,49 @@ window.zauEnsureUi=zauEnsureUi;
 window.zauShowGate=function(mode){zauShowGate(mode,true);};
 if(zauSbDown())setTimeout(zauPendingRun,600);
 
+/* ---- Masuk dengan Google (PKCE) ---- */
+async function kzGoogleClient(){await loadSdk();return window.__kzG||(window.__kzG=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false}}));}
+function kzGoogleBtn(busy){var b=$('zauGoogle');if(!b)return;b.disabled=busy;b.querySelector('span').textContent=busy?'Menghubungkan…':'Lanjutkan dengan Google';}
+function kzGoogleFail(text,label,fn){kzGoogleBtn(false);zauShowMessage('zauMsg',text);var m=$('zauMsg');if(!m)return;var b=document.createElement('button');b.type='button';b.textContent=label||'Coba lagi';b.style.cssText='display:block;width:100%;min-height:44px;margin-top:8px;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;font:600 14px system-ui,sans-serif;cursor:pointer';b.onclick=fn||function(){$('zauGoogle').click();};m.appendChild(b);}
+document.addEventListener('click',async function(e){
+ if(!e.target.closest||!e.target.closest('#zauGoogle'))return;e.preventDefault();
+ if(/FBAN|FBAV|Instagram|TikTok|musical_ly|BytedanceWebview|trill_|Line\/|WhatsApp|; wv\)/i.test(navigator.userAgent)){kzGoogleFail('Google tidak bisa dipakai di dalam aplikasi ini. Buka menu ⋮ atau ⋯ lalu pilih buka di Chrome/Safari.','Salin tautan',async function(){try{await navigator.clipboard.writeText(location.href);this.textContent='Tautan disalin';}catch(e){prompt('Salin tautan ini:',location.href);}});return;}
+ kzGoogleBtn(true);zauShowMessage('zauMsg','');
+ try{var sb=await kzGoogleClient();localStorage.setItem('kz_google',String(Date.now()));
+  var r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(r.error)throw r.error;
+ }catch(err){console.warn('[google]',err);kzGoogleFail('Tidak bisa terhubung ke Google. Periksa internet, lalu coba lagi.');}
+},true);
+window.addEventListener('pageshow',function(e){if(e.persisted)kzGoogleBtn(false)});
+window.addEventListener('load',async function(){
+ if(localStorage.getItem('kz_google_done')){localStorage.removeItem('kz_google_done');start();}
+ var at=+localStorage.getItem('kz_google')||0;if(Date.now()-at>3600000)return;
+ var q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1)),code=q.get('code'),bad=q.get('error')||h.get('error');
+ if(!code&&!bad)return;localStorage.removeItem('kz_google');
+ zauShowGate('login',true);kzGoogleBtn(true);
+ try{if(bad)throw new Error(bad);var sb=await kzGoogleClient(),r=await sb.auth.exchangeCodeForSession(code);if(r.error)throw r.error;localStorage.setItem('kz_google_done','1');location.replace(location.origin+location.pathname);}
+ catch(err){console.warn('[google]',err);history.replaceState(null,'',location.pathname);zauShowGate('login',true);kzGoogleFail('Masuk dengan Google belum berhasil. Silakan coba lagi.');}
+});
+/* pengguna Google baru: pilih username sekali */
+function kzGoogleNeedsName(u){
+ if(!u.app_metadata||u.app_metadata.provider!=='google'||(u.user_metadata&&u.user_metadata.username))return false;
+ if($('kzGName'))return true;
+ var d=document.createElement('div');d.id='kzGName';d.style.cssText='position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;background:#0b0b0d;color:#fff';
+ d.innerHTML='<div style="width:100%;max-width:340px"><h2 style="margin:0 0 6px">Pilih username</h2><p style="margin:0 0 16px;opacity:.7">Cukup sekali. Nama ini dilihat pengguna lain.</p><input class="zau-input" id="kzGUser" maxlength="24" autocapitalize="none" spellcheck="false" placeholder="username" style="width:100%;box-sizing:border-box"><p id="kzGMsg" style="min-height:20px;color:#ff7b7b"></p><button type="button" id="kzGSave" style="width:100%;min-height:48px;border:0;border-radius:12px;background:#ff2b2b;color:#fff;font-weight:700">Simpan</button></div>';
+ document.body.appendChild(d);
+ var c=document.createElement('button');c.type='button';c.textContent='Batal, kembali ke login';c.style.cssText='display:block;width:100%;min-height:44px;margin-top:8px;border:0;background:transparent;color:inherit;opacity:.7;cursor:pointer';c.onclick=async function(){c.disabled=true;try{await S.sb.auth.signOut({scope:'local'});}catch(e){}location.reload();};d.firstElementChild.appendChild(c);
+ $('kzGSave').onclick=async function(){
+  var b=this,n=$('kzGUser').value.trim();function say(t){$('kzGMsg').textContent=t;b.disabled=false;b.textContent='Simpan';}
+  if(!NAME_RE.test(n))return say('Username tidak valid. Pakai huruf, angka, titik, atau garis bawah.');
+  b.disabled=true;b.textContent='Menyimpan…';
+  try{if(!await zauCheckUsername(n))return say('Username sudah dipakai.');
+   var a=await S.sb.rpc('chat_ensure_profile',{p_username:n});if(a.error)throw a.error;
+   await zauSetServerUsername(n);
+   var m=await S.sb.auth.updateUser({data:{username:n}});if(m.error)throw m.error;
+   zauRememberUsername(n);await zauSaveName(n);zauWelcomeQueue(n,n);location.reload();
+  }catch(err){console.warn('[google]',err);say('Gagal menyimpan. Coba lagi.');}
+ };
+ return true;
+}
 async function zauCheckUsername(username){var r=await S.sb.rpc('zusmo_username_available',{p_username:username});if(r.error)throw r.error;var d=r.data;if(Array.isArray(d))d=d.length?d[0]:false;if(d&&typeof d==='object'){d=Object.prototype.hasOwnProperty.call(d,'zusmo_username_available')?d.zusmo_username_available:(Object.prototype.hasOwnProperty.call(d,'available')?d.available:Object.values(d)[0]);}return d===true||d==='t';}
 async function zauSetServerUsername(username){var e=await S.sb.rpc('zc_set_username',{p_username:username});if(e.error)throw e.error;var d=one(e.data);if(d&&d.username&&String(d.username).trim().toLowerCase()!==username.trim().toLowerCase())throw new Error('Username tidak berhasil diverifikasi di server.');}
 async function zauSubmitAuth(){
@@ -20679,8 +20728,8 @@ async function zauSubmitAuth(){
  zauShowMessage('zauMsg','');
  if(username==='1'&&password==='1'){kzPreviewEnter();return;}
  var oldLogin=!isReg&&window.kzMail.has(username);
-  if(isReg&&(window.kzMail.has(username)||window.kzMail.has(($('zauName')||{}).value))){zauShowMessage('zauMsg',window.kzMail.MSG);return;}
-  if(isReg&&(window.kzBan(username)||window.kzBan(($('zauName')||{}).value))){zauShowMessage('zauMsg',window.kzBan.MSG);return;}
+  if(isReg){var bad=null;['zauUser','zauName'].forEach(function(id){var el=$(id);if(!el)return;var mail=window.kzMail.has(el.value),ban=window.kzBan(el.value);if(!mail&&!ban)return;bad=bad||el;if(mail)window.kzMail.warn(el,true);else if(id==='zauName')window.kzMail.warn(el,true,window.kzBan.MSG);});
+   if(bad){if(ZAU_STEP===2)zauSetStep(1);zauLiveUser();bad.focus();return;}}
   if(!oldLogin&&!NAME_RE.test(username)){zauShowMessage('zauMsg','Format username tidak valid. Gunakan 3–24 karakter: A–Z, angka, titik, garis bawah.');return;}
  var nameVal=isReg?String(($('zauName')||{}).value||'').trim().replace(/\s+/g,' '):'';
  if(isReg&&zauIsGuestUser(username)){zauShowMessage('zauMsg','Username seperti guest tidak diperbolehkan. Ganti dengan username lain.');return;}
@@ -20789,6 +20838,7 @@ async function start(){
   var ses=await S.sb.auth.getSession(),authSession=ses&&ses.data&&ses.data.session,authUser=authSession&&authSession.user;
   if(!authUser||authUser.is_anonymous){ZC_AUTH_REQUIRED=true;S.ready=false;zauShowGate($('zauGate')&&!$('zauGate').hidden?null:'register');return;}
   try{var kzSwitched=!!(window.kzAcct&&window.kzAcct.ensure(authUser.id,zauNameFromAuthEmail(authUser.email)));zauApplyRegPick();if(kzSwitched||S.kzPendingReload){S.kzPendingReload=false;try{if(window.kzFreeze)window.kzFreeze();if(window.kzCover)window.kzCover(authUser.id);}catch(e2){}location.reload();return;}}catch(e){console.warn('[kzAcct]',e);}
+  if(kzGoogleNeedsName(authUser)){zauHideGate();return;}
   zsApplyDefault(authUser,S.sb);
   ZC_AUTH_REQUIRED=false;zauHideGate();zauPendingRun();
   S.me=await ensureMe();
@@ -29212,11 +29262,10 @@ body:is(.kzh-23,.fd-layer)::after,body.kz-fp-open::after{opacity:0!important;tra
 </script>
 <style id="zc-phone-frame">
 html.zc-on #zcChat{box-sizing:border-box!important;padding:5px 7px calc(env(safe-area-inset-bottom,0px) + 5px)!important;background:#000!important}
-html.zc-on #zcChat .zc-shell{max-width:430px;border:3px solid #3a3a40!important;border-radius:34px;box-shadow:none;padding-top:0!important;transform:translateZ(0);animation:zcPhoneIn .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes zcPhoneIn{from{opacity:0;transform:translateY(48px) scale(.96)}to{opacity:1;transform:translateZ(0)}}
-html.zc-on #zcChat::before,html.zc-on #zcChat::after{content:"";position:absolute;width:3px;border-radius:3px;background:#4a4a52}
-html.zc-on #zcChat::before{left:2px;top:20%;height:74px}
-html.zc-on #zcChat::after{right:2px;top:27%;height:52px}
+html.zc-on #zcChat .zc-shell,#kzCmLoad .kzcm-hp{max-width:430px;border:3px solid #3a3a40!important;border-radius:34px;box-shadow:none;padding-top:0!important;transform:translateZ(0)}
+html.zc-on #zcChat::before,html.zc-on #zcChat::after,#kzCmLoad::before,#kzCmLoad::after{content:"";position:absolute;width:3px;border-radius:3px;background:#4a4a52}
+html.zc-on #zcChat::before,#kzCmLoad::before{left:2px;top:20%;height:74px}
+html.zc-on #zcChat::after,#kzCmLoad::after{right:2px;top:27%;height:52px}
 .zc-pbar{flex:none;position:relative;display:flex;justify-content:space-between;align-items:center;height:34px;padding:2px 22px 0;font:700 11.5px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;background:#090909}
 .zc-pbar .zc-notch{position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 36%,#2b3550 0 14%,#050507 42%);border:1.5px solid #222228;box-sizing:border-box}
 .zc-pbar>span{display:flex;align-items:center;gap:5px}
@@ -29224,10 +29273,10 @@ html.zc-on #zcChat::after{right:2px;top:27%;height:52px}
 .zc-phome{flex:none;height:15px;background:#090909;position:relative;overflow:hidden;transition:height .36s cubic-bezier(.22,.9,.28,1),opacity .2s}
 .zc-phome::after{content:"";position:absolute;left:33%;right:33%;top:5px;height:4px;border-radius:4px;background:#d8d8dc}
 html.zc-on body #zcChat#zcChat.active{top:var(--zc-top,42px)!important;bottom:auto!important;height:calc(var(--zc-vh,100dvh) - var(--zc-top,42px) - var(--zc-nav,0px))!important;padding-bottom:4px!important}
-html.zc-on #zcChat{--zc-w:min(340px,calc(100vw - 24px),calc((var(--zc-vh,100dvh) - var(--zc-top,42px) - var(--zc-nav,0px) - 16px) * .4615))}
-html.zc-on body #zcChat#zcChat .zc-shell{width:var(--zc-w)!important;height:calc(var(--zc-w) * 2.1667)!important;max-height:100%!important;margin:0 auto!important;position:relative;top:50%;translate:0 -50%}
-html.zc-on #zcChat::before{left:calc(50% - var(--zc-w) / 2 - 3px)}
-html.zc-on #zcChat::after{right:calc(50% - var(--zc-w) / 2 - 3px)}
+html.zc-on #zcChat,#kzCmLoad{--zc-w:min(340px,calc(100vw - 24px),calc((var(--zc-vh,100dvh) - var(--zc-top,42px) - var(--zc-nav,0px) - 16px) * .4615))}
+html.zc-on body #zcChat#zcChat .zc-shell,body #kzCmLoad .kzcm-hp{width:var(--zc-w)!important;height:calc(var(--zc-w) * 2.1667)!important;max-height:100%!important;margin:0 auto!important;position:relative;top:50%;translate:0 -50%}
+html.zc-on #zcChat::before,#kzCmLoad::before{left:calc(50% - var(--zc-w) / 2 - 3px)}
+html.zc-on #zcChat::after,#kzCmLoad::after{right:calc(50% - var(--zc-w) / 2 - 3px)}
 /* skala isi seperti layar HP asli; font input 20px x 0,8 = 16px agar tidak auto-zoom */
 html.zc-on #zcChat .zc-body{zoom:.8}
 html.zc-on #zcChat .zc-body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,[contenteditable=true]){font-size:20px!important}
@@ -29327,13 +29376,14 @@ html.zc-on #zcChat .zc-shell>#zcPfSetOv .lv-sh,html.zc-on #zcChat .zc-shell>.zcp
  tick();setInterval(tick,10000);
  var root=document.documentElement,page=document.getElementById('zcChat');
  /* sisakan ruang setinggi bar bawah, termasuk tombol Home yang menonjol */
- function fit(){
-  var n=document.querySelector('.app-bottombar'),top=innerHeight;
-  if(n&&root.classList.contains('zc-on'))[n].concat([].slice.call(n.querySelectorAll('*'))).forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.height&&r.top>innerHeight/2&&r.top<top)top=r.top;});
+ function fit(paksa){
+  var n=document.querySelector('.app-bottombar'),top=innerHeight,ukur=paksa===true||root.classList.contains('zc-on');
+  if(n&&ukur)[n].concat([].slice.call(n.querySelectorAll('*'))).forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.height&&r.top>innerHeight/2&&r.top<top)top=r.top;});
   root.style.setProperty('--zc-nav',Math.ceil(innerHeight-top)+'px');
   var on=root.classList.contains('zc-on');document.querySelectorAll('#zsWall video,video#zusmoWallpaperBg').forEach(function(v){if(on){if(!v.paused){v.pause();v.__zc=1;}}else if(v.__zc){v.__zc=0;var p=v.play();if(p)p.catch(function(){});}});
-  var tb=document.getElementById('topbarPro');if(tb&&root.classList.contains('zc-on'))root.style.setProperty('--zc-top',Math.ceil(tb.getBoundingClientRect().bottom)+'px');
+  var tb=document.getElementById('topbarPro');if(tb&&ukur)root.style.setProperty('--zc-top',Math.ceil(tb.getBoundingClientRect().bottom)+'px');
  }
+ window.zcFit=fit;
  function later(){fit();setTimeout(fit,400);}
  new MutationObserver(later).observe(page,{attributes:true,attributeFilter:['class']});
  addEventListener('resize',later);
@@ -30012,6 +30062,22 @@ function put(v){
  known=v;['diamondBalanceTop','sdDiamond','diamondBalanceBack','kzmBal'].forEach(function(id){var e=$(id);if(e)e.textContent=v.toLocaleString('id-ID');});
 }
 async function rpc(n,a){var r=await S().sb.rpc(n,a);if(r.error)throw r.error;return r.data;}
+/* beli: saldo dipotong server dulu (kz_buy). true = lunas, false = batal, null = tamu (potong lokal) */
+window.kzWalletBuy=async function(n,item){
+ var me=S()&&S().me;if(!me||me.is_anonymous)return null;
+ for(var i=0;syncing&&i<25;i++)await new Promise(function(r){setTimeout(r,200)});
+ function say(m){if(window.zxShowToast)window.zxShowToast(m,'error')}
+ if(syncing){say('Server sibuk, coba lagi.');return false}
+ syncing=true;
+ try{
+  var k=localStorage.getItem('zusmo_wallet_known');
+  if(k!==null&&local()<+k){await rpc('kz_spend',{p_amount:+k-local()});localStorage.setItem('zusmo_wallet_known',String(local()));known=local();}
+  var v=await rpc('kz_buy',{p_amount:n,p_item:item});
+  if(+v<0){say('Diamond tidak cukup.');return false}
+  window.setDiamond(+v);put(+v);return true;
+ }catch(e){console.warn('[wallet] beli:',e);say('Gagal terhubung. Diamond tidak terpotong.');return false}
+ finally{syncing=false}
+};
 async function refresh(claimId){
  if(syncing||!S().sb||!S().me)return;syncing=true;var uid=S().me.id;
  try{
@@ -30307,7 +30373,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.kzDev={open:open,close:close};
 })();
 </script><style id="kz-cm-loading">
-#kzCmLoad{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
+#kzCmLoad{position:fixed;left:0;right:0;top:var(--zc-top,42px);height:calc(var(--zc-vh,100dvh) - var(--zc-top,42px) - var(--zc-nav,0px));box-sizing:border-box;padding:5px 7px 4px;background:#000}
+#kzCmLoad .kzcm-hp{display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;background:#090909}
+#kzCmLoad .kzcm-scr{flex:1;display:flex;align-items:center;justify-content:center}
 #kzCmLoad[hidden]{display:none}
 #kzCmLoad i{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:#fff;animation:kzCmSpin .8s linear infinite}
 @keyframes kzCmSpin{to{transform:rotate(360deg)}}
@@ -30317,10 +30385,15 @@ window.kzDev={open:open,close:close};
 (function(){
   var box=null,timer=0,seq=0;
   function loader(){
-    if(box)return box;
-    box=document.createElement('div');box.id='kzCmLoad';box.hidden=true;
-    box.setAttribute('role','status');box.setAttribute('aria-label','Memuat Community');
-    box.appendChild(document.createElement('i'));document.body.appendChild(box);return box;
+    if(!box){
+      box=document.createElement('div');box.id='kzCmLoad';box.hidden=true;
+      box.setAttribute('role','status');box.setAttribute('aria-label','Memuat Community');
+      document.body.appendChild(box);
+    }
+    var sh=document.querySelector('#zcChat .zc-shell'),hp=document.createElement('div'),scr=document.createElement('div');
+    hp.className='kzcm-hp';scr.className='kzcm-scr';scr.appendChild(document.createElement('i'));
+    hp.append(sh.querySelector('.zc-pbar').cloneNode(true),scr,sh.querySelector('.zc-phome').cloneNode(true));
+    box.replaceChildren(hp);return box;
   }
   function selesai(){seq++;clearTimeout(timer);if(box)box.hidden=true;}
   window.addEventListener('click',function(e){
@@ -30330,7 +30403,8 @@ window.kzDev={open:open,close:close};
     if((tab.getAttribute('onclick')||'').indexOf('communityTab')<0){selesai();return;}
     if(!chat||chat.classList.contains('active'))return;
     e.preventDefault();e.stopImmediatePropagation();
-    var el=loader();if(!el.hidden)return;
+    if(box&&!box.hidden)return;
+    window.zcFit(true);var el=loader();
     var bar=tab.closest('.app-bottombar'),z=parseInt(getComputedStyle(bar).zIndex,10)||1000;
     el.style.zIndex=z-1;el.hidden=false;
     var tabs=bar.querySelectorAll('.tab');
@@ -30687,6 +30761,69 @@ window.kzLbOpen=function(tab){if(!box.hidden)return;box.hidden=false;document.bo
 function beat(){if(document.hidden)return;var r=resume;client().then(function(sb){return sb.auth.getSession().then(function(s){if(!s.data.session)return;return sb.rpc('kz_heartbeat',{p_resume:r}).then(function(x){if(!x.error)resume=false})})}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(document.hidden)resume=true;else beat()});
 setTimeout(beat,5000);setInterval(beat,60000);
+})();
+</script>
+<script id="kz-cloud-save">
+/* SIMPAN AKUN DI SERVER: pembelian dan progres disalin ke tabel zc_save (zusmo-cloud-save.sql) dan dipulihkan setelah hapus data/cache atau ganti HP. */
+(function(){
+  var URL_='https://siqqdpnglqctyyaornmo.supabase.co',KEY_='sb_publishable_lJ74c2lguDQRmCv5KJqmYA_crUTqEU6';
+  var KEYS=['zusmo_look_v1','zusmo_settings_banner','dpAvatarFrame','dpLookName','zusmo_owned_logos','zusmo_owned_banners','zusmo_owned_frames','zusmo_owned_wallpapers','zusmo_owned_musics','zusmo_wall_v1','dpTitles','dpRoleUnlocked','dpRoleLabel','dpRoleVariant','dpRoleIcon','zusmo_prime_points','zusmo_prime_reset','zusmo_diamond_history','zusmoGameBestStreak'];
+  var done='',busy=false,LS=localStorage;
+  function J(t){try{return JSON.parse(t)}catch(e){return null}}
+  function names(uid){return KEYS.concat('kzs_buy_v1:'+uid,'kzs_peak_v1:'+uid)}
+  function collect(uid){var o={};names(uid).forEach(function(k){var v=LS.getItem(k);if(v!==null&&v.length<60000)o[k]=v});return o}
+  /* gabung: tidak ada pembelian yang hilang dari kedua sisi; pilihan yang dipakai mengikuti server */
+  function merge(s,l,uid){
+    var o=Object.assign({},l,s),a=J(s.zusmo_look_v1),b=J(l.zusmo_look_v1);
+    if(a&&b){['banner','frame','text'].forEach(function(t){a[t]=a[t]||{};Object.keys(b[t]||{}).forEach(function(id){var x=a[t][id],y=b[t][id];a[t][id]=x===0||y===0?0:Math.max(x||0,y)})});o.zusmo_look_v1=JSON.stringify(a)}
+    KEYS.forEach(function(k){if(k.indexOf('zusmo_owned_')===0&&s[k]&&l[k])o[k]=JSON.stringify(Array.from(new Set((J(s[k])||[]).concat(J(l[k])||[]))))});
+    ['kzs_peak_v1:'+uid,'zusmoGameBestStreak'].forEach(function(k){if(s[k]&&l[k])o[k]=String(Math.max(+s[k]||0,+l[k]||0))});
+    var k='kzs_buy_v1:'+uid,p=J(s[k]),q=J(l[k]);
+    if(p&&q){var hi=(q.b||0)>(p.b||0)||((q.b||0)===(p.b||0)&&(q.x||0)>(p.x||0))?q:p,bo=(q.bu||0)>(p.bu||0)?q:p;
+      o[k]=JSON.stringify({b:hi.b||0,x:hi.x||0,s:Math.max(p.s||0,q.s||0),bx:bo.bx||0,bu:bo.bu||0})}
+    var lr=l.zusmo_prime_reset,sr=s.zusmo_prime_reset;
+    if(lr&&sr&&lr!==sr){var w=lr>sr?l:s;o.zusmo_prime_reset=w.zusmo_prime_reset;o.zusmo_prime_points=w.zusmo_prime_points||'0'}
+    else{if(lr||sr)o.zusmo_prime_reset=lr||sr;if(s.zusmo_prime_points||l.zusmo_prime_points)o.zusmo_prime_points=String(Math.max(+s.zusmo_prime_points||0,+l.zusmo_prime_points||0))}
+    return o;
+  }
+  function client(){
+    if(window.S&&window.S.sb)return window.S.sb;
+    if(!window.supabase||!window.supabase.createClient)return null;
+    return window.__kzsSb||(window.__kzsSb=window.supabase.createClient(URL_,KEY_,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}));
+  }
+  function mineNow(uid){return !window.__kzSwitching&&LS.getItem('kz_acct_owner')===uid}
+  async function sync(){
+    if(busy||(window.zusmoSbPaused&&window.zusmoSbPaused()))return;
+    busy=true;
+    try{
+      var sb=client();if(!sb)return;
+      var ses=(await sb.auth.getSession()).data.session,u=ses&&ses.user;
+      if(!u||u.is_anonymous||!mineNow(u.id))return;
+      var uid=u.id,mark='kz_cloud:'+uid;
+      /* wajib ambil data server dulu, supaya HP yang baru dihapus tidak menimpa cadangan dengan data kosong */
+      if(done!==uid){
+        var r=await sb.from('zc_save').select('data').eq('user_id',uid).maybeSingle();
+        if(r.error)throw r.error;
+        if(!mineNow(uid))return;
+        var changed=false;
+        if(r.data){
+          var mine=collect(uid),srv=r.data.data||{},next=JSON.stringify(mine)===LS.getItem(mark)?srv:merge(srv,mine,uid);
+          names(uid).forEach(function(k){if(next[k]!=null&&LS.getItem(k)!==next[k]){LS.setItem(k,next[k]);changed=true}});
+        }
+        done=uid;
+        if(changed&&Date.now()-(+sessionStorage.getItem('kz_cloud_at')||0)>30000){sessionStorage.setItem('kz_cloud_at',String(Date.now()));location.reload();return}
+      }
+      var now=JSON.stringify(collect(uid));
+      if(now!==LS.getItem(mark)){
+        var w=await sb.from('zc_save').upsert({user_id:uid,data:JSON.parse(now),updated_at:new Date().toISOString()});
+        if(w.error)throw w.error;
+        LS.setItem(mark,now);
+      }
+    }catch(e){console.warn('[kz-cloud]',e&&e.message||e);if(navigator.onLine&&!window.__kzCloudWarned){window.__kzCloudWarned=1;var m='Cadangan akun gagal. Data terbaru belum tersimpan di server.';if(window.zxShowToast)window.zxShowToast(m);else alert(m)}}
+    finally{busy=false}
+  }
+  setTimeout(sync,800);setInterval(sync,5000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)done='';sync()});
 })();
 </script>
 </body></html>
