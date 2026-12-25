@@ -56,6 +56,9 @@ A. ATURAN WAJIB (MANDATORY RULES)
 B. REGISTRI DIHAPUS PERMANEN (jangan dibuat ulang, jangan dikembalikan
    kecuali pemilik meminta secara eksplisit)
 
+ * Perbaikan tombol Admin Monitor tidak muncul (26 Des 2026). DIHAPUS: tidak ada. DIUBAH: cek hak akses lewat server dari sesi login. DITAMBAH: tidak ada. VERSI: 2.05 > 2.06
+ * Admin Monitor lebih jelas (26 Des 2026). DIHAPUS: tidak ada. DIUBAH: warna, ukuran huruf, istilah, susunan Ringkasan dan detail. DITAMBAH: penjelasan per tab, lencana status. VERSI: 2.04 > 2.05
+ * Admin Monitor ringkasan (26 Des 2026). DIHAPUS: tidak ada. DIUBAH: Ringkasan, detail. DITAMBAH: Perlu dicek, akun baru sejak kunjungan terakhir, salin detail. VERSI: 2.03 > 2.04
  * Admin Monitor dirapikan (26 Des 2026). DIHAPUS: tidak ada. DIUBAH: tata letak #kzMon (tab Ringkasan dan Alat), posisi gulir diingat. DITAMBAH: kartu ringkasan, penanda perangkat ini. VERSI: 2.02 > 2.03
  * Admin Monitor tambahan (26 Des 2026). DIHAPUS: tidak ada. DIUBAH: #kzMon. DITAMBAH: statistik, filter waktu, tanda & catatan, akun terhubung, log akses, CSV, zusmo-admin-monitor-2.sql. VERSI: 2.01 > 2.02
  * Admin Monitor di Leaderboard (26 Des 2026). DIHAPUS: tombol bagikan peringkat. DIUBAH: header #kzlb, send/wipe data perangkat, teks izin. DITAMBAH: #kzlbAdm, #kzMon, zusmo-admin-monitor.sql. VERSI: 2.00 > 2.01
@@ -715,7 +718,7 @@ D. CHECKLIST SEBELUM MENGIRIM HASIL
 ##########################################################################
 -->
 <html lang="id"><head>
-<meta name="kz-build" content="jastip-v4-20261226-admin-monitor-3">
+<meta name="kz-build" content="jastip-v4-20261226-admin-monitor-6">
 <script id="kzGuard">
 (function(){
 var TURNSTILE_SITE_KEY='0x4AAAAAAHBJ7pbjEbDtXZMg'; /* isi Site Key Turnstile di sini; kosong = captcha nonaktif */
@@ -30977,29 +30980,33 @@ setTimeout(beat,5000);setInterval(beat,60000);
 })();
 </script>
 <style id="kz-mon-css">
-#kzMon .nav button{flex:1;padding:8px 2px;font-size:12px}
-#kzMon .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}#kzMon .tiles b{display:block;font-size:22px}
-#kzMon .f{flex-wrap:wrap}#kzMon .t{color:#ff8a8a}
-#kzMon .bar{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;margin-bottom:4px;border-radius:8px;background:linear-gradient(90deg,rgba(255,43,43,.3) var(--w),#17171b var(--w))}
 #kzlbAdm[hidden],#kzMon[hidden]{display:none!important}
-#kzMon{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#050505;color:#ececf0;padding:env(safe-area-inset-top,0) 0 0;font-size:13px}
-#kzMon .h,#kzMon .f{display:flex;gap:8px;align-items:center;padding:8px 12px;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}
-#kzMon .h b{flex:1;font-size:17px}
-#kzMon button,#kzMon input,#kzMon select{font:inherit;color:inherit;background:#17171b;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 11px}
-#kzMon [aria-pressed=true]{background:#ff2b2b;border-color:#ff2b2b}
-#kzMon input{flex:1;min-width:0}
-#kzMon .b{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 12px 24px;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}
-#kzMon .row{display:block;width:100%;text-align:left;margin:0 0 8px;overflow-wrap:anywhere}
-#kzMon .row.m{border-left:3px solid #ff2b2b}
-#kzMon small{display:block;color:#9b9ca6;margin-top:2px}
-#kzMon h4{margin:14px 0 8px;font-size:14px}
+#kzMon{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#121318;color:#f1f1f4;padding-top:env(safe-area-inset-top,0);font-size:15px;line-height:1.5;text-align:left}
+#kzMon .h,#kzMon .f,#kzMon .b{width:100%;max-width:560px;margin:0 auto;box-sizing:border-box}
+#kzMon .h,#kzMon .f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px}
+#kzMon .b{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 14px 32px}#kzMon .b .f{padding:4px 0}
+#kzMon .h b{flex:1;font-size:18px}
+#kzMon button,#kzMon input,#kzMon select{font:inherit;color:inherit;background:#1e2027;border:1px solid #31343f;border-radius:12px;padding:9px 12px;min-height:44px}
+#kzMon [aria-pressed=true]{background:#c93a3f;border-color:#c93a3f}
+#kzMon input{flex:1 1 100%;min-width:0}
+#kzMon .nav{flex-wrap:nowrap;gap:4px}#kzMon .nav button{flex:1;padding:8px 2px;font-size:13px}
+#kzMon .row{display:block;width:100%;box-sizing:border-box;text-align:left;margin:0 0 10px;background:#1e2027;border:1px solid #31343f;border-radius:14px;padding:12px 14px;overflow-wrap:anywhere}
+#kzMon .row b{display:block}
+#kzMon small{display:block;color:#a9adba;font-size:13px}
+#kzMon .tag{display:inline-block;margin:6px 6px 0 0;padding:2px 9px;border-radius:99px;font-size:12px;background:#4a2326;color:#ffc2c4}
+#kzMon .tag.ok{background:#1e3b2c;color:#a8e6c0}#kzMon .tag.warn{background:#43381a;color:#f5dc91}
+#kzMon .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#kzMon .tiles b{display:block;font-size:24px}
+#kzMon h4{margin:20px 0 8px;font-size:16px}
+#kzMon summary{padding:12px 0;font-weight:600;cursor:pointer}
+#kzMon .bar{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;margin-bottom:4px;border-radius:8px;background:linear-gradient(90deg,#4a2a30 var(--w),#1e2027 var(--w))}
 </style>
 <script id="kz-mon-js">
 (function(){
 var box=document.getElementById('kzlb'),btn=document.getElementById('kzlbAdm');if(!box||!btn)return;
-var nv,flt,cari,mb,sb,p,body,rows=[],G={u:{},d:{},i:{}},tab='r',q='',multi=false,sort='new',max=40,st=[],lh=null,msg='',since=0,notes={},audit=null;
+var lalu=0,nv,flt,cari,mb,sb,p,body,rows=[],G={u:{},d:{},i:{}},tab='r',q='',multi=false,sort='new',max=40,st=[],lh=null,msg='',since=0,notes={},audit=null;
 var NAMA={u:'Akun',d:'Perangkat',i:'IP'};
-function boleh(){var m=window.S&&window.S.me;return !!(m&&window.S.sb&&(m.is_admin||String(m.username||'').toLowerCase()==='kzrizusmo_store'));}
+var sb=null,izin=false,uid=null,sibuk=false;
+function boleh(){return izin&&!!sb;}
 function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function B(x,f,on){var b=E('button','',x);b.type='button';b.onclick=f;if(on!=null)b.setAttribute('aria-pressed',on);return b;}
 function tgl(t){return t?new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'-';}
@@ -31012,12 +31019,13 @@ function tag(t,k){return (notes[t+':'+k]||{}).tag||'';}
 function shared(t,k){return k!=='-'&&tag(t,k)!=='aman'&&n(G[t][k].u)>1;}
 function ganda(g){if(tag(g.t,g.k)==='aman')return false;if(g.t!=='u')return n(g.u)>1;return ['d','i'].some(function(t){return Object.keys(g[t]).some(function(k){return shared(t,k)})});}
 function rantai(g){var seen={},a=[g.k];seen[g.k]=1;while(a.length){var u=G.u[a.shift()];Object.keys(u.d).forEach(function(d){if(tag('d',d)==='aman')return;Object.keys(G.d[d].u).forEach(function(x){if(!seen[x]){seen[x]=1;a.push(x)}})})}delete seen[g.k];return Object.keys(seen);}
-async function simpan(g,t,c){c=c.trim();var r=await window.S.sb.rpc('kz_mon_set',{p_kind:g.t,p_key:g.k,p_tag:t,p_note:c});if(r.error){toast(r.error.code==='PGRST202'?'Jalankan zusmo-admin-monitor-2.sql dulu.':'Gagal menyimpan.');return;}var k=g.t+':'+g.k;if(t||c)notes[k]={tag:t,note:c};else delete notes[k];toast('Tersimpan.');paint();}
-async function hapus(g){if(!window.confirm('Hapus data monitor untuk '+nama(g)+'?'))return;var r=await window.S.sb.rpc('kz_mon_forget',{p_kind:g.t,p_key:g.k});if(r.error){toast('Gagal menghapus. Cek zusmo-admin-monitor-2.sql.');return;}load();}
-function tools(g){var c=notes[g.t+':'+g.k]||{},w=E('div','f'),x=E('input');x.placeholder='Catatan';x.maxLength=200;x.value=c.note||'';
- [['aman','Aman'],['curiga','Curiga']].forEach(function(a){w.appendChild(B(a[1],function(){simpan(g,c.tag===a[0]?'':a[0],x.value)},c.tag===a[0]))});
- w.append(x,B('Simpan',function(){simpan(g,c.tag||'',x.value)}),B('Hapus data',function(){hapus(g)}));body.appendChild(w);
- if(g.t==='u'){var r=rantai(g);if(r.length){body.appendChild(E('h4','','Terhubung lewat perangkat ('+r.length+')'));r.forEach(function(k){body.appendChild(item(G.u[k]))});}}}
+async function simpan(g,t,c){c=c.trim();var r=await sb.rpc('kz_mon_set',{p_kind:g.t,p_key:g.k,p_tag:t,p_note:c});if(r.error){toast(r.error.code==='PGRST202'?'Jalankan zusmo-admin-monitor-2.sql dulu.':'Gagal menyimpan.');return;}var k=g.t+':'+g.k;if(t||c)notes[k]={tag:t,note:c};else delete notes[k];toast('Tersimpan.');paint();}
+async function hapus(g){if(!window.confirm('Hapus data monitor untuk '+nama(g)+'?'))return;var r=await sb.rpc('kz_mon_forget',{p_kind:g.t,p_key:g.k});if(r.error){toast('Gagal menghapus. Cek zusmo-admin-monitor-2.sql.');return;}load();}
+function tools(g){var c=notes[g.t+':'+g.k]||{},w=E('div','f'),x=E('input');x.placeholder='Tulis catatan';x.maxLength=200;x.value=c.note||'';
+ body.appendChild(E('h4','','Penilaianmu'));body.appendChild(E('small','','Yang ditandai aman tidak dihitung sebagai akun ganda.'));
+ [['aman','Tandai aman'],['curiga','Tandai curiga']].forEach(function(a){w.appendChild(B(a[1],function(){simpan(g,c.tag===a[0]?'':a[0],x.value)},c.tag===a[0]))});
+ w.append(x,B('Simpan catatan',function(){simpan(g,c.tag||'',x.value)}),B('Salin detail',function(){navigator.clipboard&&navigator.clipboard.writeText(body.innerText).then(function(){toast('Disalin.')})}));body.appendChild(w);
+ if(g.t==='u'){var r=rantai(g);if(r.length){body.appendChild(E('h4','','Akun lain yang tersambung ('+r.length+')'));r.forEach(function(k){body.appendChild(item(G.u[k]))});}}}
 function bar(judul,o,urut){var a=Object.keys(o).filter(function(k){return o[k]});if(!a.length)return;if(!urut)a=a.sort(function(x,y){return o[y]-o[x]}).slice(0,8);var m=Math.max.apply(null,a.map(function(k){return o[k]}).concat(1));body.appendChild(E('h4','',judul));a.forEach(function(k){var d=E('div','bar');d.append(E('span','',k),E('b','',o[k]));d.style.setProperty('--w',o[k]/m*100+'%');body.appendChild(d)});}
 function statistik(){var os={},br={},md={},cc={},hr={},f={day:'numeric',month:'short'};function add(o,k){k=k||'Tidak diketahui';o[k]=(o[k]||0)+1;}
  Object.values(G.d).forEach(function(g){var u=ua(g.r[0]);add(os,u.os);add(br,u.br);add(md,u.model)});
@@ -31029,44 +31037,64 @@ function log(){if(!audit){body.appendChild(E('p','','Jalankan zusmo-admin-monito
 function csv(){var a=[['akun','id_perangkat','model','os','browser','ip','negara','pertama','terakhir','kali']].concat(rows.map(function(r){var u=ua(r);return [r.u,r.d,u.model,u.os,u.br,r.ip,r.country,r.first_seen,r.last_seen,r.hits]}));
  var t=a.map(function(l){return l.map(function(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
  var l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));l.download='admin-monitor.csv';l.click();setTimeout(function(){URL.revokeObjectURL(l.href)},5000);}
-function nama(g){return g.t==='u'?'@'+g.r[0].u:g.t==='d'?(ua(g.r[0]).t||'Perangkat')+' #'+g.k.slice(0,6)+(g.k===saya()?' (perangkat ini)':''):g.k;}
-function info(g){var a=[];if(g.t!=='u')a.push(n(g.u)+' akun');if(g.t!=='d')a.push(n(g.d)+' perangkat');if(g.t!=='i')a.push(n(g.i)+' IP');return a.join(', ');}
-function item(g){var m=ganda(g),b=B(nama(g),function(){st.push({g:g,y:body.scrollTop,h:window.KzBack&&KzBack.layer(up)});paint();});b.className='row'+(m?' m':'');b.appendChild(E('small','',info(g)+(m?(g.t==='i'?', indikasi multi-akun':', multi-akun'):'')+' | '+ago(g.last)));var c=notes[g.t+':'+g.k];if(c)b.appendChild(E('small','t',[{aman:'Aman',curiga:'Curiga'}[c.tag],c.note].filter(Boolean).join(': ')));return b;}
+function nama(g){return g.t==='u'?'@'+g.r[0].u:g.t==='d'?(ua(g.r[0]).model||ua(g.r[0]).os)+' #'+g.k.slice(-4)+(g.k===saya()?' (perangkat ini)':''):g.k;}
+function info(g){return g.t==='u'?n(g.d)+' perangkat, '+n(g.i)+' IP':'Dipakai '+n(g.u)+' akun';}
+function item(g){var c=notes[g.t+':'+g.k]||{},b=B('',function(){st.push({g:g,y:body.scrollTop,h:window.KzBack&&KzBack.layer(up)});paint();});b.className='row';b.append(E('b','',nama(g)),E('small','',info(g)+'. Aktif '+ago(g.last)));
+ if(ganda(g))b.appendChild(E('span','tag',g.t==='u'?'Berbagi dengan akun lain':'Lebih dari 1 akun'));
+ if(c.tag)b.appendChild(E('span','tag '+(c.tag==='aman'?'ok':'warn'),c.tag==='aman'?'Aman':'Curiga'));
+ if(c.note)b.appendChild(E('small','','Catatan: '+c.note));return b;}
 function daftar(){var s=q.toLowerCase();return Object.keys(G[tab]||{}).map(function(k){return G[tab][k]}).filter(function(g){return (!multi||ganda(g))&&(!s||((notes[g.t+':'+g.k]||{}).note+' '+tag(g.t,g.k)).toLowerCase().indexOf(s)>-1||g.r.some(function(r){return (r.u+' '+r.ip+' '+r.d+' '+ua(r).t+' '+(r.country||'')).toLowerCase().indexOf(s)>-1}))}).sort(function(a,b){return sort==='new'?(a.last<b.last?1:-1):(n(b.u)+n(b.d)+n(b.i))-(n(a.u)+n(a.d)+n(a.i))});}
-function detail(g){body.appendChild(E('h4','',nama(g)));body.appendChild(E('small','',info(g)+' | pertama '+tgl(g.first)+' | terakhir '+tgl(g.last)));
- tools(g);if(g.t==='i')body.appendChild(E('small','','IP seluler atau Wi-Fi bisa dipakai banyak orang. Ini indikasi, bukan bukti.'));
- ['u','d','i'].forEach(function(t){if(t===g.t)return;body.appendChild(E('h4','',NAMA[t]));Object.keys(g[t]).forEach(function(k){body.appendChild(item(G[t][k]))})});
- body.appendChild(E('h4','','Riwayat teknis'));g.r.slice(0,30).forEach(function(r){var i=r.info||{},c=E('div','row'),w=i.net||{};c.textContent='@'+r.u+' | '+(r.ip||'-')+(r.country?' ('+r.country+')':'');
-  [ua(r).t,'Layar: '+(i.scr?i.scr.join(' x '):'-')+' | Bahasa: '+(i.lang||'-')+' | Zona: '+(i.tz||'-'),'Jaringan: '+([w.eff,w.type,w.down&&w.down+' Mbps'].filter(Boolean).join(', ')||'-')+' | Baterai: '+(i.batt?i.batt.lvl+'%':'-'),'Pertama '+tgl(r.first_seen)+' | terakhir '+tgl(r.last_seen)+' | '+r.hits+' kali'].forEach(function(x){c.appendChild(E('small','',x))});body.appendChild(c);});}
+function lipat(judul,isi){var d=E('details'),asli=body;d.appendChild(E('summary','',judul));body=d;isi();body=asli;body.appendChild(d);}
+function detail(g){var h=E('div','row');h.append(E('b','',nama(g)),E('small','',info(g)),E('small','','Pertama terlihat '+tgl(g.first)),E('small','','Terakhir aktif '+tgl(g.last)));if(g.t==='i')h.appendChild(E('small','','Satu IP bisa dipakai banyak orang. Ini petunjuk, bukan bukti.'));body.appendChild(h);
+ ['u','d','i'].forEach(function(t){if(t===g.t)return;body.appendChild(E('h4','',{u:'Akun terkait',d:'Perangkat yang dipakai',i:'IP yang dipakai'}[t]));Object.keys(g[t]).forEach(function(k){body.appendChild(item(G[t][k]))})});
+ tools(g);
+ lipat('Rincian teknis',function(){g.r.slice(0,30).forEach(function(r){var i=r.info||{},w=i.net||{},c=E('div','row');c.appendChild(E('b','','@'+r.u));
+  ['IP '+(r.ip||'-')+(r.country?' ('+r.country+')':''),ua(r).t,'Layar '+(i.scr?i.scr.join(' x '):'-')+', bahasa '+(i.lang||'-')+', zona '+(i.tz||'-'),'Jaringan '+([w.eff,w.type].filter(Boolean).join(' ')||'-')+', baterai '+(i.batt?i.batt.lvl+'%':'-'),'Dari '+tgl(r.first_seen)+' sampai '+tgl(r.last_seen)].forEach(function(x){c.appendChild(E('small','',x))});body.appendChild(c)})});
+ body.appendChild(B('Hapus data ini',function(){hapus(g)}));}
 function saya(){try{return localStorage.getItem('kz_dev_key')}catch(e){return null}}
-function ago(t){var m=Math.floor((Date.now()-new Date(t))/6e4);return m<35?'● aktif':m<60?m+' mnt lalu':m<1440?Math.floor(m/60)+' jam lalu':Math.floor(m/1440)+' hari lalu';}
+function ago(t){var m=Math.floor((Date.now()-new Date(t))/6e4);return m<35?'baru saja':m<60?m+' mnt lalu':m<1440?Math.floor(m/60)+' jam lalu':Math.floor(m/1440)+' hari lalu';}
 function ke(t,m,s){tab=t;multi=m;q=s;cari.value=s;max=40;paint();}
-function ringkas(){var a=Object.values(G.u),hari=new Date().toDateString(),w=E('div','tiles');
- [[a.length,'Akun','u'],[n(G.d),'Perangkat','d'],[n(G.i),'IP','i'],[a.filter(function(g){return new Date(g.last).toDateString()===hari}).length,'Aktif hari ini','u'],[a.filter(ganda).length,'Multi-akun','u',true],[a.filter(function(g){return tag('u',g.k)==='curiga'}).length,'Curiga','u',false,'curiga']].forEach(function(t){var b=B('',function(){ke(t[2],!!t[3],t[4]||'')});b.append(E('b','',t[0]),E('small','',t[1]));w.appendChild(b)});body.appendChild(w);
- var k=saya(),g=G.d[k];if(g){body.appendChild(E('h4','','Perangkat ini'));body.appendChild(item(g));if(tag('d',k)!=='aman')body.appendChild(B('Tandai perangkat ini Aman',function(){simpan(g,'aman',(notes['d:'+k]||{}).note||'')}));}
- statistik();}
+function ringkas(){var a=Object.values(G.u),cek=Object.values(G.d).filter(ganda).sort(function(x,y){return n(y.u)-n(x.u)}),s=E('div','row');
+ s.append(E('b','',cek.length?cek.length+' perangkat dipakai lebih dari 1 akun':'Tidak ada perangkat yang perlu dicek'),E('small','',cek.length?'Ketuk perangkat di bawah untuk melihat akunnya.':'Semua perangkat dipakai satu akun atau sudah ditandai aman.'));body.appendChild(s);
+ var w=E('div','tiles');[[a.length,'Akun','u'],[n(G.d),'Perangkat','d'],[n(G.i),'IP','i']].forEach(function(t){var b=B('',function(){ke(t[2],false,'')});b.append(E('b','',t[0]),E('small','',t[1]));w.appendChild(b)});body.appendChild(w);
+ function bagian(j,l){if(!l.length)return;body.appendChild(E('h4','',j));l.slice(0,5).forEach(function(x){body.appendChild(item(x))});}
+ bagian('Perlu dicek',cek);
+ bagian('Ditandai curiga',a.filter(function(x){return tag('u',x.k)==='curiga'}));
+ if(lalu)bagian('Akun baru sejak kamu terakhir buka',a.filter(function(x){return new Date(x.first)>lalu}));
+ var k=saya(),g=G.d[k];if(g){bagian('Perangkat yang kamu pakai',[g]);if(tag('d',k)!=='aman')body.appendChild(B('Tandai perangkatku aman',function(){simpan(g,'aman',(notes['d:'+k]||{}).note||'')}));}
+ lipat('Lihat statistik',statistik);}
 function alat(){var w=E('div','f');w.append(B('Salin daftar akun',salin),B('Unduh CSV',csv),B('Hapus data >90 hari',purge));body.appendChild(w);body.appendChild(E('h4','','Log akses'));log();}
 function list(){body.textContent='';if(msg){body.appendChild(E('p','',msg));return;}if(st.length){detail(st[st.length-1].g);return;}
  if(tab==='x'){alat();return;}
  if(!rows.length)body.appendChild(E('p','','Belum ada data. Data muncul setelah pengguna menekan Izinkan.'));
  if(tab==='r'){ringkas();return;}
- var a=daftar();body.appendChild(E('small','',a.length+' hasil'));a.slice(0,max).forEach(function(g){body.appendChild(item(g))});if(a.length>max)body.appendChild(B('Muat lebih banyak',function(){var y=body.scrollTop;max+=40;list();body.scrollTop=y}));}
+ var a=daftar();body.appendChild(E('small','',{u:'Tiap akun, beserta jumlah perangkat dan IP-nya.',d:'Tiap HP atau komputer, beserta akun yang memakainya.',i:'Alamat jaringan. Hanya petunjuk, bukan bukti.'}[tab]+' Total '+a.length+'.'));a.slice(0,max).forEach(function(g){body.appendChild(item(g))});if(a.length>max)body.appendChild(B('Muat lebih banyak',function(){var y=body.scrollTop;max+=40;list();body.scrollTop=y}));}
 function paint(){var d=!!st.length,l='udi'.indexOf(tab)>-1;nv.style.display=d?'none':'';flt.style.display=d||tab==='x'?'none':'';
  [].forEach.call(nv.children,function(b){b.setAttribute('aria-pressed',b.dataset.t===tab)});
  cari.style.display=mb.style.display=sb.style.display=l?'':'none';mb.setAttribute('aria-pressed',multi);sb.textContent=sort==='new'?'Terbaru':'Terbanyak';list();body.scrollTop=0;}
-async function load(){msg='Memuat...';list();try{var r=await window.S.sb.rpc('kz_mon_data');if(r.error)throw r.error;rows=r.data||[];var x=await window.S.sb.rpc('kz_mon_extra');notes={};audit=null;if(!x.error){(x.data.notes||[]).forEach(function(c){notes[c.kind+':'+c.k]=c});audit=x.data.audit||[];}group();st.forEach(function(x){x.h&&x.h.pop()});st=[];msg='';}catch(e){msg=e&&e.code==='PGRST202'?'SQL belum dipasang. Jalankan zusmo-admin-monitor.sql di Supabase SQL Editor.':e&&e.code==='42501'?'Akses ditolak server.':'Gagal memuat. Ketuk muat ulang.';}if(!p.hidden)paint();}
+async function load(){msg='Memuat...';list();try{var r=await sb.rpc('kz_mon_data');if(r.error)throw r.error;rows=r.data||[];var x=await sb.rpc('kz_mon_extra');notes={};audit=null;if(!x.error){(x.data.notes||[]).forEach(function(c){notes[c.kind+':'+c.k]=c});audit=x.data.audit||[];}group();st.forEach(function(x){x.h&&x.h.pop()});st=[];msg='';}catch(e){msg=e&&e.code==='PGRST202'?'SQL belum dipasang. Jalankan zusmo-admin-monitor.sql di Supabase SQL Editor.':e&&e.code==='42501'?'Akses ditolak server.':'Gagal memuat. Ketuk muat ulang.';}if(!p.hidden)paint();}
 function salin(){var t=Object.values(G.u).map(function(g){return nama(g)+' | '+info(g)}).join('\n');navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){toast('Disalin.')});}
-async function purge(){if(!window.confirm('Hapus data lebih dari 90 hari?'))return;var r=await window.S.sb.rpc('kz_mon_purge');if(r.error){window.showToast&&showToast('Gagal menghapus.');return;}load();}
+async function purge(){if(!window.confirm('Hapus data lebih dari 90 hari?'))return;var r=await sb.rpc('kz_mon_purge');if(r.error){window.showToast&&showToast('Gagal menghapus.');return;}load();}
 function up(){var x=st.pop();if(x){x.h&&x.h.pop();paint();body.scrollTop=x.y;}else close();}
 function close(){if(!p||p.hidden)return;p.hidden=true;st.forEach(function(x){x.h&&x.h.pop()});st=[];rows=[];G={u:{},d:{},i:{}};var x=lh;lh=null;x&&x.pop();}
 function build(){p=E('div');p.id='kzMon';p.hidden=true;var h=E('div','h');h.append(B('Kembali',up),E('b','','Admin Monitor'),B('Muat ulang',load));
- nv=E('div','f nav');[['r','Ringkasan'],['u','Akun'],['d','Perangkat'],['i','IP'],['x','Alat']].forEach(function(a){var b=B(a[1],function(){tab=a[0];max=40;paint()},false);b.dataset.t=a[0];nv.appendChild(b)});
+ nv=E('div','f nav');[['r','Ringkasan'],['u','Akun'],['d','Perangkat'],['i','IP'],['x','Lainnya']].forEach(function(a){var b=B(a[1],function(){tab=a[0];max=40;paint()},false);b.dataset.t=a[0];nv.appendChild(b)});
  flt=E('div','f');cari=E('input');cari.placeholder='Cari username, IP, model';cari.oninput=function(){q=cari.value.trim();max=40;list()};
  var sel=E('select');[['Semua waktu',0],['30 menit',18e5],['24 jam',864e5],['7 hari',6048e5],['30 hari',2592e6]].forEach(function(o){var x=E('option','',o[0]);x.value=o[1];sel.appendChild(x)});sel.onchange=function(){since=+sel.value;group();max=40;paint()};
- mb=B('Multi-akun',function(){multi=!multi;max=40;paint()},false);sb=B('Terbaru',function(){sort=sort==='new'?'num':'new';paint()});
+ mb=B('Hanya akun ganda',function(){multi=!multi;max=40;paint()},false);sb=B('Terbaru',function(){sort=sort==='new'?'num':'new';paint()});
  flt.append(cari,sel,mb,sb);body=E('div','b');p.append(h,nv,flt,body);box.appendChild(p);since=0;}
-btn.onclick=function(){if(!boleh())return;if(!p)build();tab='r';p.hidden=false;lh=window.KzBack&&KzBack.layer(close);paint();load();};
-function vis(){var ok=boleh();btn.hidden=!ok;if(!ok)close();}
+btn.onclick=function(){if(!boleh())return;if(!p)build();try{lalu=+localStorage.getItem('kzmon_last')||0;localStorage.setItem('kzmon_last',Date.now())}catch(e){}tab='r';p.hidden=false;lh=window.KzBack&&KzBack.layer(close);paint();load();};
+/* Hak akses ditanyakan ke server berdasarkan sesi login, jadi tidak bergantung pada username, cara masuk, atau Live Chat. */
+async function vis(){
+ if(box.hidden||sibuk)return;var c=(window.S&&window.S.sb)||window.__kzsSb;if(!c)return;sibuk=true;
+ try{var s=await c.auth.getSession(),id=(s.data&&s.data.session&&s.data.session.user.id)||'';sb=c;
+  if(id!==uid){close();izin=false;uid=id;
+   if(id){var r=await Promise.all([c.rpc('kz_is_owner'),c.rpc('zusmo_is_admin')]);izin=r.some(function(a){return a.data===true});if(r.every(function(a){return a.error}))uid=null;}}
+  var me=window.S&&window.S.me;if(id&&me&&(me.is_admin||String(me.username||'').toLowerCase()==='kzrizusmo_store'))izin=true;
+  btn.hidden=!izin;
+ }catch(e){uid=null;}
+ sibuk=false;
+}
 setInterval(vis,1500);vis();
 })();
 </script>
