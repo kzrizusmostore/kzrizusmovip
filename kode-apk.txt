@@ -1,0 +1,19 @@
+1) MainActivity.java (sebelum webView.loadUrl)
+import: android.content.Intent, android.net.Uri, android.webkit.JavascriptInterface
+
+webView.addJavascriptInterface(new Object() {
+    @JavascriptInterface
+    public void openApp(String p) {
+        if (!p.equals("com.dts.freefireth") && !p.equals("com.dts.freefiremax")) return;
+        Intent i = getPackageManager().getLaunchIntentForPackage(p);
+        if (i == null) i = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + p));
+        startActivity(i);
+    }
+}, "KZNative");
+
+2) AndroidManifest.xml (di dalam <manifest>, di luar <application>)
+
+<queries>
+    <package android:name="com.dts.freefireth" />
+    <package android:name="com.dts.freefiremax" />
+</queries>
