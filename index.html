@@ -4807,9 +4807,9 @@ var fhdJanji={};
 function fhdMuat(mode){
   var tim=fhdTim(mode),k=tim?"tim":"lama";
   if(fhdJanji[k])return fhdJanji[k];
-  fhdJanji[k]=Promise.all((tim?["fhd-data2.js"]:["fhd-data.js","fhd-data3.js"]).map(function(f){
+  fhdJanji[k]=Promise.all((tim?["/webp-assets/fake-ff-hd/fhd-data2.js"]:["/webp-assets/fake-ff-hd/fhd-data.js","/webp-assets/fake-ff-hd/fhd-data3.js"]).map(function(f){
     return new Promise(function(res,rej){
-      var sc=document.createElement("script");sc.src=f+"?v=1";
+      var sc=document.createElement("script");sc.src=f+"?v=2";
       sc.onload=function(){res()};
       sc.onerror=function(){sc.remove();rej(new Error("data"))};
       document.head.appendChild(sc);
@@ -4824,7 +4824,7 @@ function fhdBuildGallery(m){
   fhdData(m).forEach(function(d,i){
     var b=document.createElement("button");b.type="button";b.className="fhd-gth";b.setAttribute("role","radio");
     b.setAttribute("aria-checked",String(i===fhdSel[m]));b.setAttribute("aria-label","Gambar "+(i+1));b.dataset.i=i;
-    var im=document.createElement("img");im.alt="";im.decoding="async";im.src="data:image/jpeg;base64,"+d.t;
+    var im=document.createElement("img");im.alt="";im.decoding="async";im.src=d.t;
     b.appendChild(im);box.appendChild(b);
   });
 }
@@ -4840,7 +4840,7 @@ function fhdFont(){
 function fhdLoad(m,i){
   return new Promise(function(res,rej){
     var im=new Image();im.onload=function(){res(im)};im.onerror=function(){rej(new Error("img"))};
-    im.src="data:image/jpeg;base64,"+fhdData(m)[i].f;
+    im.src=fhdData(m)[i].f;
   });
 }
 function fhdName(x,t,cx,cy,maxW){
